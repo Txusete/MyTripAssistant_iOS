@@ -39,8 +39,8 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
     
     @IBAction func buttonAddTrip_Clicked(_ sender: Any) {
         let storyBoard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
-        let vc = storyBoard.instantiateViewController(withIdentifier: "sceneAddVehicle") as! AddVehicleViewController
-        //vc._recipeType = self._recipeType
+        let vc = storyBoard.instantiateViewController(withIdentifier: "sceneNewTrip") as! AddTripViewController
+        
         navigationController?.pushViewController(vc, animated: true)
     }
     
@@ -209,11 +209,11 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
         // Get the new view controller using segue.destination.
         // Pass the selected object to the new view controller.
         
-        if(segue.identifier=="segueModifyTrip") {
-            if let vc = segue.destination as? AddTripViewController {
-                vc._bModification=true
+        if(segue.identifier=="segueShowTrip") {
+            if let vc = segue.destination as? CurrentTripViewController {
+                
                 if let index = tableTrips.indexPathForSelectedRow?.row  {
-                    vc._trip2Modify =  Tools.decodeTripFromArray(self._dictTrips[index]!)
+                    vc._currentTrip =  Tools.decodeTripFromArray(self._dictTrips[index]!)
                 }
             }
         }

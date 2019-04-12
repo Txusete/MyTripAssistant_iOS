@@ -48,6 +48,8 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
     @IBOutlet var buttonAddExpense: UIButton!
     @IBOutlet var buttonManageExpenses: UIButton!
     @IBOutlet var imageTripPicture: UIImageView!
+    @IBOutlet var labelTransport: UILabel!
+    @IBOutlet var labelTransportValue: UILabel!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -213,6 +215,7 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
         self.labelAccomodationValue.text = "\((dTotalAccomodation*100).rounded()/100) \(Config.sharedInstance.currencyUnit)"
         self.labelFoodValue.text = "\((dTotalFood*100).rounded()/100) \(Config.sharedInstance.currencyUnit)"
         self.labelOthersValue.text = "\((dTotalOthers*100).rounded()/100) \(Config.sharedInstance.currencyUnit)"
+         self.labelTransportValue.text = "\((dTotalTransport*100).rounded()/100) \(Config.sharedInstance.currencyUnit)"
         
         //ara calculem els consums
         if(petrolExpenses.count > 0) {
@@ -407,6 +410,10 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
             if let vc = segue.destination as? AddExpenseViewController {
                 vc._currentTrip = self._currentTrip
                 vc._bModification = false
+            }
+        } else if (segue.identifier == "segueShowExpenses") {
+            if let vc = segue.destination as? ExpensesViewController {
+                vc._currentTrip = self._currentTrip
             }
         }
     }

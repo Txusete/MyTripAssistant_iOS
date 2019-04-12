@@ -140,7 +140,7 @@ class MainMenuTableViewController: UITableViewController {
                     vc._currentTrip = trip
                 }
             } else {
-                let banner = NotificationBanner(title: "Error!", subtitle: "A Default Trip cant be found. Please set one of the trips as Default (or create), before using this function" , style: .warning)
+                let banner = NotificationBanner(title: "Error!", subtitle: "A Default Trip cant be found. Please set one of the trips as Default (or create), before using this function" , style: .danger)
                 banner.duration = 5
                 banner.show()
             }
@@ -150,7 +150,7 @@ class MainMenuTableViewController: UITableViewController {
     override func shouldPerformSegue(withIdentifier identifier: String, sender: Any?) -> Bool {
         if identifier == "segueShowTripSummary" {
             if(Config.sharedInstance.currentTrip == nil) {
-                let banner = NotificationBanner(title: "Error!", subtitle: "A Default Trip cant be found. Please set one of the trips as Default (or create), before using this function" , style: .warning)
+                let banner = NotificationBanner(title: "Error!", subtitle: "A Default Trip cant be found. Please set one of the trips as Default (or create), before using this function" , style: .danger)
                 banner.duration = 5
                 banner.show()
                 return false

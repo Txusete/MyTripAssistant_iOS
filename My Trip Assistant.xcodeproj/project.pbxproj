@@ -37,6 +37,8 @@
 		88A421C522579D6A001B21A7 /* DefaultImageExpense1.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 88A421C422579D69001B21A7 /* DefaultImageExpense1.jpeg */; };
 		88A421C9225B6670001B21A7 /* TripsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A421C8225B6670001B21A7 /* TripsViewController.swift */; };
 		88A421CB225B9E45001B21A7 /* TripTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A421CA225B9E45001B21A7 /* TripTableViewCell.swift */; };
+		88A421CD225FBE08001B21A7 /* ExpensesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A421CC225FBE08001B21A7 /* ExpensesViewController.swift */; };
+		88A421CF225FC56D001B21A7 /* ExpenseTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A421CE225FC56D001B21A7 /* ExpenseTableViewCell.swift */; };
 		88A7AE142254AC9400D9F5A5 /* DefaultVehicleShip.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 88A7AE112254AC9400D9F5A5 /* DefaultVehicleShip.jpg */; };
 		88A7AE152254AC9400D9F5A5 /* DefaultVehiclePlane.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 88A7AE122254AC9400D9F5A5 /* DefaultVehiclePlane.jpg */; };
 		88A7AE162254AC9400D9F5A5 /* DefaultVehicleTrain.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 88A7AE132254AC9400D9F5A5 /* DefaultVehicleTrain.jpg */; };
@@ -77,6 +79,8 @@
 		88A421C422579D69001B21A7 /* DefaultImageExpense1.jpeg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = DefaultImageExpense1.jpeg; sourceTree = "<group>"; };
 		88A421C8225B6670001B21A7 /* TripsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripsViewController.swift; sourceTree = "<group>"; };
 		88A421CA225B9E45001B21A7 /* TripTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripTableViewCell.swift; sourceTree = "<group>"; };
+		88A421CC225FBE08001B21A7 /* ExpensesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ExpensesViewController.swift; path = "../../My Trip Assistant/ExpensesViewController.swift"; sourceTree = "<group>"; };
+		88A421CE225FC56D001B21A7 /* ExpenseTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ExpenseTableViewCell.swift; path = "../View Controllers/Expenses/ExpenseTableViewCell.swift"; sourceTree = "<group>"; };
 		88A7AE112254AC9400D9F5A5 /* DefaultVehicleShip.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = DefaultVehicleShip.jpg; sourceTree = SOURCE_ROOT; };
 		88A7AE122254AC9400D9F5A5 /* DefaultVehiclePlane.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = DefaultVehiclePlane.jpg; sourceTree = SOURCE_ROOT; };
 		88A7AE132254AC9400D9F5A5 /* DefaultVehicleTrain.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = DefaultVehicleTrain.jpg; sourceTree = SOURCE_ROOT; };
@@ -214,6 +218,7 @@
 		88A12DEB224E5781001F7DB6 /* View Cells */ = {
 			isa = PBXGroup;
 			children = (
+				88A421CE225FC56D001B21A7 /* ExpenseTableViewCell.swift */,
 				88A12DE9224E577C001F7DB6 /* VehicleTableViewCell.swift */,
 				88A421CA225B9E45001B21A7 /* TripTableViewCell.swift */,
 			);
@@ -231,6 +236,7 @@
 		88A421BF22577F76001B21A7 /* Expenses */ = {
 			isa = PBXGroup;
 			children = (
+				88A421CC225FBE08001B21A7 /* ExpensesViewController.swift */,
 				88A421BD22577F67001B21A7 /* AddExpenseViewController.swift */,
 			);
 			path = Expenses;
@@ -372,8 +378,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				88A421CF225FC56D001B21A7 /* ExpenseTableViewCell.swift in Sources */,
 				885E63832246333B00348B8C /* MainMenuTableViewController.swift in Sources */,
 				88A12DED224E6E67001F7DB6 /* AddVehicleViewController.swift in Sources */,
+				88A421CD225FBE08001B21A7 /* ExpensesViewController.swift in Sources */,
 				88A12DE8224E4746001F7DB6 /* VehiclesViewController.swift in Sources */,
 				88A12DF42250059C001F7DB6 /* ImageZoomViewController.swift in Sources */,
 				8816C891225652870044B155 /* AddTripViewController.swift in Sources */,

@@ -363,7 +363,10 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
         textField.resignFirstResponder()
         return true
     }
-    
+    func textFieldDidBeginEditing(_ textField: UITextField)
+    {
+        textField.selectAll(nil)//si no ponemos nil, se selecciona todo el texto y muestra el menú de copy/paste...
+    }
     // MARK: *********************** IMAGE FUNCTIONS ****************
     func openCamera()
     {

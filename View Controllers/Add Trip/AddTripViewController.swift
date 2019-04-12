@@ -50,6 +50,9 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
             self.title = "New Trip"
         }
         
+        textTripName.delegate = self
+        textOdometerStart.delegate = self
+        
         if(Config.GoogleAddsEnabled) {
             self.loadGoogleAddBanner()
         }
@@ -125,6 +128,10 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
         return _bAllowComeBack
     }
     
+    func textFieldDidBeginEditing(_ textField: UITextField)
+    {
+        textField.selectAll(nil)//si no ponemos nil, se selecciona todo el texto y muestra el menú de copy/paste...
+    }
     // MARK: *************** Calculations **************
     func loadGoogleAddBanner()
     {

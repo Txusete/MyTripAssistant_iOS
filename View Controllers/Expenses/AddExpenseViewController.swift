@@ -63,6 +63,14 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
             self.loadGoogleAddBanner()
         }
         
+        textLocation1.delegate = self
+        textLocation2.delegate = self
+        textExpenseValue.delegate = self
+        textOdometerValue.delegate = self
+        textDistance2Ignore.delegate = self
+        textPricexLiterValue.delegate = self
+        textExpenseDescription.delegate = self
+        
         self.labelExpenseDate.text = _selectedDate.today2StringNoTime()
         
         self.labelDistance2Ignore.text = "\(Config.sharedInstance.getDistanceUnit()) to Ignore:"
@@ -104,12 +112,11 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 }
             }
         } else {
-            if let trip = _currentTrip {
-                self.textOdometerValue.text = "\(((trip.OdometerStart + trip.TotalDistance)*1000).rounded()/1000)"
-            }
-            self.textExpenseDescription.text="Petrol"
+            self.textOdometerValue.text = _currentTrip != nil ? "\(((_currentTrip!.OdometerStart + _currentTrip!.TotalDistance)*1000).rounded()/1000)" : ""
+            
+            segmentExpenseTypes.selectedSegmentIndex = 0
         }
-        
+        segmentExpenseTypes_ValueChanged(segmentExpenseTypes)
     }
     
     override func shouldPopOnBackButton() -> Bool
@@ -149,7 +156,10 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         
         return _bAllowComeBack
     }
-    
+    func textFieldDidBeginEditing(_ textField: UITextField)
+    {
+        textField.selectAll(nil)//si no ponemos nil, se selecciona todo el texto y muestra el menú de copy/paste...
+    }
     // MARK: ******************** ACTIONS *************************
     @IBAction func segmentExpenseTypes_ValueChanged(_ sender: Any) {
         switch self.segmentExpenseTypes.selectedSegmentIndex {
@@ -221,6 +231,9 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
             if(self.textExpenseDescription.text == "" || self.textIsDefault()) {
                 self.textExpenseDescription.text = "Transport"
             }
+            
+            labelLocation1.text = "From:"
+            labelLocation2.text = "To:"
         case 4:
             //Food
             labelLocation2.isHidden = true
@@ -355,9 +368,9 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
     {
         if(!_bModification)
         {
-            let strOdometer = _currentTrip != nil ? "\((_currentTrip!.OdometerStart*1000).rounded()/1000)" : ""
+            let strOdometer = _currentTrip != nil ? "\(((_currentTrip!.OdometerStart + _currentTrip!.TotalDistance)*1000).rounded()/1000)" : ""
             
-            if(textExpenseDescription.text != "" || textOdometerValue.text != strOdometer || _bPictureChanged || textExpenseValue.text != "" || textLocation1.text != "" || textLocation2.text != "" ||  textPricexLiterValue.text != "" || textDistance2Ignore.text != "" || textComments.text != "" || segmentExpenseTypes.selectedSegmentIndex != 0 || _selectedDate.today2StringNoTime() != Date().today2StringNoTime())
+            if(!textIsDefault() || textOdometerValue.text != strOdometer || _bPictureChanged || textExpenseValue.text != "" || textLocation1.text != "" || textLocation2.text != "" ||  textPricexLiterValue.text != "" || textDistance2Ignore.text != "" || textComments.text != "" || segmentExpenseTypes.selectedSegmentIndex != 0 || _selectedDate.today2StringNoTime() != Date().today2StringNoTime())
             {
                 return true
             }
