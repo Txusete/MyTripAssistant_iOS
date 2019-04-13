@@ -54,7 +54,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
     @IBAction func buttonAddExpense_Clicked(_ sender: Any) {
         let storyBoard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
         let vc = storyBoard.instantiateViewController(withIdentifier: "sceneNewExpense") as! AddExpenseViewController
-        
+        vc._currentTrip = self._currentTrip
         navigationController?.pushViewController(vc, animated: true)
     }
     
@@ -104,7 +104,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         _dTotalAccomodation = 0.0
         _dTotalOthers = 0.0
         
-        (dictExpenses, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore FROM Expenses WHERE TripID = \(trip.ID)", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double"])
+        (dictExpenses, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore FROM Expenses WHERE TripID = \(trip.ID) ORDER BY ExpenseDate ASC", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double"])
         
         if(!bSuccess) {
             let banner = NotificationBanner(title: "Error occurred while retrieving Expenses", subtitle: strError , style: .warning)
@@ -202,22 +202,22 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         {
         case 0:
             //Petrol
-            return "Petrol (\(_dTotalPetrol) \(Config.sharedInstance.currencyUnit))"
+            return "Petrol (\((_dTotalPetrol*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
         case 1:
             //Tolls
-            return "Tolls/Parkings (\(_dTotalTolls) \(Config.sharedInstance.currencyUnit))"
+            return "Tolls/Parkings (\((_dTotalTolls*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
         case 2:
             //accomodation
-            return "Accomodation (\(_dTotalAccomodation) \(Config.sharedInstance.currencyUnit))"
+            return "Accomodation (\((_dTotalAccomodation*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
         case 3:
             //Transport
-            return "Transport (\(_dTotalTransport) \(Config.sharedInstance.currencyUnit))"
+            return "Transport (\((_dTotalTransport*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
         case 4:
             //Food
-            return "Food (\(_dTotalFood) \(Config.sharedInstance.currencyUnit))"
+            return "Food (\((_dTotalFood*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
         case 5:
             //Others
-            return "Others (\(_dTotalOthers) \(Config.sharedInstance.currencyUnit))"
+            return "Others (\((_dTotalOthers*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
         default:
             return ""
         }
@@ -367,13 +367,38 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         // Get the new view controller using segue.destination.
         // Pass the selected object to the new view controller.
         
-        if(segue.identifier=="segueShowTrip") {
-//            if let vc = segue.destination as? CurrentTripViewController {
-//
-//                if let index = tableExpenses.indexPathForSelectedRow?.row  {
-//                    vc._currentTrip =  Tools.decodeTripFromArray(self._dictTrips[index]!)
-//                }
-//            }
+        if(segue.identifier=="segueShowExpense") {
+            if let vc = segue.destination as? AddExpenseViewController {
+
+                if let indexPath = tableExpenses.indexPathForSelectedRow  {
+                    vc._currentTrip = self._currentTrip
+                    vc._bModification = true
+                    switch indexPath.section
+                    {
+                    case 0:
+                        //Petrol
+                        vc._expense2Modif = _petrolExpenses[indexPath.row]
+                    case 1:
+                        //Tolls
+                        vc._expense2Modif = _tollExpenses[indexPath.row]
+                    case 2:
+                        //accomodation
+                        vc._expense2Modif = _accomodationExpenses[indexPath.row]
+                    case 3:
+                        //Transport
+                        vc._expense2Modif = _transportExpenses[indexPath.row]
+                    case 4:
+                        //Food
+                        vc._expense2Modif = _foodExpenses[indexPath.row]
+                    case 5:
+                        //Others
+                        vc._expense2Modif = _otherExpenses[indexPath.row]
+                    default:
+                        break
+                    }
+                    
+                }
+            }
         }
     }
     

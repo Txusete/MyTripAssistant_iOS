@@ -78,7 +78,7 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
         var strError = ""
         _dictTrips.removeAll()
         
-        (_dictTrips, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle ,AvgeConsumptionX100 ,ImagePath , AvgeKMxDeposit ,AvgeDistancePerLitre , DefaultTrip , VehicleID , TotalMoney , DateStart FROM Trips", forTypes: ["Int64","String","Double","Double","String","Double","Double","String","Double","Double","Bool","Int64","Double","Date"])
+        (_dictTrips, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle ,AvgeConsumptionX100 ,ImagePath , AvgeKMxDeposit ,AvgeDistancePerLitre , DefaultTrip , VehicleID , TotalMoney , DateStart FROM Trips ORDER BY DateStart DESC", forTypes: ["Int64","String","Double","Double","String","Double","Double","String","Double","Double","Bool","Int64","Double","Date"])
         
         if(!bSuccess) {
             let banner = NotificationBanner(title: "Error retrieving Trips", subtitle: strError , style: .danger)
@@ -99,7 +99,7 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
         if let trip = Tools.decodeTripFromArray(_dictTrips[indexPath.row]!) {
             cell.labelTripName.text = trip.TripName
             cell.labelDate.text = "Date: \(trip.TripStartDate.today2StringNoTime())"
-            cell.labelTotalSpent.text = "Total Spent: \(trip.TotalMoney)  \(Config.sharedInstance.currencyUnit)"
+            cell.labelTotalSpent.text = "Total Spent: \((trip.TotalMoney*100).rounded()/100)  \(Config.sharedInstance.currencyUnit)"
             
             //Picture
             if(Tools.checkIfFileExistsAtDocumentsPath(trip.TripImagePath))

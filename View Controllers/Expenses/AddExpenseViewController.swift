@@ -106,17 +106,15 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                     case .TRANSPORT:
                         segmentExpenseTypes.selectedSegmentIndex = 3
                 }
-                
+                segmentExpenseTypes_ValueChanged(segmentExpenseTypes)
                 if(Tools.checkIfFileExistsAtDocumentsPath(expense.ExpenseImagePath))  {
                     imageExpensePicture.image = Tools.getLocalImageWithPath(expense.ExpenseImagePath)
                 }
             }
         } else {
             self.textOdometerValue.text = _currentTrip != nil ? "\(((_currentTrip!.OdometerStart + _currentTrip!.TotalDistance)*1000).rounded()/1000)" : ""
-            
-            segmentExpenseTypes.selectedSegmentIndex = 0
         }
-        segmentExpenseTypes_ValueChanged(segmentExpenseTypes)
+        
     }
     
     override func shouldPopOnBackButton() -> Bool

@@ -209,7 +209,7 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
         
         self.labelOdometerValue.text = "\((updatedTrip.OdometerStart*1000).rounded()/1000)"
         self.labelTotalDistanceValue.text = "\((updatedTrip.TotalDistance*1000).rounded()/1000)"
-        self.labelTotalSpentValue.text = "\(updatedTrip.TotalMoney) \(Config.sharedInstance.currencyUnit)"
+        self.labelTotalSpentValue.text = "\((updatedTrip.TotalMoney*100).rounded()/100) \(Config.sharedInstance.currencyUnit)"
         self.labelPetrolValue.text = "\((dTotalPetrol*100).rounded()/100) \(Config.sharedInstance.currencyUnit)"
         self.labelTollsValue.text = "\((dTotalTolls*100).rounded()/100) \(Config.sharedInstance.currencyUnit)"
         self.labelAccomodationValue.text = "\((dTotalAccomodation*100).rounded()/100) \(Config.sharedInstance.currencyUnit)"

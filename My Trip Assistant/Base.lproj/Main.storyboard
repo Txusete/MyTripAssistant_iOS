@@ -346,27 +346,21 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Total Spent:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZmB-Qb-OVp">
-                                <rect key="frame" x="10" y="422.5" width="315" height="21"/>
+                                <rect key="frame" x="10" y="422.5" width="310" height="23"/>
                                 <color key="backgroundColor" red="1" green="0.64870762824097805" blue="0.58990088058766799" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="19"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
-                                <variation key="heightClass=compact">
-                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="l12-xv-Cgf">
-                                <rect key="frame" x="325" y="422.5" width="45" height="21"/>
+                                <rect key="frame" x="320" y="422.5" width="50" height="23"/>
                                 <color key="backgroundColor" red="1" green="0.64870762824097805" blue="0.58990088058766799" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="19"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
-                                <variation key="heightClass=compact">
-                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="13"/>
-                                </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="- Petrol:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aHQ-I1-dLO">
-                                <rect key="frame" x="25" y="453.5" width="112.5" height="21"/>
+                                <rect key="frame" x="25" y="455.5" width="112.5" height="21"/>
                                 <color key="backgroundColor" red="1" green="0.78002220581595938" blue="0.73023287604415721" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -376,7 +370,7 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="U9c-NO-WDf">
-                                <rect key="frame" x="137.5" y="453.5" width="45" height="21"/>
+                                <rect key="frame" x="137.5" y="455.5" width="45" height="21"/>
                                 <color key="backgroundColor" red="1" green="0.78002220581595938" blue="0.73023287604415721" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -386,7 +380,7 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="- Tolls:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vlv-cA-uo9">
-                                <rect key="frame" x="25" y="482.5" width="112.5" height="21"/>
+                                <rect key="frame" x="25" y="484.5" width="112.5" height="21"/>
                                 <color key="backgroundColor" red="0.8951780314978004" green="0.69632892840193772" blue="0.6541903092681649" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -396,7 +390,7 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ykL-y2-T1O">
-                                <rect key="frame" x="137.5" y="482.5" width="45" height="21"/>
+                                <rect key="frame" x="137.5" y="484.5" width="45" height="21"/>
                                 <color key="backgroundColor" red="0.8951780314978004" green="0.69632892840193772" blue="0.6541903092681649" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -406,7 +400,7 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="- Accomodation:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fuw-9W-8od">
-                                <rect key="frame" x="25" y="511.5" width="280" height="21"/>
+                                <rect key="frame" x="25" y="513.5" width="280" height="21"/>
                                 <color key="backgroundColor" red="0.89517803149999997" green="0.69632892840000005" blue="0.65419030929999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -416,7 +410,7 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="t3T-ny-ks2">
-                                <rect key="frame" x="305" y="511.5" width="45" height="21"/>
+                                <rect key="frame" x="305" y="513.5" width="45" height="21"/>
                                 <color key="backgroundColor" red="0.89517803149999997" green="0.69632892840000005" blue="0.65419030929999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -426,7 +420,7 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="- Food:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="s1F-Cr-cx9">
-                                <rect key="frame" x="187.5" y="453.5" width="117.5" height="21"/>
+                                <rect key="frame" x="187.5" y="455.5" width="117.5" height="21"/>
                                 <color key="backgroundColor" red="0.89517803149999997" green="0.69632892840000005" blue="0.65419030929999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -436,7 +430,7 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="- Transport:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dNM-iU-1nt">
-                                <rect key="frame" x="187.5" y="482.5" width="117.5" height="21"/>
+                                <rect key="frame" x="187.5" y="484.5" width="117.5" height="21"/>
                                 <color key="backgroundColor" red="1" green="0.78002220580000003" blue="0.73023287599999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -446,7 +440,7 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8Pg-dq-Z4T">
-                                <rect key="frame" x="305" y="482.5" width="45" height="21"/>
+                                <rect key="frame" x="305" y="484.5" width="45" height="21"/>
                                 <color key="backgroundColor" red="1" green="0.78002220580000003" blue="0.73023287599999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -456,7 +450,7 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="- Others:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nIp-bH-grE">
-                                <rect key="frame" x="25" y="540.5" width="280" height="21"/>
+                                <rect key="frame" x="25" y="542.5" width="280" height="21"/>
                                 <color key="backgroundColor" red="1" green="0.78002220581595938" blue="0.73023287604415721" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -466,7 +460,7 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8eA-7u-Lhj">
-                                <rect key="frame" x="305" y="540.5" width="45" height="21"/>
+                                <rect key="frame" x="305" y="542.5" width="45" height="21"/>
                                 <color key="backgroundColor" red="1" green="0.78002220581595938" blue="0.73023287604415721" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -476,7 +470,7 @@
                                 </variation>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2Vw-5Z-cdu">
-                                <rect key="frame" x="10" y="569.5" width="96" height="30"/>
+                                <rect key="frame" x="10" y="571.5" width="96" height="30"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
                                 <state key="normal" title="Add Expense">
                                     <color key="titleColor" red="0.016804177310000001" green="0.19835099580000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -487,7 +481,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="v7Z-ys-ME8">
-                                <rect key="frame" x="237" y="569.5" width="133" height="30"/>
+                                <rect key="frame" x="237" y="571.5" width="133" height="30"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
                                 <state key="normal" title="Manage Expenses">
                                     <color key="titleColor" red="0.016804177310000001" green="0.19835099580000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -504,7 +498,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Gr-9t-KEp">
-                                <rect key="frame" x="305" y="453.5" width="45" height="21"/>
+                                <rect key="frame" x="305" y="455.5" width="45" height="21"/>
                                 <color key="backgroundColor" red="0.89517803149999997" green="0.69632892840000005" blue="0.65419030929999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -1402,7 +1396,7 @@
                                 <rect key="frame" x="123" y="122" width="242" height="30"/>
                                 <nil key="textColor"/>
                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
                             </textField>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="E7z-9N-OzY">
                                 <rect key="frame" x="267.5" y="203" width="97.5" height="30"/>
@@ -1414,7 +1408,7 @@
                                 <rect key="frame" x="147" y="248" width="218" height="30"/>
                                 <nil key="textColor"/>
                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                             </textField>
                             <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="cPA-Ri-lSh">
                                 <rect key="frame" x="267.5" y="293" width="97.5" height="30"/>
@@ -1439,7 +1433,7 @@
                                 <rect key="frame" x="147" y="293" width="218" height="30"/>
                                 <nil key="textColor"/>
                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                             </textField>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="- KM to Ignore:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kwp-c7-Mfi">
                                 <rect key="frame" x="51" y="387.5" width="115" height="21"/>
@@ -1807,7 +1801,7 @@
                                             <rect key="frame" x="0.0" y="0.0" width="342" height="79.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="DefaultImageExpense1.jpeg" translatesAutoresizingMaskIntoConstraints="NO" id="5dT-MH-Nn2">
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ExpenseBackground.jpg" translatesAutoresizingMaskIntoConstraints="NO" id="5dT-MH-Nn2">
                                                     <rect key="frame" x="10" y="5" width="70" height="70"/>
                                                     <constraints>
                                                         <constraint firstAttribute="width" secondItem="5dT-MH-Nn2" secondAttribute="height" multiplier="1:1" id="9o7-Z5-igt"/>
@@ -1874,6 +1868,7 @@
                                             <outlet property="labelExpenseDesc" destination="rqS-HW-vfO" id="ejr-uL-iLg"/>
                                             <outlet property="labelLocation1" destination="Kly-nz-915" id="ROB-tW-iGG"/>
                                             <outlet property="labelSpent" destination="qym-sR-KKM" id="qe5-rw-aJ4"/>
+                                            <segue destination="xCo-UB-3fT" kind="show" identifier="segueShowExpense" id="Ygx-ZZ-24Y"/>
                                         </connections>
                                     </tableViewCell>
                                 </prototypes>
@@ -1934,6 +1929,7 @@
         <image name="MainMenu_Vehicles2.jpg" width="960" height="375"/>
     </resources>
     <inferredMetricsTieBreakers>
+        <segue reference="Ygx-ZZ-24Y"/>
         <segue reference="zc6-gd-ihq"/>
         <segue reference="JVE-6W-ilU"/>
     </inferredMetricsTieBreakers>
