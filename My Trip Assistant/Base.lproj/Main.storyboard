@@ -361,7 +361,7 @@
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="- Petrol:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aHQ-I1-dLO">
                                 <rect key="frame" x="25" y="455.5" width="112.5" height="21"/>
-                                <color key="backgroundColor" red="1" green="0.78002220581595938" blue="0.73023287604415721" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="backgroundColor" red="0.84843069314956665" green="0.84556788206100464" blue="0.84852796792984009" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -371,7 +371,7 @@
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="U9c-NO-WDf">
                                 <rect key="frame" x="137.5" y="455.5" width="45" height="21"/>
-                                <color key="backgroundColor" red="1" green="0.78002220581595938" blue="0.73023287604415721" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="backgroundColor" red="0.84843069314956665" green="0.84556788206100464" blue="0.84852796792984009" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -381,7 +381,7 @@
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="- Tolls:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vlv-cA-uo9">
                                 <rect key="frame" x="25" y="484.5" width="112.5" height="21"/>
-                                <color key="backgroundColor" red="0.8951780314978004" green="0.69632892840193772" blue="0.6541903092681649" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="backgroundColor" red="0.92125898599624634" green="0.93223774433135986" blue="0.93509608507156372" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -391,7 +391,7 @@
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ykL-y2-T1O">
                                 <rect key="frame" x="137.5" y="484.5" width="45" height="21"/>
-                                <color key="backgroundColor" red="0.8951780314978004" green="0.69632892840193772" blue="0.6541903092681649" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="backgroundColor" red="0.92125898599624634" green="0.93223774433135986" blue="0.93509608507156372" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -401,7 +401,7 @@
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="- Accomodation:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fuw-9W-8od">
                                 <rect key="frame" x="25" y="513.5" width="280" height="21"/>
-                                <color key="backgroundColor" red="0.89517803149999997" green="0.69632892840000005" blue="0.65419030929999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="backgroundColor" red="0.84843069314956665" green="0.84556788206100464" blue="0.84852796792984009" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -411,7 +411,7 @@
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="t3T-ny-ks2">
                                 <rect key="frame" x="305" y="513.5" width="45" height="21"/>
-                                <color key="backgroundColor" red="0.89517803149999997" green="0.69632892840000005" blue="0.65419030929999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="backgroundColor" red="0.84843069314956665" green="0.84556788206100464" blue="0.84852796792984009" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -421,7 +421,7 @@
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="- Food:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="s1F-Cr-cx9">
                                 <rect key="frame" x="187.5" y="455.5" width="117.5" height="21"/>
-                                <color key="backgroundColor" red="0.89517803149999997" green="0.69632892840000005" blue="0.65419030929999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="backgroundColor" red="0.84843069314956665" green="0.84556788206100464" blue="0.84852796792984009" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -431,7 +431,7 @@
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="- Transport:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dNM-iU-1nt">
                                 <rect key="frame" x="187.5" y="484.5" width="117.5" height="21"/>
-                                <color key="backgroundColor" red="1" green="0.78002220580000003" blue="0.73023287599999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="backgroundColor" red="0.92125898599624634" green="0.93223774433135986" blue="0.93509608507156372" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -441,7 +441,7 @@
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8Pg-dq-Z4T">
                                 <rect key="frame" x="305" y="484.5" width="45" height="21"/>
-                                <color key="backgroundColor" red="1" green="0.78002220580000003" blue="0.73023287599999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="backgroundColor" red="0.92125898599624634" green="0.93223774433135986" blue="0.93509608507156372" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -451,7 +451,7 @@
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="- Others:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nIp-bH-grE">
                                 <rect key="frame" x="25" y="542.5" width="280" height="21"/>
-                                <color key="backgroundColor" red="1" green="0.78002220581595938" blue="0.73023287604415721" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="backgroundColor" red="0.92125898599624634" green="0.93223774433135986" blue="0.93509608507156372" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -461,7 +461,7 @@
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8eA-7u-Lhj">
                                 <rect key="frame" x="305" y="542.5" width="45" height="21"/>
-                                <color key="backgroundColor" red="1" green="0.78002220581595938" blue="0.73023287604415721" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="backgroundColor" red="0.92125898599624634" green="0.93223774433135986" blue="0.93509608507156372" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -499,7 +499,7 @@
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Gr-9t-KEp">
                                 <rect key="frame" x="305" y="455.5" width="45" height="21"/>
-                                <color key="backgroundColor" red="0.89517803149999997" green="0.69632892840000005" blue="0.65419030929999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <color key="backgroundColor" red="0.84843069314956665" green="0.84556788206100464" blue="0.84852796792984009" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -507,6 +507,13 @@
                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="13"/>
                                 </variation>
                             </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="z8P-Nv-Vrg">
+                                <rect key="frame" x="154" y="571.5" width="67" height="30"/>
+                                <state key="normal" title="Locations"/>
+                                <connections>
+                                    <segue destination="IgJ-Vn-3ZI" kind="show" identifier="segueShowLocations" id="bas-Qc-pdc"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
@@ -572,7 +579,9 @@
                             <constraint firstItem="ykL-y2-T1O" firstAttribute="leading" secondItem="Vlv-cA-uo9" secondAttribute="trailing" id="cPH-zv-LMj"/>
                             <constraint firstItem="RRM-aR-W6u" firstAttribute="leading" secondItem="Reo-Oo-e2v" secondAttribute="trailing" id="cT6-OG-G8Q"/>
                             <constraint firstItem="OOT-Z1-EuQ" firstAttribute="trailing" secondItem="upa-e0-B3h" secondAttribute="trailing" id="cUQ-lg-Lgg"/>
+                            <constraint firstItem="z8P-Nv-Vrg" firstAttribute="centerX" secondItem="BQ8-th-sjY" secondAttribute="centerX" id="cq4-J5-tuR"/>
                             <constraint firstItem="V2m-wV-DQI" firstAttribute="centerY" secondItem="mxI-lc-S3C" secondAttribute="centerY" id="dah-Um-jsP"/>
+                            <constraint firstItem="z8P-Nv-Vrg" firstAttribute="centerY" secondItem="2Vw-5Z-cdu" secondAttribute="centerY" id="ey8-WY-zU9"/>
                             <constraint firstItem="5qT-FS-O25" firstAttribute="leading" secondItem="t05-MY-Ch5" secondAttribute="leading" constant="10" id="fMe-qG-hn2"/>
                             <constraint firstItem="AVU-cv-dhc" firstAttribute="leading" secondItem="Reo-Oo-e2v" secondAttribute="leading" id="fOg-yS-fHI"/>
                             <constraint firstItem="l12-xv-Cgf" firstAttribute="top" secondItem="8NK-Mq-rjf" secondAttribute="bottom" constant="15" id="h5F-VA-C8b"/>
@@ -956,6 +965,35 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="nZD-Sn-k6B" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2292" y="-289"/>
+        </scene>
+        <!--Trip Locations View Controller-->
+        <scene sceneID="ZAL-hM-7Dx">
+            <objects>
+                <viewController id="IgJ-Vn-3ZI" customClass="TripLocationsViewController" customModule="My_Trip_Assistant" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="o7Y-XL-0Tq">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" mapType="standard" translatesAutoresizingMaskIntoConstraints="NO" id="SfD-Od-i2I">
+                                <rect key="frame" x="0.0" y="64" width="375" height="603"/>
+                            </mapView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="SfD-Od-i2I" firstAttribute="top" secondItem="fkw-xF-IK7" secondAttribute="top" id="AQ6-da-moF"/>
+                            <constraint firstItem="SfD-Od-i2I" firstAttribute="leading" secondItem="fkw-xF-IK7" secondAttribute="leading" id="YYP-eo-4tu"/>
+                            <constraint firstItem="fkw-xF-IK7" firstAttribute="bottom" secondItem="SfD-Od-i2I" secondAttribute="bottom" id="f6K-9s-262"/>
+                            <constraint firstItem="fkw-xF-IK7" firstAttribute="trailing" secondItem="SfD-Od-i2I" secondAttribute="trailing" id="v5O-9d-dd2"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="fkw-xF-IK7"/>
+                    </view>
+                    <connections>
+                        <outlet property="mapTripLocations" destination="SfD-Od-i2I" id="cMN-c3-wt2"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="qe8-CG-h7v" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3006" y="-289"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="f2F-qT-MtN">
@@ -1404,7 +1442,7 @@
                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
                                 <textInputTraits key="textInputTraits" keyboardType="numbersAndPunctuation"/>
                             </textField>
-                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="5OO-IZ-dYl">
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="center" minimumFontSize="7" translatesAutoresizingMaskIntoConstraints="NO" id="5OO-IZ-dYl">
                                 <rect key="frame" x="147" y="248" width="218" height="30"/>
                                 <nil key="textColor"/>
                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
@@ -1506,6 +1544,9 @@
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="QHX-dX-afh">
                                 <rect key="frame" x="91" y="248" width="46" height="30"/>
                                 <state key="normal" title="Detect"/>
+                                <connections>
+                                    <action selector="buttonDetectLocation1_Clicked:" destination="xCo-UB-3fT" eventType="touchUpInside" id="UqN-XT-b13"/>
+                                </connections>
                             </button>
                             <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="To:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1Fg-ra-04p">
                                 <rect key="frame" x="10" y="297.5" width="24" height="21"/>
@@ -1522,6 +1563,9 @@
                             <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aHt-7p-vUz">
                                 <rect key="frame" x="91" y="293" width="46" height="30"/>
                                 <state key="normal" title="Detect"/>
+                                <connections>
+                                    <action selector="buttonDetectLocation2_Clicked:" destination="xCo-UB-3fT" eventType="touchUpInside" id="5Gh-02-021"/>
+                                </connections>
                             </button>
                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" verticalHuggingPriority="253" verticalCompressionResistancePriority="752" textAlignment="justified" translatesAutoresizingMaskIntoConstraints="NO" id="mEU-U1-vuQ">
                                 <rect key="frame" x="147" y="428" width="218" height="40"/>
@@ -1791,55 +1835,48 @@
                                 </constraints>
                             </view>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="grouped" separatorStyle="default" rowHeight="75" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="0qx-X7-RRh">
-                                <rect key="frame" x="0.0" y="107" width="375" height="510"/>
+                                <rect key="frame" x="10" y="107" width="355" height="505"/>
                                 <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
                                 <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" restorationIdentifier="cellExpense" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="cellExpense" rowHeight="80" id="ViF-JH-sI1" customClass="ExpenseTableViewCell" customModule="My_Trip_Assistant" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="55.5" width="375" height="80"/>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" restorationIdentifier="cellExpense" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="cellExpense" rowHeight="75" id="ViF-JH-sI1" customClass="ExpenseTableViewCell" customModule="My_Trip_Assistant" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="55.5" width="355" height="75"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="ViF-JH-sI1" id="7A3-Sn-JDe">
-                                            <rect key="frame" x="0.0" y="0.0" width="342" height="79.5"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="322" height="74.5"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ExpenseBackground.jpg" translatesAutoresizingMaskIntoConstraints="NO" id="5dT-MH-Nn2">
-                                                    <rect key="frame" x="10" y="5" width="70" height="70"/>
-                                                    <constraints>
-                                                        <constraint firstAttribute="width" secondItem="5dT-MH-Nn2" secondAttribute="height" multiplier="1:1" id="9o7-Z5-igt"/>
-                                                        <constraint firstAttribute="width" constant="70" id="mPf-pd-bPC"/>
-                                                    </constraints>
-                                                </imageView>
                                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="DMj-eI-huL">
-                                                    <rect key="frame" x="85" y="6.5" width="249" height="66.5"/>
+                                                    <rect key="frame" x="8" y="3.5" width="306" height="68"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Expense  Desc" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="8" translatesAutoresizingMaskIntoConstraints="NO" id="rqS-HW-vfO">
-                                                            <rect key="frame" x="0.0" y="0.0" width="249" height="24"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="306" height="24"/>
                                                             <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
-                                                        <stackView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="253" spacing="21" translatesAutoresizingMaskIntoConstraints="NO" id="3DN-Fj-k1a">
-                                                            <rect key="frame" x="0.0" y="32" width="249" height="14.5"/>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="253" spacing="21" translatesAutoresizingMaskIntoConstraints="NO" id="AVE-uP-Lxl">
+                                                            <rect key="frame" x="0.0" y="32" width="306" height="13.5"/>
                                                             <subviews>
-                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Date: 25/09/2025" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="7" translatesAutoresizingMaskIntoConstraints="NO" id="hQX-zz-ds8" userLabel="Date">
-                                                                    <rect key="frame" x="0.0" y="0.0" width="138.5" height="14.5"/>
-                                                                    <fontDescription key="fontDescription" type="system" pointSize="12"/>
-                                                                    <nil key="textColor"/>
-                                                                    <nil key="highlightedColor"/>
-                                                                </label>
-                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Spent: 154.67 €" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="7" translatesAutoresizingMaskIntoConstraints="NO" id="qym-sR-KKM">
-                                                                    <rect key="frame" x="159.5" y="0.0" width="89.5" height="14.5"/>
-                                                                    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Location y tal" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="7" translatesAutoresizingMaskIntoConstraints="NO" id="Kly-nz-915" userLabel="Location1">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="306" height="13.5"/>
+                                                                    <fontDescription key="fontDescription" type="system" pointSize="11"/>
                                                                     <nil key="textColor"/>
                                                                     <nil key="highlightedColor"/>
                                                                 </label>
                                                             </subviews>
                                                         </stackView>
-                                                        <stackView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="253" spacing="21" translatesAutoresizingMaskIntoConstraints="NO" id="AVE-uP-Lxl">
-                                                            <rect key="frame" x="0.0" y="54.5" width="249" height="12"/>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="253" spacing="21" translatesAutoresizingMaskIntoConstraints="NO" id="3DN-Fj-k1a">
+                                                            <rect key="frame" x="0.0" y="53.5" width="306" height="14.5"/>
                                                             <subviews>
-                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Location y tal" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="7" translatesAutoresizingMaskIntoConstraints="NO" id="Kly-nz-915" userLabel="Location1">
-                                                                    <rect key="frame" x="0.0" y="0.0" width="249" height="12"/>
-                                                                    <fontDescription key="fontDescription" type="system" pointSize="10"/>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Date: 25/09/2025" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="7" translatesAutoresizingMaskIntoConstraints="NO" id="hQX-zz-ds8" userLabel="Date">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="195.5" height="14.5"/>
+                                                                    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                                    <nil key="textColor"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="Spent: 154.67 €" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="7" translatesAutoresizingMaskIntoConstraints="NO" id="qym-sR-KKM">
+                                                                    <rect key="frame" x="216.5" y="0.0" width="89.5" height="14.5"/>
+                                                                    <fontDescription key="fontDescription" type="system" pointSize="12"/>
                                                                     <nil key="textColor"/>
                                                                     <nil key="highlightedColor"/>
                                                                 </label>
@@ -1856,14 +1893,11 @@
                                             </subviews>
                                             <constraints>
                                                 <constraint firstAttribute="trailingMargin" secondItem="DMj-eI-huL" secondAttribute="trailing" id="0dH-QW-nLU"/>
-                                                <constraint firstItem="5dT-MH-Nn2" firstAttribute="centerY" secondItem="7A3-Sn-JDe" secondAttribute="centerY" id="23k-gk-p4o"/>
-                                                <constraint firstItem="5dT-MH-Nn2" firstAttribute="leading" secondItem="7A3-Sn-JDe" secondAttribute="leading" constant="10" id="PSs-Sw-Wfo"/>
                                                 <constraint firstItem="DMj-eI-huL" firstAttribute="centerY" secondItem="7A3-Sn-JDe" secondAttribute="centerY" id="Whi-dQ-aft"/>
-                                                <constraint firstItem="DMj-eI-huL" firstAttribute="leading" secondItem="5dT-MH-Nn2" secondAttribute="trailing" constant="5" id="paE-IW-TZu"/>
+                                                <constraint firstItem="DMj-eI-huL" firstAttribute="leading" secondItem="7A3-Sn-JDe" secondAttribute="leading" constant="8" id="xSI-JN-aAX"/>
                                             </constraints>
                                         </tableViewCellContentView>
                                         <connections>
-                                            <outlet property="imageExpensePicture" destination="5dT-MH-Nn2" id="km8-b3-UHy"/>
                                             <outlet property="labelDate" destination="hQX-zz-ds8" id="aq6-hg-Vi6"/>
                                             <outlet property="labelExpenseDesc" destination="rqS-HW-vfO" id="ejr-uL-iLg"/>
                                             <outlet property="labelLocation1" destination="Kly-nz-915" id="ROB-tW-iGG"/>
@@ -1896,11 +1930,11 @@
                             <constraint firstItem="lAO-6O-fhc" firstAttribute="centerY" secondItem="BUG-wB-USz" secondAttribute="centerY" id="9t3-Pz-4u5"/>
                             <constraint firstItem="BUG-wB-USz" firstAttribute="top" secondItem="nE9-3v-DvG" secondAttribute="top" constant="5" id="DkS-jp-VRS"/>
                             <constraint firstItem="nE9-3v-DvG" firstAttribute="trailing" secondItem="BUG-wB-USz" secondAttribute="trailing" constant="10" id="Fha-7b-lh4"/>
-                            <constraint firstItem="4xU-ZC-pOf" firstAttribute="top" secondItem="0qx-X7-RRh" secondAttribute="bottom" id="UqC-bz-hg0"/>
+                            <constraint firstItem="4xU-ZC-pOf" firstAttribute="top" secondItem="0qx-X7-RRh" secondAttribute="bottom" constant="5" id="UqC-bz-hg0"/>
                             <constraint firstItem="nE9-3v-DvG" firstAttribute="bottom" secondItem="4xU-ZC-pOf" secondAttribute="bottom" id="gah-xk-4hm"/>
-                            <constraint firstItem="nE9-3v-DvG" firstAttribute="trailing" secondItem="0qx-X7-RRh" secondAttribute="trailing" id="knD-Fb-s8G"/>
+                            <constraint firstItem="nE9-3v-DvG" firstAttribute="trailing" secondItem="0qx-X7-RRh" secondAttribute="trailing" constant="10" id="knD-Fb-s8G"/>
                             <constraint firstItem="lAO-6O-fhc" firstAttribute="leading" secondItem="nE9-3v-DvG" secondAttribute="leading" constant="10" id="sDn-Qe-cVf"/>
-                            <constraint firstItem="0qx-X7-RRh" firstAttribute="leading" secondItem="nE9-3v-DvG" secondAttribute="leading" id="usj-82-xKQ"/>
+                            <constraint firstItem="0qx-X7-RRh" firstAttribute="leading" secondItem="nE9-3v-DvG" secondAttribute="leading" constant="10" id="usj-82-xKQ"/>
                             <constraint firstItem="4xU-ZC-pOf" firstAttribute="centerX" secondItem="tE4-bm-dxR" secondAttribute="centerX" id="vrX-0t-XEJ"/>
                         </constraints>
                         <viewLayoutGuide key="safeArea" id="nE9-3v-DvG"/>
@@ -1929,8 +1963,8 @@
         <image name="MainMenu_Vehicles2.jpg" width="960" height="375"/>
     </resources>
     <inferredMetricsTieBreakers>
-        <segue reference="Ygx-ZZ-24Y"/>
+        <segue reference="SMX-F9-5hN"/>
         <segue reference="zc6-gd-ihq"/>
-        <segue reference="JVE-6W-ilU"/>
+        <segue reference="TA1-JH-YjS"/>
     </inferredMetricsTieBreakers>
 </document>

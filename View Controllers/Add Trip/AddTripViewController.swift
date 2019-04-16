@@ -400,8 +400,8 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                 cell.labelOdometer.text = ""
                 cell.labelConsumption.text = ""
             } else {
-                cell.labelOdometer.text = "Odometer: \((vehicle.Odometer*1000).rounded()/1000)   \(Config.sharedInstance.getDistanceUnit())"
-                cell.labelConsumption.text = "Avge: \(vehicle.AvgeConsumptionx100)   \(Config.sharedInstance.getConsumptionUnits(forSingleUnit: false))"
+                cell.labelOdometer.text = "Odometer: \((vehicle.Odometer*1000).rounded()/1000) \(Config.sharedInstance.getDistanceUnit())"
+                cell.labelConsumption.text = "Avge: \((vehicle.AvgeConsumptionx100*1000).rounded()/1000) \(Config.sharedInstance.getConsumptionUnits(forSingleUnit: false))"
             }
             
             if(vehicle.ID == _vehicleSelected?.ID) {

@@ -9,9 +9,11 @@
 import UIKit
 import Firebase
 import NotificationBannerSwift
+import CoreLocation
 
-class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate,UINavigationControllerDelegate,UITextFieldDelegate {
-
+class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate,UINavigationControllerDelegate,UITextFieldDelegate,LocationManagerDelegate {
+    
+    //let _locationManager = LocationManager()
     var _bPictureChanged = false
     var _bAllowComeBack = false
     var _bModification = false
@@ -88,7 +90,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 self.textLocation2.text=expense.Location2
                 self.textComments.text=expense.Comments
                 self.textExpenseValue.text = "\((expense.ExpenseValue*100).rounded()/100)"
-                self.textPricexLiterValue.text = "\((expense.PricexLiter*100).rounded()/100)"
+                self.textPricexLiterValue.text = "\((expense.PricexLiter*1000).rounded()/1000)"
                 self.textOdometerValue.text = "\((expense.OdometerEnd*1000).rounded()/1000)"
                 self.textDistance2Ignore.text = "\((expense.Distance2Ignore*1000).rounded()/1000)"
 
@@ -113,8 +115,14 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
             }
         } else {
             self.textOdometerValue.text = _currentTrip != nil ? "\(((_currentTrip!.OdometerStart + _currentTrip!.TotalDistance)*1000).rounded()/1000)" : ""
+            self.textExpenseDescription.text = "Petrol"
         }
-        
+        Config.sharedInstance.locationManager.delegate = self
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        Config.sharedInstance.locationManager.delegate = nil
     }
     
     override func shouldPopOnBackButton() -> Bool
@@ -322,6 +330,12 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         self.present(ac, animated: true, completion: nil)
     }
     
+    @IBAction func buttonDetectLocation1_Clicked(_ sender: UIButton) {
+        Config.sharedInstance.locationManager.getCurrentPlaceForLocation(.LOCATION1)        
+    }
+    @IBAction func buttonDetectLocation2_Clicked(_ sender: UIButton) {
+        Config.sharedInstance.locationManager.getCurrentPlaceForLocation(.LOCATION2)
+    }
     // MARK: *************** Calculations **************
     func loadGoogleAddBanner()
     {
@@ -638,6 +652,27 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
     {
         textField.resignFirstResponder()
         return true
+    }
+    // MARK: **************** LocationManager Delegate **********
+    func LocationManagerFinishedLoadingData(reason: DELEGATE_REASON, withObject a_item: Any?) {
+        switch reason {
+        case .LOCATION1:
+            if let value = a_item as? String {
+                self.textLocation1.text = value
+            }
+        case .LOCATION2:
+            if let value = a_item as? String {
+                self.textLocation2.text = value
+            }
+        case .LOCATION_OBJECT:
+            if let value = a_item as? CLLocation {
+                
+            }
+        default:
+            let banner = NotificationBanner(title: "Error", subtitle: "Current Location cannot be retrieved" , style: .danger)
+            banner.duration = 5
+            banner.show()
+        }
     }
     
     // MARK: *********************** IMAGE FUNCTIONS ****************

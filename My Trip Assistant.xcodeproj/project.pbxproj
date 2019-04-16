@@ -12,6 +12,15 @@
 		8816C890225652870044B155 /* SelectDateViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8816C88D225652870044B155 /* SelectDateViewController.swift */; };
 		8816C891225652870044B155 /* AddTripViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8816C88E225652870044B155 /* AddTripViewController.swift */; };
 		8816C89822565B8D0044B155 /* DefaultImageTrip1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 8816C89722565B8D0044B155 /* DefaultImageTrip1.jpg */; };
+		88239C21226203B10028CA4F /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88239C20226203B10028CA4F /* LocationManager.swift */; };
+		88239C23226338980028CA4F /* TripLocationsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88239C22226338980028CA4F /* TripLocationsViewController.swift */; };
+		88239C2822647B870028CA4F /* MapPin_Petrol_32.png in Resources */ = {isa = PBXBuildFile; fileRef = 88239C2722647B870028CA4F /* MapPin_Petrol_32.png */; };
+		88239C2E226486070028CA4F /* MapPin_Tolls_32.png in Resources */ = {isa = PBXBuildFile; fileRef = 88239C29226486070028CA4F /* MapPin_Tolls_32.png */; };
+		88239C2F226486070028CA4F /* MapPin_Accomodation_32.png in Resources */ = {isa = PBXBuildFile; fileRef = 88239C2A226486070028CA4F /* MapPin_Accomodation_32.png */; };
+		88239C30226486070028CA4F /* MapPin_Transport_32.png in Resources */ = {isa = PBXBuildFile; fileRef = 88239C2B226486070028CA4F /* MapPin_Transport_32.png */; };
+		88239C31226486070028CA4F /* MapPin_Food_32.png in Resources */ = {isa = PBXBuildFile; fileRef = 88239C2C226486070028CA4F /* MapPin_Food_32.png */; };
+		88239C32226486070028CA4F /* MapPin_Other.png in Resources */ = {isa = PBXBuildFile; fileRef = 88239C2D226486070028CA4F /* MapPin_Other.png */; };
+		88239C342264A11F0028CA4F /* MapPin_Other_32.png in Resources */ = {isa = PBXBuildFile; fileRef = 88239C332264A11F0028CA4F /* MapPin_Other_32.png */; };
 		885E636A2246124900348B8C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885E63692246124900348B8C /* AppDelegate.swift */; };
 		885E636F2246124900348B8C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 885E636D2246124900348B8C /* Main.storyboard */; };
 		885E63712246124B00348B8C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 885E63702246124B00348B8C /* Assets.xcassets */; };
@@ -43,6 +52,7 @@
 		88A7AE152254AC9400D9F5A5 /* DefaultVehiclePlane.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 88A7AE122254AC9400D9F5A5 /* DefaultVehiclePlane.jpg */; };
 		88A7AE162254AC9400D9F5A5 /* DefaultVehicleTrain.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 88A7AE132254AC9400D9F5A5 /* DefaultVehicleTrain.jpg */; };
 		88A7AE182254BC8F00D9F5A5 /* DefaultVehicleNo.png in Resources */ = {isa = PBXBuildFile; fileRef = 88A7AE172254BC8E00D9F5A5 /* DefaultVehicleNo.png */; };
+		88F83D1C226606AC001D7A53 /* appIcon2_1024.png in Resources */ = {isa = PBXBuildFile; fileRef = 88F83D1B226606AC001D7A53 /* appIcon2_1024.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -52,6 +62,15 @@
 		8816C88D225652870044B155 /* SelectDateViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SelectDateViewController.swift; sourceTree = "<group>"; };
 		8816C88E225652870044B155 /* AddTripViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddTripViewController.swift; sourceTree = "<group>"; };
 		8816C89722565B8D0044B155 /* DefaultImageTrip1.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = DefaultImageTrip1.jpg; sourceTree = "<group>"; };
+		88239C20226203B10028CA4F /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		88239C22226338980028CA4F /* TripLocationsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripLocationsViewController.swift; sourceTree = "<group>"; };
+		88239C2722647B870028CA4F /* MapPin_Petrol_32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MapPin_Petrol_32.png; sourceTree = "<group>"; };
+		88239C29226486070028CA4F /* MapPin_Tolls_32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MapPin_Tolls_32.png; sourceTree = "<group>"; };
+		88239C2A226486070028CA4F /* MapPin_Accomodation_32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MapPin_Accomodation_32.png; sourceTree = "<group>"; };
+		88239C2B226486070028CA4F /* MapPin_Transport_32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MapPin_Transport_32.png; sourceTree = "<group>"; };
+		88239C2C226486070028CA4F /* MapPin_Food_32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MapPin_Food_32.png; sourceTree = "<group>"; };
+		88239C2D226486070028CA4F /* MapPin_Other.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MapPin_Other.png; sourceTree = "<group>"; };
+		88239C332264A11F0028CA4F /* MapPin_Other_32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MapPin_Other_32.png; sourceTree = "<group>"; };
 		885E63662246124900348B8C /* My Trip Assistant.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "My Trip Assistant.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		885E63692246124900348B8C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		885E636E2246124900348B8C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
@@ -85,6 +104,7 @@
 		88A7AE122254AC9400D9F5A5 /* DefaultVehiclePlane.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = DefaultVehiclePlane.jpg; sourceTree = SOURCE_ROOT; };
 		88A7AE132254AC9400D9F5A5 /* DefaultVehicleTrain.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = DefaultVehicleTrain.jpg; sourceTree = SOURCE_ROOT; };
 		88A7AE172254BC8E00D9F5A5 /* DefaultVehicleNo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = DefaultVehicleNo.png; sourceTree = SOURCE_ROOT; };
+		88F83D1B226606AC001D7A53 /* appIcon2_1024.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = appIcon2_1024.png; path = "../../../../Documents/iPhone Icons/MyTripAssistant/AppIcon/appIcon2_1024.png"; sourceTree = "<group>"; };
 		A91C8B8D6B795099378645B9 /* Pods-My Trip Assistant.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-My Trip Assistant.release.xcconfig"; path = "Pods/Target Support Files/Pods-My Trip Assistant/Pods-My Trip Assistant.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -121,6 +141,7 @@
 			isa = PBXGroup;
 			children = (
 				8816C88C225652870044B155 /* CurrentTripViewController.swift */,
+				88239C22226338980028CA4F /* TripLocationsViewController.swift */,
 			);
 			path = "Current Trip";
 			sourceTree = "<group>";
@@ -132,6 +153,20 @@
 				8816C88D225652870044B155 /* SelectDateViewController.swift */,
 			);
 			path = "Add Trip";
+			sourceTree = "<group>";
+		};
+		88239C2422646F080028CA4F /* MapPins */ = {
+			isa = PBXGroup;
+			children = (
+				88239C332264A11F0028CA4F /* MapPin_Other_32.png */,
+				88239C2A226486070028CA4F /* MapPin_Accomodation_32.png */,
+				88239C2C226486070028CA4F /* MapPin_Food_32.png */,
+				88239C2D226486070028CA4F /* MapPin_Other.png */,
+				88239C29226486070028CA4F /* MapPin_Tolls_32.png */,
+				88239C2B226486070028CA4F /* MapPin_Transport_32.png */,
+				88239C2722647B870028CA4F /* MapPin_Petrol_32.png */,
+			);
+			path = MapPins;
 			sourceTree = "<group>";
 		};
 		885E635D2246124900348B8C = {
@@ -171,6 +206,8 @@
 		885E637B224622F900348B8C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				88F83D1B226606AC001D7A53 /* appIcon2_1024.png */,
+				88239C2422646F080028CA4F /* MapPins */,
 				88A421C422579D69001B21A7 /* DefaultImageExpense1.jpeg */,
 				88A421C022578DFA001B21A7 /* ExpenseBackground.jpg */,
 				8816C89722565B8D0044B155 /* DefaultImageTrip1.jpg */,
@@ -196,6 +233,7 @@
 				885E6394224901DE00348B8C /* Config.swift */,
 				885E639822490F8300348B8C /* Extensions.swift */,
 				885E63902249019A00348B8C /* SQLiteWrapper.swift */,
+				88239C20226203B10028CA4F /* LocationManager.swift */,
 			);
 			path = Classes;
 			sourceTree = "<group>";
@@ -303,17 +341,25 @@
 			buildActionMask = 2147483647;
 			files = (
 				8816C89822565B8D0044B155 /* DefaultImageTrip1.jpg in Resources */,
+				88239C2F226486070028CA4F /* MapPin_Accomodation_32.png in Resources */,
 				885E638722478CE800348B8C /* MainMenu_Vehicles2.jpg in Resources */,
 				885E63742246124B00348B8C /* LaunchScreen.storyboard in Resources */,
+				88239C31226486070028CA4F /* MapPin_Food_32.png in Resources */,
+				88239C2822647B870028CA4F /* MapPin_Petrol_32.png in Resources */,
 				88A7AE152254AC9400D9F5A5 /* DefaultVehiclePlane.jpg in Resources */,
 				885E63712246124B00348B8C /* Assets.xcassets in Resources */,
 				885E63812246311800348B8C /* MainMenu_MyTrips.jpg in Resources */,
 				88A421C122578DFA001B21A7 /* ExpenseBackground.jpg in Resources */,
 				88A7AE182254BC8F00D9F5A5 /* DefaultVehicleNo.png in Resources */,
+				88239C2E226486070028CA4F /* MapPin_Tolls_32.png in Resources */,
 				88A7AE142254AC9400D9F5A5 /* DefaultVehicleShip.jpg in Resources */,
+				88F83D1C226606AC001D7A53 /* appIcon2_1024.png in Resources */,
 				885E636F2246124900348B8C /* Main.storyboard in Resources */,
 				88A7AE162254AC9400D9F5A5 /* DefaultVehicleTrain.jpg in Resources */,
+				88239C30226486070028CA4F /* MapPin_Transport_32.png in Resources */,
+				88239C32226486070028CA4F /* MapPin_Other.png in Resources */,
 				885E638B2247925200348B8C /* MainMenu_CurrentTrip.jpg in Resources */,
+				88239C342264A11F0028CA4F /* MapPin_Other_32.png in Resources */,
 				88A12DF62251F6DE001F7DB6 /* DefaultImageVehicle.jpg in Resources */,
 				88A421C522579D6A001B21A7 /* DefaultImageExpense1.jpeg in Resources */,
 				885E63892247916700348B8C /* MainMenu_AddTrip.png in Resources */,
@@ -386,6 +432,7 @@
 				88A12DF42250059C001F7DB6 /* ImageZoomViewController.swift in Sources */,
 				8816C891225652870044B155 /* AddTripViewController.swift in Sources */,
 				885E63912249019B00348B8C /* SQLiteWrapper.swift in Sources */,
+				88239C23226338980028CA4F /* TripLocationsViewController.swift in Sources */,
 				88A12DEA224E577C001F7DB6 /* VehicleTableViewCell.swift in Sources */,
 				885E636A2246124900348B8C /* AppDelegate.swift in Sources */,
 				8816C890225652870044B155 /* SelectDateViewController.swift in Sources */,
@@ -395,6 +442,7 @@
 				88A421CB225B9E45001B21A7 /* TripTableViewCell.swift in Sources */,
 				8816C88F225652870044B155 /* CurrentTripViewController.swift in Sources */,
 				885E6396224901DE00348B8C /* Common.swift in Sources */,
+				88239C21226203B10028CA4F /* LocationManager.swift in Sources */,
 				88A12DE6224CFCC2001F7DB6 /* Tools.swift in Sources */,
 				885E6397224901DE00348B8C /* Config.swift in Sources */,
 				885E639922490F8300348B8C /* Extensions.swift in Sources */,

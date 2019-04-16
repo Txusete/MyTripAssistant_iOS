@@ -8,6 +8,8 @@
 
 import Foundation
 import UIKit
+import CoreLocation
+import MapKit
 
 enum UNITS {
     case METRIC
@@ -60,6 +62,12 @@ struct Expense {
     var Distance2Ignore = 0.0
 }
 
+struct Place {
+    var Location: CLLocation?
+    var Expens = Expense()
+    var Description = ""
+}
+
 enum EXPENSE_TYPE {
     case PETROL
     case TOLLS
@@ -76,3 +84,13 @@ enum DATE_CALLER {
     case MODIFY_EXPENSE
 }
 
+enum DELEGATE_REASON {
+    case LOCATION1
+    case LOCATION2
+    case ERROR
+    case LOCATION_OBJECT
+}
+
+class CustomPointAnnotation: MKPointAnnotation {
+    var tag: Int!
+}

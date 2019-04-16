@@ -49,5 +49,7 @@
 	<string>You can save photographs in your library</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>You can select pictures from your library</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>You will be able to add location to your expense entries</string>
 </dict>
 </plist>

@@ -14,6 +14,7 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
     
     var _currentTrip: Trip?
     var _imagePicker: UIImagePickerController!
+    var _expenses = [Expense]()
 
     @IBOutlet var GoogleBannerView: GADBannerView!
     @IBOutlet var labelTripName: UILabel!
@@ -168,6 +169,7 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
         var dTotalAccomodation = 0.0
         var dTotalOthers = 0.0
         var petrolExpenses = [Expense]()
+        _expenses.removeAll()
         
         var bSuccess = false
         var strError = ""
@@ -181,6 +183,7 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
         } else {
             for rawExpense in dictResults.values {
                 if let expense = Tools.decodeExpenseFromArray(rawExpense) {
+                    _expenses.append(expense)
                     switch expense.ExpenseType{
                         case .ACCOMODATION:
                             dTotalAccomodation = dTotalAccomodation + expense.ExpenseValue
@@ -415,6 +418,26 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
             if let vc = segue.destination as? ExpensesViewController {
                 vc._currentTrip = self._currentTrip
             }
+        } else if (segue.identifier == "segueShowLocations") {
+            if let vc = segue.destination as? TripLocationsViewController {
+                //vc._currentTrip = self._currentTrip
+                vc._expenses = self._expenses
+            }
+        }
+    }
+    
+    override func shouldPerformSegue(withIdentifier identifier: String, sender: Any?) -> Bool {
+        if identifier == "segueShowLocations" {
+            if(_expenses.count == 0) {
+                let banner = NotificationBanner(title: "Attention!", subtitle: "This Trip has no expenses yet, there are no locations to show" , style: .warning)
+                banner.duration = 5
+                banner.show()
+                return false
+            } else {
+                return true
+            }
+        } else {
+            return true
         }
     }
 }

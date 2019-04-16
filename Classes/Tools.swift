@@ -700,4 +700,13 @@ class Tools: NSObject
             return.OTHERS
         }
     }
+    
+    class func sorterForExpenseByDateDesc(this:Expense, that:Expense) -> Bool
+    {
+        return this.ExpenseDate > that.ExpenseDate
+    }
+    class func sorterForExpenseByDateAsc(this:Expense, that:Expense) -> Bool
+    {
+        return this.ExpenseDate < that.ExpenseDate
+    }
 }

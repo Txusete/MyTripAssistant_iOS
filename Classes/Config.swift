@@ -24,6 +24,9 @@ class Config: NSObject
     var currencyUnit = "€"
     /// In case we have a default trip selected, we can access the values here directly
     var currentTrip: Trip?
+    
+    let locationManager = LocationManager()
+    
     ///Singleton
     fileprivate override init() {
         super.init()

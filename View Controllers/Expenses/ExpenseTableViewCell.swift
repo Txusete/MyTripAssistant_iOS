@@ -10,7 +10,6 @@ import UIKit
 
 class ExpenseTableViewCell: UITableViewCell {
 
-    @IBOutlet var imageExpensePicture: UIImageView!
     @IBOutlet var labelExpenseDesc: UILabel!
     @IBOutlet var labelDate: UILabel!
     @IBOutlet var labelSpent: UILabel!

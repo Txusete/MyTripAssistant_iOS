@@ -67,7 +67,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         let request = GADRequest()
         
         request.testDevices = [Config.GoogleAddsTestDevice,kGADSimulatorID]
-        GoogleBannerView.adUnitID = "ca-app-pub-2234749939542398/3646851108"
+        GoogleBannerView.adUnitID = "ca-app-pub-2234749939542398/6558144382"
         GoogleBannerView.rootViewController = self
         GoogleBannerView.load(request)
     }
@@ -103,6 +103,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         _dTotalTransport = 0.0
         _dTotalAccomodation = 0.0
         _dTotalOthers = 0.0
+        var dMaxOdometer = 0.0
         
         (dictExpenses, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore FROM Expenses WHERE TripID = \(trip.ID) ORDER BY ExpenseDate ASC", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double"])
         
@@ -125,6 +126,9 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
                     case .PETROL:
                         _dTotalPetrol = _dTotalPetrol + expense.ExpenseValue
                         _petrolExpenses.append(expense)
+                        if(dMaxOdometer < expense.OdometerEnd) {
+                            dMaxOdometer = expense.OdometerEnd
+                        }
                     case .TOLLS:
                         _dTotalTolls = _dTotalTolls + expense.ExpenseValue
                         _tollExpenses.append(expense)
@@ -134,47 +138,83 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
                     }
                 }
             }
+            
+            _petrolExpenses.sort(by: Tools.sorterForExpenseByDateAsc)
+            _tollExpenses.sort(by: Tools.sorterForExpenseByDateAsc)
+            _accomodationExpenses.sort(by: Tools.sorterForExpenseByDateAsc)
+            _transportExpenses.sort(by: Tools.sorterForExpenseByDateAsc)
+            _foodExpenses.sort(by: Tools.sorterForExpenseByDateAsc)
+            _otherExpenses.sort(by: Tools.sorterForExpenseByDateAsc)
+            
+            if(_petrolExpenses.count > 0) {
+                //potser acabem d'afegir una nova expense de petrol desde aquesta view, hem de recalcular la distància total del trip
+                self._currentTrip?.TotalDistance = (dMaxOdometer - trip.OdometerStart) > 0 ? (dMaxOdometer - trip.OdometerStart) : 0
+                
+                if( self._currentTrip!.TotalDistance > 0) {
+                    //updatejem BBDD
+                    var bSuccess=false
+                    var strError = ""
+                    var objects = [Any]()
+                    objects.append(self._currentTrip!.TotalDistance)
+                    
+                    (bSuccess,strError) = SQLiteWrapper.sharedInstance.updateRowInTable("Trips", withColumnNames: ["TotalDistance"], andValues: objects, withCondition: "_rowid_ = \(self._currentTrip!.ID)")
+                    
+                    if(!bSuccess){
+                        Tools.alertPopUpWithMessage("There was a problem saving the total distance for this Trip: \(strError). Please try again", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                    }
+                }
+            }
         }
     }
-    
-//    func numberOfRowsForSection(_ section: Int) -> Int {
-//        var expenses = [Expense]()
-//        var currentSection = -1
-//
-//        if(_petrolExpenses.count > 0) {
-//            currentSection = currentSection + 1
-//            if(currentSection == section) {
-//                return _petrolExpenses.count
-//            }
-//        }
-//
-//    }
+
     
     // MARK: ************* Table View Delegates ****************
     func numberOfSections(in tableView: UITableView) -> Int {
-//        var sections = 0
-//
-//        if(_petrolExpenses.count > 0) {
-//            sections = sections + 1
-//        }
-//        if(_tollExpenses.count > 0) {
-//            sections = sections + 1
-//        }
-//        if(_accomodationExpenses.count > 0) {
-//            sections = sections + 1
-//        }
-//        if(_transportExpenses.count > 0) {
-//            sections = sections + 1
-//        }
-//        if(_foodExpenses.count > 0) {
-//            sections = sections + 1
-//        }
-//        if(_otherExpenses.count > 0) {
-//            sections = sections + 1
-//        }
-//
-//        return sections
+
         return 6
+    }
+    
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        switch section {
+        case 0:
+            if(_petrolExpenses.count == 0) {
+                return 1.0
+            } else {
+                return 35
+            }
+        case 1:
+            if(_tollExpenses.count == 0) {
+                return 1.0
+            } else {
+                return 30
+            }
+        case 2:
+            if(_accomodationExpenses.count == 0) {
+                return 1.0
+            } else {
+                return 30
+            }
+        case 3:
+            if(_transportExpenses.count == 0) {
+                return 1.0
+            } else {
+                return 30
+            }
+        case 4:
+            if(_foodExpenses.count == 0) {
+                return 1.0
+            } else {
+                return 30
+            }
+        case 5:
+            if(_otherExpenses.count == 0) {
+                return 1.0
+            } else {
+                return 30
+            }
+        default:
+            return 1.0
+        }
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -202,25 +242,39 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         {
         case 0:
             //Petrol
-            return "Petrol (\((_dTotalPetrol*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
+            return _petrolExpenses.count == 0 ? "" : "Petrol (\((_dTotalPetrol*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
         case 1:
             //Tolls
-            return "Tolls/Parkings (\((_dTotalTolls*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
+            return _tollExpenses.count == 0 ? "" : "Tolls/Parkings (\((_dTotalTolls*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
         case 2:
             //accomodation
-            return "Accomodation (\((_dTotalAccomodation*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
+            return _accomodationExpenses.count == 0 ? "" : "Accomodation (\((_dTotalAccomodation*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
         case 3:
             //Transport
-            return "Transport (\((_dTotalTransport*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
+            return _transportExpenses.count == 0 ? "" : "Transport (\((_dTotalTransport*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
         case 4:
             //Food
-            return "Food (\((_dTotalFood*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
+            return _foodExpenses.count == 0 ? "" : "Food (\((_dTotalFood*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
         case 5:
             //Others
-            return "Others (\((_dTotalOthers*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
+            return _otherExpenses.count == 0 ? "" : "Others (\((_dTotalOthers*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
         default:
             return ""
         }
+    }
+    
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        
+        let myLabel = UILabel()
+        myLabel.frame = CGRect(x: 10, y: 0, width: tableView.frame.width, height: 22)
+        myLabel.font = UIFont.italicSystemFont(ofSize: 24)
+        myLabel.text = self.tableView(tableView, titleForHeaderInSection: section)
+        myLabel.textColor = UIColor.darkGray
+        
+        let headerView = UIView()
+        headerView.addSubview(myLabel)
+        
+        return headerView
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -258,12 +312,6 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
             cell.labelDate.text = "Date: \(expense.ExpenseDate.today2StringNoTime())"
             cell.labelSpent.text = "Spent: \(expense.ExpenseValue)  \(Config.sharedInstance.currencyUnit)"
             cell.labelLocation1.text = expense.Location1
-            
-            //Picture
-            if(Tools.checkIfFileExistsAtDocumentsPath(expense.ExpenseImagePath))
-            {
-                cell.imageExpensePicture.image = Tools.getLocalImageWithPath(expense.ExpenseImagePath)
-            }
         }
         
         return cell
@@ -271,92 +319,112 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
     
     func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath)
     {
-//        if editingStyle == .delete
-//        {
-//            //Eliminar Gasto - Està segur@ de querer eliminar este Gasto?
-//            let ac = UIAlertController(title: "Delete Expense", message:"Are you sure you want to eliminate this Expense? This action cannot be undone", preferredStyle: .actionSheet)
-//            
-//            //Borrar
-//            let eliminar = UIAlertAction(title: "Delete", style: .destructive, handler:
-//            { (alert) in
-//                
-//                //volem esborrar una Despesa
-//                if let trip = Tools.decodeTripFromArray(self._dictTrips[indexPath.row]!) {
-//                    var bSuccess = false
-//                    var strError = ""
-//                    
-//                    //Primer esborrem la entrada a la taula Trips i la seva imatge
-//                    (bSuccess,strError) = SQLiteWrapper.sharedInstance.deleteRowsOnTable("Trips", withCondition: "_rowid_ = \(trip.ID)")
-//                    
-//                    if(!bSuccess) {
-//                        let banner = NotificationBanner(title: "Error deleting Trip", subtitle: strError , style: .warning)
-//                        banner.show()
-//                        return
-//                    } else {
-//                        self.loadTrips()
-//                        self.tableExpenses.reloadData()
-//                    }
-//                    
-//                    (bSuccess,strError) = Tools.deleteFileAtDocumentDirWithName(trip.TripImagePath)
-//                    
-//                    if(!bSuccess) {
-//                        let banner = NotificationBanner(title: "Error deleting Image Trip", subtitle: strError , style: .warning)
-//                        banner.show()
-//                    }
-//                    
-//                    //Finalment esborrem totes les possibles expenses i les seves imatges
-//                    var dictResults = Dictionary<Int,[Any?]>()
-//                    (dictResults,bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore FROM Expenses WHERE TripID = \(trip.ID)", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double"])
-//                    
-//                    if(!bSuccess) {
-//                        let banner = NotificationBanner(title: "Error occurred while retrieving Expenses associated to this trip", subtitle: strError , style: .warning)
-//                        banner.show()
-//                        return
-//                    } else {
-//                        for rawExpense in dictResults.values {
-//                            if let expense = Tools.decodeExpenseFromArray(rawExpense) {
-//                                if(expense.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
-//                                    (bSuccess,strError) = Tools.deleteFileAtDocumentDirWithName(expense.ExpenseImagePath)
-//                                    
-//                                    if(!bSuccess) {
-//                                        let banner = NotificationBanner(title: "Error deleting  Expense image", subtitle: strError , style: .warning)
-//                                        banner.show()
-//                                    }
-//                                }
-//                            }
-//                        }
-//                        
-//                        //finally we delete the expenses from the table itself
-//                        (bSuccess,strError) = SQLiteWrapper.sharedInstance.deleteRowsOnTable("Expenses", withCondition: "TripID = \(trip.ID)")
-//                        
-//                        if(!bSuccess) {
-//                            let banner = NotificationBanner(title: "Error deleting Trip", subtitle: strError , style: .warning)
-//                            banner.show()
-//                        }
-//                    }
-//                } else {
-//                    let banner = NotificationBanner(title: "Error deleting Trip", subtitle: "Found nil" , style: .warning)
-//                    banner.show()
-//                }
-//                
-//                self.toggleEditing()
-//            })
-//            
-//            //Cancelar
-//            let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (alert) in
-//                self.toggleEditing()
-//                
-//            }
-//            
-//            ac.addAction(eliminar)
-//            ac.addAction(cancel)
-//            
-//            ac.popoverPresentationController?.sourceView=self.view
-//            ac.popoverPresentationController?.sourceRect = CGRect(x: self.view.bounds.midX,y: self.view.bounds.maxY, width: 0, height: 0)
-//            ac.popoverPresentationController?.permittedArrowDirections=[]
-//            
-//            self.present(ac, animated: true, completion: nil)
-//        }
+        if editingStyle == .delete
+        {
+            //Eliminar Gasto - Està segur@ de querer eliminar este Gasto?
+            let ac = UIAlertController(title: "Delete Expense", message:"Are you sure you want to eliminate this Expense? This action cannot be undone", preferredStyle: .actionSheet)
+            
+            //Borrar
+            let eliminar = UIAlertAction(title: "Delete", style: .destructive, handler:
+            { (alert) in
+                
+                //volem esborrar una Despesa
+                var currentExpense: Expense?
+                
+                switch indexPath.section
+                {
+                case 0:
+                    //Petrol
+                    currentExpense = self._petrolExpenses[indexPath.row]
+                case 1:
+                    //Tolls
+                    currentExpense = self._tollExpenses[indexPath.row]
+                case 2:
+                    //accomodation
+                    currentExpense = self._accomodationExpenses[indexPath.row]
+                case 3:
+                    //Transport
+                    currentExpense = self._transportExpenses[indexPath.row]
+                case 4:
+                    //Food
+                    currentExpense = self._foodExpenses[indexPath.row]
+                case 5:
+                    //Others
+                    currentExpense = self._otherExpenses[indexPath.row]
+                default:
+                    return
+                }
+                
+                if let expense = currentExpense {
+                    var bSuccess = false
+                    var strError = ""
+                    
+                    //Finalment esborrem la despesa i la seva imatge
+                    
+                    if(expense.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+                        (bSuccess,strError) = Tools.deleteFileAtDocumentDirWithName(expense.ExpenseImagePath)
+                        
+                        if(!bSuccess) {
+                            let banner = NotificationBanner(title: "Error deleting  Expense image", subtitle: strError , style: .warning)
+                            banner.show()
+                        }
+                    }
+                    
+                    //finally we delete the expenses from the table itself
+                    (bSuccess,strError) = SQLiteWrapper.sharedInstance.deleteRowsOnTable("Expenses", withCondition: "_rowid_ = \(expense.ID)")
+                    
+                    if(!bSuccess) {
+                        let banner = NotificationBanner(title: "Error deleting Expense", subtitle: strError , style: .warning)
+                        banner.show()
+                    } else {
+                        switch indexPath.section
+                        {
+                        case 0:
+                            //Petrol
+                            self._petrolExpenses.remove(at: indexPath.row)
+                        case 1:
+                            //Tolls
+                            self._tollExpenses.remove(at: indexPath.row)
+                        case 2:
+                            //accomodation
+                            self._accomodationExpenses.remove(at: indexPath.row)
+                        case 3:
+                            //Transport
+                            self._transportExpenses.remove(at: indexPath.row)
+                        case 4:
+                            //Food
+                            self._foodExpenses.remove(at: indexPath.row)
+                        case 5:
+                            //Others
+                            self._otherExpenses.remove(at: indexPath.row)
+                        default:
+                            return
+                        }
+                    }
+                } else {
+                    let banner = NotificationBanner(title: "Error deleting Expense", subtitle: "Found nil" , style: .warning)
+                    banner.show()
+                }
+                
+                self.toggleEditing()
+                self.tableExpenses.reloadData()
+            })
+            
+            //Cancelar
+            let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (alert) in
+                self.toggleEditing()
+                
+            }
+            
+            ac.addAction(eliminar)
+            ac.addAction(cancel)
+            
+            ac.popoverPresentationController?.sourceView=self.view
+            ac.popoverPresentationController?.sourceRect = CGRect(x: self.view.bounds.midX,y: self.view.bounds.maxY, width: 0, height: 0)
+            ac.popoverPresentationController?.permittedArrowDirections=[]
+            
+            self.present(ac, animated: true, completion: nil)
+        }
     }
     
     
