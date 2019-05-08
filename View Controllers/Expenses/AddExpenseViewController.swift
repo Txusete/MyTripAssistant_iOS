@@ -43,40 +43,20 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
     @IBOutlet var layoutConstraintTopText: NSLayoutConstraint!
     @IBOutlet var labelOdometer: UILabel!
     @IBOutlet var labelDistance2Ignore: UILabel!
+    @IBOutlet var labelDescription: UILabel!
+    @IBOutlet var labelSpent: UILabel!
+    @IBOutlet var labelComments: UILabel!
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.title = "New Expense"
-        
-        let saveButton: UIBarButtonItem = UIBarButtonItem.init(title: "Save", style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.saveButtonClicked(_:)))
+        let saveButton: UIBarButtonItem = UIBarButtonItem.init(title: Translations.sharedInstance.getPrompt4Key("General_Save"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.saveButtonClicked(_:)))
         
         self.navigationItem.rightBarButtonItem = saveButton
         
         _imagePicker =  UIImagePickerController()
         _imagePicker.delegate = self
         _imagePicker.sourceType = .photoLibrary
-    }
-    
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        
-        if(Config.GoogleAddsEnabled) {
-            self.loadGoogleAddBanner()
-        }
-        
-        textLocation1.delegate = self
-        textLocation2.delegate = self
-        textExpenseValue.delegate = self
-        textOdometerValue.delegate = self
-        textDistance2Ignore.delegate = self
-        textPricexLiterValue.delegate = self
-        textExpenseDescription.delegate = self
-        
-        self.labelExpenseDate.text = _selectedDate.today2StringNoTime()
-        
-        self.labelDistance2Ignore.text = "\(Config.sharedInstance.getDistanceUnit()) to Ignore:"
-        self.labelPricexLiter.text = "Price x \(Config.sharedInstance.getVolumeUnit()):"
         
         if(_bModification)
         {
@@ -93,20 +73,20 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 self.textPricexLiterValue.text = "\((expense.PricexLiter*1000).rounded()/1000)"
                 self.textOdometerValue.text = "\((expense.OdometerEnd*1000).rounded()/1000)"
                 self.textDistance2Ignore.text = "\((expense.Distance2Ignore*1000).rounded()/1000)"
-
+                
                 switch expense.ExpenseType {
-                    case .ACCOMODATION:
-                        segmentExpenseTypes.selectedSegmentIndex = 2
-                    case .FOOD:
-                        segmentExpenseTypes.selectedSegmentIndex = 4
-                    case .OTHERS:
-                        segmentExpenseTypes.selectedSegmentIndex = 5
-                    case .PETROL:
-                        segmentExpenseTypes.selectedSegmentIndex = 0
-                    case .TOLLS:
-                        segmentExpenseTypes.selectedSegmentIndex = 1
-                    case .TRANSPORT:
-                        segmentExpenseTypes.selectedSegmentIndex = 3
+                case .ACCOMODATION:
+                    segmentExpenseTypes.selectedSegmentIndex = 2
+                case .FOOD:
+                    segmentExpenseTypes.selectedSegmentIndex = 4
+                case .OTHERS:
+                    segmentExpenseTypes.selectedSegmentIndex = 5
+                case .PETROL:
+                    segmentExpenseTypes.selectedSegmentIndex = 0
+                case .TOLLS:
+                    segmentExpenseTypes.selectedSegmentIndex = 1
+                case .TRANSPORT:
+                    segmentExpenseTypes.selectedSegmentIndex = 3
                 }
                 segmentExpenseTypes_ValueChanged(segmentExpenseTypes)
                 if(Tools.checkIfFileExistsAtDocumentsPath(expense.ExpenseImagePath))  {
@@ -115,8 +95,29 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
             }
         } else {
             self.textOdometerValue.text = _currentTrip != nil ? "\(((_currentTrip!.OdometerStart + _currentTrip!.TotalDistance)*1000).rounded()/1000)" : ""
-            self.textExpenseDescription.text = "Petrol"
+            self.textExpenseDescription.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_petrol")
         }
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        if(Config.GoogleAddsEnabled) {
+            self.loadGoogleAddBanner()
+        }
+        
+        loadPrompts()
+        
+        textLocation1.delegate = self
+        textLocation2.delegate = self
+        textExpenseValue.delegate = self
+        textOdometerValue.delegate = self
+        textDistance2Ignore.delegate = self
+        textPricexLiterValue.delegate = self
+        textExpenseDescription.delegate = self
+        
+        self.labelExpenseDate.text = _selectedDate.today2StringNoTime()
+        
         Config.sharedInstance.locationManager.delegate = self
     }
     
@@ -132,16 +133,16 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
             if(!_bChangesSaved)
             {
                 //Gasto no guardado! - Los cambios efectuados a este Gasto no han sido guardados, està segur@ de querer descartar los cambios?
-                let ac = UIAlertController(title:"Expense not saved!", message: "The changes done to this Expense are not saved, are you sure you want to discard the changes?", preferredStyle: .actionSheet)
+                let ac = UIAlertController(title:Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_expensenotsaved"), message: Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_expensenotsaveddetail"), preferredStyle: .actionSheet)
                 
                 //Descartar Cambios
-                let descartar = UIAlertAction(title: "Discard Changes", style: .destructive, handler: { (alert) in
+                let descartar = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Discard changes"), style: .destructive, handler: { (alert) in
                     self._bAllowComeBack = true
                     self.navigationController?.popViewController(animated: true)
                 })
                 
                 //Cancelar
-                let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (alert) in
+                let cancel = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Cancel"), style: .cancel) { (alert) in
                     self._bAllowComeBack = false
                 }
                 
@@ -183,8 +184,11 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
             self.layoutConstraintTopText.constant = 150
             self.view.layoutIfNeeded()
             
+            //Location:
+            labelLocation1.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_location1")
+            
             if(self.textExpenseDescription.text == "" || self.textIsDefault()) {
-                self.textExpenseDescription.text = "Petrol"
+                self.textExpenseDescription.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_petrol")
             }
         case 1:
             //Tolls
@@ -200,8 +204,11 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
             self.layoutConstraintTopText.constant = 15
             self.view.layoutIfNeeded()
             
+            //Location:
+            labelLocation1.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_location1")
+            
             if(self.textExpenseDescription.text == "" || self.textIsDefault()) {
-                self.textExpenseDescription.text = "Toll"
+                self.textExpenseDescription.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_Tolls")
             }
         case 2:
             //Accomodation
@@ -217,8 +224,11 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
             self.layoutConstraintTopText.constant = 15
             self.view.layoutIfNeeded()
             
+            //Location:
+            labelLocation1.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_location1")
+            
             if(self.textExpenseDescription.text == "" || self.textIsDefault()) {
-                self.textExpenseDescription.text = "Accommodation"
+                self.textExpenseDescription.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_accomodation")
             }
         case 3:
             //Transport
@@ -235,11 +245,12 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
             self.view.layoutIfNeeded()
             
             if(self.textExpenseDescription.text == "" || self.textIsDefault()) {
-                self.textExpenseDescription.text = "Transport"
+                self.textExpenseDescription.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_transport")
             }
-            
-            labelLocation1.text = "From:"
-            labelLocation2.text = "To:"
+            //From:
+            labelLocation1.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_from")
+            //To:
+            labelLocation2.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_to")
         case 4:
             //Food
             labelLocation2.isHidden = true
@@ -254,8 +265,11 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
             self.layoutConstraintTopText.constant = 15
             self.view.layoutIfNeeded()
             
+            //Location:
+            labelLocation1.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_location1")
+            
             if(self.textExpenseDescription.text == "" || self.textIsDefault()) {
-                self.textExpenseDescription.text = "Food"
+                self.textExpenseDescription.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_food")
             }
         case 5:
             //Others
@@ -271,8 +285,11 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
             self.layoutConstraintTopText.constant = 15
             self.view.layoutIfNeeded()
             
+            //Location:
+            labelLocation1.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_location1")
+            
             if(self.textExpenseDescription.text == "" || self.textIsDefault()) {
-                self.textExpenseDescription.text = "Others"
+                self.textExpenseDescription.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_others")
             }
         default:
             labelLocation2.isHidden = true
@@ -292,10 +309,10 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
     @IBAction func imageTapped(_ sender: UITapGestureRecognizer)
     {
         //Seleccionar Imagen - Elegir fuente de la imagen. \nSe recomienda utilizar imagenes en formato apaisado
-        let ac = UIAlertController(title: "Select Image", message: "Choose image source", preferredStyle: .actionSheet)
+        let ac = UIAlertController(title: Translations.sharedInstance.getPrompt4Key("General_Select image"), message: Translations.sharedInstance.getPrompt4Key("General_Select image source"), preferredStyle: .actionSheet)
         
         //Ampliar Imagen
-        let zoom = UIAlertAction(title: "Zoom In", style: .destructive, handler: { (alert) in
+        let zoom = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Zoom in"), style: .destructive, handler: { (alert) in
             let popOverVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "sceneImageZoom") as! ImageZoomViewController
             
             popOverVC._image2Use = self.imageExpensePicture.image
@@ -306,16 +323,15 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         })
         
         //Cámara
-        let camera = UIAlertAction(title: "Camera", style: .default, handler: { (alert) in
+        let camera = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Camera"), style: .default, handler: { (alert) in
             self.openCamera()
         })
         //Galería
-        let gallery = UIAlertAction(title: "Gallery", style: .default) { (alert) in
+        let gallery = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Gallery"), style: .default) { (alert) in
             self.openGallary()
         }
         //Cancel
-        let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (alert) in
-            
+        let cancel = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Cancel"), style: .cancel) { (alert) in
         }
         
         ac.addAction(zoom)
@@ -336,6 +352,33 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
     @IBAction func buttonDetectLocation2_Clicked(_ sender: UIButton) {
         Config.sharedInstance.locationManager.getCurrentPlaceForLocation(.LOCATION2)
     }
+    // MARK: ************** Load Prompts  ********************
+    func loadPrompts()
+    {
+        if(self._bModification){
+            self.title = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_titleModif")
+        } else {
+            self.title = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_title")
+        }
+         segmentExpenseTypes.setTitle(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_petrol"), forSegmentAt: 0)
+        segmentExpenseTypes.setTitle(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_Tolls"), forSegmentAt: 1)
+        segmentExpenseTypes.setTitle(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_accomodation"), forSegmentAt: 2)
+        segmentExpenseTypes.setTitle(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_transport"), forSegmentAt: 3)
+        segmentExpenseTypes.setTitle(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_food"), forSegmentAt: 4)
+        segmentExpenseTypes.setTitle(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_others"), forSegmentAt: 5)
+        labelDescription.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_description")
+        labelExpenseDate.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_expensedate")
+        labelSpent.text = Translations.sharedInstance.getPrompt4Key("TripLocations_Spent") + ":"
+        labelLocation1.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_location1")
+        labelLocation2.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_location1")
+        labelPricexLiter.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_pricexliter") + " " +  Config.sharedInstance.getVolumeUnit() + ":"
+        labelOdometer.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_odometer")
+        labelDistance2Ignore.text = Config.sharedInstance.getDistanceUnit() + " " + Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_km2ignore")
+        labelComments.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_comments")
+        buttonDetectLocation1.setTitle(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_detectlocation"), for: .normal)
+        buttonDetectLocation2.setTitle(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_detectlocation"), for: .normal)
+       
+    }
     // MARK: *************** Calculations **************
     func loadGoogleAddBanner()
     {
@@ -348,7 +391,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
     }
     
     func textIsDefault() -> Bool {
-        if(textExpenseDescription?.text == "Petrol" || textExpenseDescription?.text == "Toll" || textExpenseDescription?.text == "Accommodation" || textExpenseDescription?.text == "Food" || textExpenseDescription?.text == "Transport" || textExpenseDescription?.text == "Others") {
+        if(textExpenseDescription?.text == Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_petrol") || textExpenseDescription?.text == Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_Tolls") || textExpenseDescription?.text == Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_accomodation") || textExpenseDescription?.text == Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_food") || textExpenseDescription?.text == Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_transport") || textExpenseDescription?.text == Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_others")) {
             return true
         } else {
             return false
@@ -422,10 +465,10 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
             {
                 //volem desar els canvis a una despesa ja existent
                 //Modificar Gasto - Está segur@ de querer modificar los datos de este Gasto? Los cambios no se podrán deshacer
-                let ac = UIAlertController(title: "Question!", message:  "Are you sure you want to modify the data for this Expense? The changes cannot be undone", preferredStyle: .actionSheet)
+                let ac = UIAlertController(title: Translations.sharedInstance.getPrompt4Key("General_Question"), message:  Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_modifyexpensedetail"), preferredStyle: .actionSheet)
 
                 //Guardar cambios
-                let descartar = UIAlertAction(title: "Save changes", style: .default, handler: { (alert) in
+                let descartar = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Save changes"), style: .default, handler: { (alert) in
 
                     if(self.saveExpense())
                     {
@@ -436,7 +479,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                     else
                     {
                         //No se han podido guardar los datos de este gasto en la base de datos, inténtelo más tarde!
-                        let ac2 = UIAlertController(title: "ERROR!", message: "There was a problem saving the changes for this Expense, please try again", preferredStyle: .actionSheet)
+                        let ac2 = UIAlertController(title: "ERROR!", message: Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_errorsavingexpensedetail"), preferredStyle: .actionSheet)
                         ac2.popoverPresentationController?.sourceView=self.view
                         ac2.popoverPresentationController?.sourceRect = CGRect(x: self.view.bounds.midX,y: self.view.bounds.maxY, width: 0, height: 0)
                         ac2.popoverPresentationController?.permittedArrowDirections=[]
@@ -445,7 +488,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 })
 
                 //Cancelar
-                let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (alert) in
+                let cancel = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Cancel"), style: .cancel) { (alert) in
                     self._bAllowComeBack = false
                 }
 
@@ -467,7 +510,8 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 if let trip = _currentTrip{
                     if(expenseType() == .PETROL){
                         if((trip.OdometerStart+trip.TotalDistance) >= Double(textOdometerValue.text!.replacingOccurrences(of: ",", with: ".").numbers)! ) {
-                            Tools.alertPopUpWithMessage("The Odometer value cannot be smaller than the current Trip Odometer value", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                            //The Odometer value cannot be smaller than the current Trip Odometer value
+                            Tools.alertPopUpWithMessage(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_odometertoolow"), withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                             return
                         }
                     }
@@ -486,7 +530,8 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         case 0:
             //.PETROL
             if((textExpenseDescription.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="" || textExpenseValue.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="" || textPricexLiterValue.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="" || textExpenseValue.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="" || textOdometerValue.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="") && !_bPictureChanged) {
-                Tools.alertPopUpWithMessage("Please fill the Expense Name,Value,Price x \(Config.sharedInstance.getVolumeUnit()) and odometer fields at least", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                //Please fill the Expense Name,Value,Price x / and odometer fields at least
+                Tools.alertPopUpWithMessage("\(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_errorfieldsmissing1")) \(Config.sharedInstance.getVolumeUnit()) \(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_errorfieldsmissing2"))", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                 return false
             } else {
                 return true
@@ -494,7 +539,8 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         case 1:
             // .TOLLS
             if((textExpenseDescription.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="" || textExpenseValue.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="") && !_bPictureChanged) {
-                Tools.alertPopUpWithMessage("Please fill the Expense Name and Value fields at least", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                //Please fill the Expense Name and Value fields at least
+                Tools.alertPopUpWithMessage(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_errorfieldsmissing3"), withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                 return false
             } else {
                 return true
@@ -502,7 +548,8 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         case 2:
             // .ACCOMODATION
             if((textExpenseDescription.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="" || textExpenseValue.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="") && !_bPictureChanged) {
-                Tools.alertPopUpWithMessage("Please fill the Expense Name and Value fields at least", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                //Please fill the Expense Name and Value fields at least
+                Tools.alertPopUpWithMessage(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_errorfieldsmissing3"), withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                 return false
             } else {
                 return true
@@ -510,7 +557,8 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         case 3:
             // .TRANSPORT
             if((textExpenseDescription.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="" || textExpenseValue.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="" || textLocation1.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="" ) && !_bPictureChanged) {
-                Tools.alertPopUpWithMessage("Please fill the Expense Name,Value and From fields at least", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                //Please fill the Expense Name and Value fields at least
+                Tools.alertPopUpWithMessage(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_errorfieldsmissing3"), withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                 return false
             } else {
                 return true
@@ -518,7 +566,8 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         case 4:
             // .FOOD
             if((textExpenseDescription.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="" || textExpenseValue.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="") && !_bPictureChanged) {
-                Tools.alertPopUpWithMessage("Please fill the Expense Name and Value fields at least", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                //Please fill the Expense Name and Value fields at least
+                Tools.alertPopUpWithMessage(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_errorfieldsmissing3"), withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                 return false
             } else {
                 return true
@@ -526,7 +575,8 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         case 5:
             // .OTHERS
             if((textExpenseDescription.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="" || textExpenseValue.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="") && !_bPictureChanged) {
-                Tools.alertPopUpWithMessage("Please fill the Expense Name and Value fields at least", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                //Please fill the Expense Name and Value fields at least
+                Tools.alertPopUpWithMessage(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_errorfieldsmissing3"), withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                 return false
             } else {
                 return true
@@ -534,7 +584,8 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         default:
             // .OTHERS
             if((textExpenseDescription.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="" || textExpenseValue.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="") && !_bPictureChanged) {
-                Tools.alertPopUpWithMessage("Please fill the Expense Name and Value fields at least", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                //Please fill the Expense Name and Value fields at least
+                Tools.alertPopUpWithMessage(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_errorfieldsmissing3"), withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                 return false
             } else {
                 return true
@@ -585,7 +636,8 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 (bSuccess,strError) = SQLiteWrapper.sharedInstance.updateRowInTable("Expenses", withColumnNames: ["ExpenseType", "ExpenseDescription", "ExpenseDate", "Comments", "ImagePath", "Location1", "Location2", "PricexLiter", "OdometerEnd", "Value", "Distance2Ignore"], andValues: objects, withCondition: "_rowid_ = \(_expense2Modif!.ID)")
 
                 if(!bSuccess){
-                    Tools.alertPopUpWithMessage("There was a problem saving the changes for this Expense: \(strError). Please try again", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                    //There was a problem saving the changes for this Expense
+                    Tools.alertPopUpWithMessage("\(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_errorsavingexpensedetail")) \(strError)", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                 }
             }
         }
@@ -616,7 +668,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
 
                 Tools.saveImageToLocalPath(expense.ExpenseImagePath, withImage: imageExpensePicture.image!, andCompressionFactor: 0.5, andResizeWithWidth: 400)
 
-                //Afegim el vehicle a la BBDD
+                //Afegim la expense a la BBDD
                 var objects = [Any]()
                 var strError = ""
 
@@ -637,11 +689,13 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 (bSuccess,strError) = SQLiteWrapper.sharedInstance.insertRowInTable("Expenses", withColumnNames: "TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore", andValues: objects)
 
                 if(!bSuccess) {
-                    Tools.alertPopUpWithMessage("There was a problem saving the changes for this Expense: \(strError). Please try again", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                    //There was a problem saving the changes for this Expense: \(strError). Please try again
+                    Tools.alertPopUpWithMessage("\(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_errorsavingexpensedetail")) \(strError)", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                 }
                 return bSuccess
             } else {
-                Tools.alertPopUpWithMessage("There was a problem saving the changes for this Expense, Current trip not found", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                //"There was a problem saving the changes for this Expense, Current trip not found"
+                Tools.alertPopUpWithMessage(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_errorsavingexpensedetail2"), withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
             }
         }
         
@@ -665,11 +719,13 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 self.textLocation2.text = value
             }
         case .LOCATION_OBJECT:
-            if let value = a_item as? CLLocation {
-                
-            }
+//            if let value = a_item as? CLLocation {
+//
+//            }
+            break
         default:
-            let banner = NotificationBanner(title: "Error", subtitle: "Current Location cannot be retrieved" , style: .danger)
+            //Current Location cannot be retrieved
+            let banner = NotificationBanner(title: "Error", subtitle: Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_locationcantberetrieved") , style: .danger)
             banner.duration = 5
             banner.show()
         }
@@ -685,8 +741,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         }
         else {
             //Atención! - Este dispositivo no tiene cámara!
-            let alertWarning1 = UIAlertController(title: "Attention!", message: "This device doesnt have a camera!", preferredStyle: .alert)
-            
+            let alertWarning1 = UIAlertController(title: Translations.sharedInstance.getPrompt4Key("General_Attention"), message: Translations.sharedInstance.getPrompt4Key("General_No camera"), preferredStyle: .alert)
             
             self.present(alertWarning1, animated: true, completion: nil)
         }

@@ -37,19 +37,16 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.title = "Vehicle Summary"
         textOdometer.delegate = self
         textVehicleName.delegate = self
         
-        let saveButton: UIBarButtonItem = UIBarButtonItem.init(title: "Save", style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.saveButtonClicked(_:)))
+        let saveButton: UIBarButtonItem = UIBarButtonItem.init(title: Translations.sharedInstance.getPrompt4Key("General_Save"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.saveButtonClicked(_:)))
         
         self.navigationItem.rightBarButtonItem = saveButton
         
         _imagePicker =  UIImagePickerController()
         _imagePicker.delegate = self
         _imagePicker.sourceType = .photoLibrary
-        
-        loadLabels()
         
         if(_bModification)
         {
@@ -83,6 +80,7 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
+        loadPrompts()
         if(Config.GoogleAddsEnabled) {
             self.loadGoogleAddBanner()
         }
@@ -95,16 +93,16 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
             if(!_bChangesSaved)
             {
                 //Vehículo no guardado! - Los cambios efectuados a este vehículo no han sido guardados, està segur@ de querer descartar los cambios?
-                let ac = UIAlertController(title:"Vehicle not saved!", message: "The changes done to this Vehicle are not saved, are you sure you want to discard the changes?", preferredStyle: .actionSheet)
+                let ac = UIAlertController(title:Translations.sharedInstance.getPrompt4Key("AddVehicleViewController_vehiclenotsaved"), message: Translations.sharedInstance.getPrompt4Key("AddVehicleViewController_vehiclenotsaveddetail"), preferredStyle: .actionSheet)
                 
                 //Descartar Cambios
-                let descartar = UIAlertAction(title: "Discard Changes", style: .destructive, handler: { (alert) in
+                let descartar = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Discard changes"), style: .destructive, handler: { (alert) in
                     self._bAllowComeBack = true
                     self.navigationController?.popViewController(animated: true)
                 })
                 
                 //Cancelar
-                let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (alert) in
+                let cancel = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Cancel"), style: .cancel) { (alert) in
                     self._bAllowComeBack = false
                 }
                 
@@ -129,10 +127,10 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
     @IBAction func imageTapped(_ sender: UITapGestureRecognizer)
     {
         //Seleccionar Imagen - Elegir fuente de la imagen. \nSe recomienda utilizar imagenes en formato apaisado
-        let ac = UIAlertController(title: "Select Image", message: "Choose image source", preferredStyle: .actionSheet)
+        let ac = UIAlertController(title: Translations.sharedInstance.getPrompt4Key("General_Select image"), message: Translations.sharedInstance.getPrompt4Key("General_Select image source"), preferredStyle: .actionSheet)
         
         //Ampliar Imagen
-        let zoom = UIAlertAction(title: "Zoom In", style: .destructive, handler: { (alert) in
+        let zoom = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Zoom in"), style: .destructive, handler: { (alert) in
             let popOverVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "sceneImageZoom") as! ImageZoomViewController
             
             popOverVC._image2Use = self.imageVehiclePicture.image
@@ -143,16 +141,15 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
         })
         
         //Cámara
-        let camera = UIAlertAction(title: "Camera", style: .default, handler: { (alert) in
+        let camera = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Camera"), style: .default, handler: { (alert) in
             self.openCamera()
         })
         //Galería
-        let gallery = UIAlertAction(title: "Gallery", style: .default) { (alert) in
+        let gallery = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Gallery"), style: .default) { (alert) in
             self.openGallary()
         }
         //Cancel
-        let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (alert) in
-            
+        let cancel = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Cancel"), style: .cancel) { (alert) in
         }
         
         ac.addAction(zoom)
@@ -166,15 +163,24 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
         
         self.present(ac, animated: true, completion: nil)
     }
-    
-    // MARK: *************** Calculations **************
-    func loadLabels() {
-        self.labelAvgeConsumptionx100.text = "Avge. Consumption (\(Config.sharedInstance.getConsumptionUnits(forSingleUnit: false))):"
-        self.labelAvgeConsumptionSingle.text = "Avge. Consumption (\(Config.sharedInstance.getConsumptionUnits(forSingleUnit: true))):"
-        self.labelAvgeDistance.text = "Avge. Distance (\(Config.sharedInstance.getDistanceUnit())/\(Config.sharedInstance.getVolumeUnit())):"
-        self.labelAvgeDistanceRefueling.text = "Avge. Distance x Refueling (\(Config.sharedInstance.getDistanceUnit())):"
+    // MARK: ************** Load Prompts  ********************
+    func loadPrompts()
+    {
+        if(self._bModification){
+            self.title = Translations.sharedInstance.getPrompt4Key("AddVehicleViewController_titleModif")
+        } else {
+            self.title = Translations.sharedInstance.getPrompt4Key("AddVehicleViewController_title")
+        }
+        labelVehicleName.text = Translations.sharedInstance.getPrompt4Key("AddVehicleViewController_vehiName")
+        labelOdometer.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_odometer")
+        
+        labelAvgeConsumptionx100.text = "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_avge consumption"))  (\(Config.sharedInstance.getConsumptionUnits(forSingleUnit: false))):"
+        labelAvgeConsumptionSingle.text = "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_avge consumption"))  (\(Config.sharedInstance.getConsumptionUnits(forSingleUnit: true))):"
+        labelAvgeDistance.text = "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_avge distance"))  (\(Config.sharedInstance.getDistanceUnit())/\(Config.sharedInstance.getVolumeUnit())):"
+        labelAvgeDistanceRefueling.text = "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_avge distance x refueling"))  (\(Config.sharedInstance.getDistanceUnit())):"
+        
     }
-    
+    // MARK: *************** Calculations **************
     func loadGoogleAddBanner()
     {
         let request = GADRequest()
@@ -229,10 +235,10 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
             {
                 //volem desar els canvis a un vehicle ja existent
                 //Modificar Paso - Está segur@ de querer modificar los datos de este vehiculo? Los cambios no se podrán deshacer
-                let ac = UIAlertController(title: "Question!", message:  "Are you sure you want to modify the data for this Vehicle? The changes cannot be undone", preferredStyle: .actionSheet)
+                let ac = UIAlertController(title: Translations.sharedInstance.getPrompt4Key("General_Question"), message:  Translations.sharedInstance.getPrompt4Key("AddVehicleViewController_modifyvehicledetail"), preferredStyle: .actionSheet)
                 
                 //Guardar cambios
-                let descartar = UIAlertAction(title: "Save changes", style: .default, handler: { (alert) in
+                let descartar = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Save changes"), style: .default, handler: { (alert) in
                     
                     if(self.saveVehicle())
                     {
@@ -243,7 +249,7 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
                     else
                     {
                         //No se han podido guardar los datos de este vehículo en la base de datos, inténtelo más tarde!
-                        let ac2 = UIAlertController(title: "ERROR!", message: "There was a problem saving the changes for this Vehicle, please try again", preferredStyle: .actionSheet)
+                        let ac2 = UIAlertController(title: "ERROR!", message: Translations.sharedInstance.getPrompt4Key("AddVehicleViewController_errorsavingvehicle"), preferredStyle: .actionSheet)
                         ac2.popoverPresentationController?.sourceView=self.view
                         ac2.popoverPresentationController?.sourceRect = CGRect(x: self.view.bounds.midX,y: self.view.bounds.maxY, width: 0, height: 0)
                         ac2.popoverPresentationController?.permittedArrowDirections=[]
@@ -252,7 +258,7 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
                 })
                 
                 //Cancelar
-                let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (alert) in
+                let cancel = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Cancel"), style: .cancel) { (alert) in
                     self._bAllowComeBack = false
                 }
                 
@@ -273,7 +279,7 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
             if((textVehicleName.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="" || textOdometer.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="") && !_bPictureChanged)
             {
                 //No puede añadirse un Vehículo vacío
-                Tools.alertPopUpWithMessage("Please fill the Vehicle Name and the Odometer fields", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                Tools.alertPopUpWithMessage(Translations.sharedInstance.getPrompt4Key("AddVehicleViewController_missingFields"), withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
             }
             else
             {
@@ -314,7 +320,8 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
                 (bSuccess,strError) = SQLiteWrapper.sharedInstance.updateRowInTable("Vehicles", withColumnNames: ["VehicleName","Odometer","ImagePath"], andValues: objects, withCondition: "_rowid_ = \(_vehicle2Modify!.ID)")
                 
                 if(!bSuccess){
-                     Tools.alertPopUpWithMessage("There was a problem saving the changes for this Vehicle: \(strError). Please try again", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                    //There was a problem saving the changes for this Vehicle: \(strError). Please try again"
+                     Tools.alertPopUpWithMessage("\(Translations.sharedInstance.getPrompt4Key("AddVehicleViewController_missingFields")) \(strError)", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                 }
             }
         }
@@ -350,7 +357,8 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
             (bSuccess,strError) = SQLiteWrapper.sharedInstance.insertRowInTable("VEHICLES", withColumnNames: "VehicleName,Odometer,AvgeConsumptionSingle,AvgeConsumptionX100,ImagePath,AvgeKMxDeposit,AvgeDistancePerLitre,DefaultVehicle", andValues: objects)
             
             if(!bSuccess) {
-                Tools.alertPopUpWithMessage("There was a problem saving the changes for this Vehicle: \(strError). Please try again", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                //There was a problem saving the changes for this Vehicle: \(strError). Please try again"
+                Tools.alertPopUpWithMessage("\(Translations.sharedInstance.getPrompt4Key("AddVehicleViewController_missingFields")) \(strError)", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
             }
             return bSuccess
         }
@@ -377,8 +385,7 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
         }
         else {
             //Atención! - Este dispositivo no tiene cámara!
-            let alertWarning1 = UIAlertController(title: "Attention!", message: "This device doesnt have a camera!", preferredStyle: .alert)
-            
+            let alertWarning1 = UIAlertController(title: Translations.sharedInstance.getPrompt4Key("General_Attention"), message: Translations.sharedInstance.getPrompt4Key("General_No camera"), preferredStyle: .alert)
             
             self.present(alertWarning1, animated: true, completion: nil)
         }

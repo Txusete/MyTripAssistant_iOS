@@ -32,7 +32,7 @@ class VehiclesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         if(Config.GoogleAddsEnabled) {
             self.loadGoogleAddBanner()
         }
-        
+        loadPrompts()
         loadVehicles()        
         tableVehicles.reloadData()
     }
@@ -41,11 +41,22 @@ class VehiclesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         let storyBoard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
         let vc = storyBoard.instantiateViewController(withIdentifier: "sceneAddVehicle") as! AddVehicleViewController
         //vc._recipeType = self._recipeType
+        let backItem = UIBarButtonItem()
+        backItem.title = Translations.sharedInstance.getPrompt4Key("General_Back") //"Back"
+        navigationItem.backBarButtonItem = backItem // This will show in the next view controller being pushed
+        self.navigationController?.navigationBar.topItem?.backBarButtonItem = backItem // This will show in the next view controller being pushed
         navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func buttonDelete_Clicked(_ sender: Any) {
          toggleEditing()
+    }
+    // MARK: ************** Load Prompts  ********************
+    func loadPrompts()
+    {
+        self.title = Translations.sharedInstance.getPrompt4Key("VehiclesViewControler_title")
+        buttonDelete.setTitle(Translations.sharedInstance.getPrompt4Key("General_Delete"), for: .normal)
+        buttonAdd.setTitle(Translations.sharedInstance.getPrompt4Key("General_Add"), for: .normal)
     }
     // MARK: *************** Calculations **************
     func loadGoogleAddBanner()
@@ -64,12 +75,12 @@ class VehiclesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         if(tableVehicles.isEditing)
         {
             //Hecho
-            buttonDelete.setTitle("Done", for: UIControl.State.normal)
+            buttonDelete.setTitle(Translations.sharedInstance.getPrompt4Key("General_Done"), for: UIControl.State.normal)
         }
         else
         {
             //Borrar
-            buttonDelete.setTitle("Delete", for: UIControl.State.normal)
+            buttonDelete.setTitle(Translations.sharedInstance.getPrompt4Key("General_Delete"), for: UIControl.State.normal)
         }
     }
     
@@ -81,7 +92,8 @@ class VehiclesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         (_dictVehicles, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_,VehicleName,Odometer,AvgeConsumptionSingle,AvgeConsumptionX100,ImagePath,AvgeKMxDeposit,AvgeDistancePerLitre, DefaultVehicle FROM VEHICLES WHERE DefaultVehicle=0", forTypes: ["Int64","String","Double","Double","Double","String","Double","Double","Bool"])
         
         if(!bSuccess) {
-            let banner = NotificationBanner(title: "Error retrieving Vehicles", subtitle: strError , style: .danger)
+            //Error retrieving Vehicles
+            let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("AddTripViewController_errorretrievingvehivles"), subtitle: strError , style: .danger)
             banner.show()
         }
     }
@@ -98,8 +110,8 @@ class VehiclesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         
          if let vehicle = Tools.decodeVehicleFromArray(_dictVehicles[indexPath.row]!) {
             cell.labelVehicleName.text = vehicle.VehicleName
-            cell.labelOdometer.text = "Odometer: \((vehicle.Odometer*1000).rounded()/1000)   \(Config.sharedInstance.getDistanceUnit())"
-            cell.labelConsumption.text = "Avge: \((vehicle.AvgeConsumptionx100*100).rounded()/100)  \(Config.sharedInstance.getConsumptionUnits(forSingleUnit: false))"
+            cell.labelOdometer.text = "\(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_odometer")) \((vehicle.Odometer*1000).rounded()/1000)   \(Config.sharedInstance.getDistanceUnit())"
+            cell.labelConsumption.text = "\(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_average")) \((vehicle.AvgeConsumptionx100*1000).rounded()/1000) \(Config.sharedInstance.getConsumptionUnits(forSingleUnit: false))"
             
             //Picture
             if(Tools.checkIfFileExistsAtDocumentsPath(vehicle.VehicleImagePath))
@@ -116,10 +128,10 @@ class VehiclesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         if editingStyle == .delete
         {
             //Eliminar Vehicle - Està segur@ de querer eliminar este Vehículo?
-            let ac = UIAlertController(title: "Delete Vehicle", message:"Are you sure you want to eliminate this Vehicle? This action cannot be undone", preferredStyle: .actionSheet)
+            let ac = UIAlertController(title: Translations.sharedInstance.getPrompt4Key("VehiclesViewControler_deleteVehicle"), message:Translations.sharedInstance.getPrompt4Key("VehiclesViewControler_deleteVehicleDetail"), preferredStyle: .actionSheet)
             
             //Borrar
-            let eliminar = UIAlertAction(title: "Delete", style: .destructive, handler:
+            let eliminar = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Delete"), style: .destructive, handler:
             { (alert) in
                 
                 //volem esborrar un Vehicle
@@ -130,7 +142,8 @@ class VehiclesViewController: UIViewController,UITableViewDelegate,UITableViewDa
                     (bSuccess,strError) = SQLiteWrapper.sharedInstance.deleteRowsOnTable("Vehicles", withCondition: "_rowid_ = \(vehicle.ID)")
 
                     if(!bSuccess) {
-                        let banner = NotificationBanner(title: "Error deleting vehicle", subtitle: strError , style: .warning)
+                        //Error deleting vehicle
+                        let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("VehiclesViewControler_deleteVehicleError"), subtitle: strError , style: .warning)
                         banner.show()
                         
                     } else {
@@ -138,7 +151,8 @@ class VehiclesViewController: UIViewController,UITableViewDelegate,UITableViewDa
                         self.tableVehicles.reloadData()
                     }
                  } else {
-                    let banner = NotificationBanner(title: "Error deleting vehicle", subtitle: "Found nil" , style: .warning)
+                    //Error deleting vehicle
+                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("VehiclesViewControler_deleteVehicleError"), subtitle: "Found nil" , style: .warning)
                     banner.show()
                 }
                 
@@ -146,7 +160,7 @@ class VehiclesViewController: UIViewController,UITableViewDelegate,UITableViewDa
             })
             
             //Cancelar
-            let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (alert) in
+            let cancel = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Cancel"), style: .cancel) { (alert) in
                 self.toggleEditing()
                 
             }
@@ -169,6 +183,10 @@ class VehiclesViewController: UIViewController,UITableViewDelegate,UITableViewDa
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         // Get the new view controller using segue.destination.
         // Pass the selected object to the new view controller.
+        let backItem = UIBarButtonItem()
+        backItem.title = Translations.sharedInstance.getPrompt4Key("General_Back") //"Back"
+        navigationItem.backBarButtonItem = backItem // This will show in the next view controller being pushed
+        self.navigationController?.navigationBar.topItem?.backBarButtonItem = backItem // This will show in the next view controller being pushed
         
         if(segue.identifier=="segueModifyVehicle") {
             if let vc = segue.destination as? AddVehicleViewController {

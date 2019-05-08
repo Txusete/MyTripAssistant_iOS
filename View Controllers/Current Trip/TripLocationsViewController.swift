@@ -28,9 +28,12 @@ class TripLocationsViewController: UIViewController,LocationManagerDelegate, MKM
         super.viewWillAppear(animated)
 
         self.mapTripLocations.delegate=self
-            Config.sharedInstance.locationManager.delegate = self
+        Config.sharedInstance.locationManager.delegate = self
+        self.mapTripLocations.showsUserLocation = true
         
        // getExpensesForTrip(trip)
+        //afegim una expense que representa el usuari actual
+       // Config.sharedInstance.locationManager.getCurrentPlaceForLocation(DELEGATE_REASON.USER_LOCATION)
         
         for expense in _expenses {
             if(expense.Location1.trimmingCharacters(in: .whitespacesAndNewlines) != "") {
@@ -41,6 +44,7 @@ class TripLocationsViewController: UIViewController,LocationManagerDelegate, MKM
             }
         }
         
+        loadPrompts()
 //        Config.sharedInstance.locationManager.getLocationForPlaceCalled("wilhelmstr 5, 85302 gerolsbach, alemanya")
 //        Config.sharedInstance.locationManager.getLocationForPlaceCalled("sant cugat del vallés, catalunya")
        // Config.sharedInstance.locationManager.getLocationForPlaceCalled("miamisburg, ohio")
@@ -49,6 +53,12 @@ class TripLocationsViewController: UIViewController,LocationManagerDelegate, MKM
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         Config.sharedInstance.locationManager.delegate = nil
+    }
+    
+    // MARK: ************** Load Prompts  ********************
+    func loadPrompts()
+    {
+        self.title = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_locations")
     }
     // MARK: ******************* Calculations ********************
     func getExpensesForTrip(_ trip: Trip) {
@@ -61,7 +71,8 @@ class TripLocationsViewController: UIViewController,LocationManagerDelegate, MKM
         (dictExpenses, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore FROM Expenses WHERE TripID = \(trip.ID) ORDER BY ExpenseDate ASC", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double"])
         
         if(!bSuccess) {
-            let banner = NotificationBanner(title: "Error occurred while retrieving Expenses", subtitle: strError , style: .warning)
+            //Error occurred while retrieving Expenses
+            let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_error retrieving expenses"), subtitle: strError , style: .warning)
             banner.show()
         } else {
             for rawExpense in dictExpenses.values {
@@ -121,6 +132,24 @@ class TripLocationsViewController: UIViewController,LocationManagerDelegate, MKM
     // MARK: **************** LocationManager Delegate **********
     func LocationManagerFinishedLoadingData(reason: DELEGATE_REASON, withObject a_item: Any?) {
         switch reason {
+        case .USER_LOCATION:
+            if let place = a_item as? CLLocation {
+                let center = CLLocationCoordinate2D(latitude: place.coordinate.latitude, longitude: place.coordinate.longitude)
+                let region = MKCoordinateRegion(center: center, span: MKCoordinateSpan(latitudeDelta: 0.03, longitudeDelta: 0.03))
+                self.mapTripLocations.setRegion(region, animated: true)
+                
+                let pin = CustomPointAnnotation()
+                pin.coordinate = place.coordinate
+                //Me!
+                pin.title = Translations.sharedInstance.getPrompt4Key("TripLocations_Me")
+                //Current location:
+                pin.subtitle = "\(Translations.sharedInstance.getPrompt4Key("TripLocations_CurrentLocation")) \(place.coordinate.latitude) -  \(place.coordinate.longitude)"
+                self.mapTripLocations.addAnnotation(pin)
+                pin.tag = -1
+                
+                self.setVisibleRectToFitPlaces()
+            }
+            break
         case .LOCATION1:
            break
         case .LOCATION2:
@@ -133,8 +162,9 @@ class TripLocationsViewController: UIViewController,LocationManagerDelegate, MKM
                 
                 let pin = CustomPointAnnotation()
                 pin.coordinate = place.Location!.coordinate
-                pin.title = Tools.toStringFromExpenseType(place.Expens.ExpenseType)
-                pin.subtitle = place.Expens.ExpenseDescription + " - Spent: \((place.Expens.ExpenseValue*100).rounded()/100) \(Config.sharedInstance.currencyUnit)"
+                pin.title = Tools.toStringLocalizedFromExpenseType(place.Expens.ExpenseType)
+                //Spent
+                pin.subtitle = place.Expens.ExpenseDescription + " - \(Translations.sharedInstance.getPrompt4Key("TripLocations_Spent")): \((place.Expens.ExpenseValue*100).rounded()/100) \(Config.sharedInstance.currencySymbol)"
                 self.mapTripLocations.addAnnotation(pin)
                 pin.tag = getOrderForExpense(place.Expens)
                 
@@ -142,9 +172,10 @@ class TripLocationsViewController: UIViewController,LocationManagerDelegate, MKM
             }
             //self.mapTripLocations.reloadInputViews()
         default:
-            let banner = NotificationBanner(title: "Error", subtitle: "Current Location cannot be retrieved" , style: .danger)
-            banner.duration = 5
-            banner.show()
+            break
+//            let banner = NotificationBanner(title: "Error", subtitle: "Current Location cannot be retrieved" , style: .danger)
+//            banner.duration = 5
+//            banner.show()
         }
     }
     
@@ -167,41 +198,46 @@ class TripLocationsViewController: UIViewController,LocationManagerDelegate, MKM
             annotationView.canShowCallout = true
            
             switch annotation.title!!.lowercased() {
-            case "petrol":
+            case Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_petrol").lowercased():
                 annotationView.image = UIImage(imageLiteralResourceName: "MapPin_Petrol_32.png")
                 let iconView = UIImageView(image: UIImage(imageLiteralResourceName: "MapPin_Petrol_32.png"))
                 annotationView.leftCalloutAccessoryView = iconView
                 //annotationView.calloutOffset = CGPoint(x: 0, y: 32);
 
-            case "tolls":
-                annotationView.image = UIImage(imageLiteralResourceName: "MapPin_Tolls_32.png")
-                let iconView = UIImageView(image: UIImage(imageLiteralResourceName: "MapPin_Tolls_32.png"))
+            case Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_Tolls").lowercased():
+                annotationView.image = UIImage(imageLiteralResourceName: "MapPin_Tolls2_32.png")
+                let iconView = UIImageView(image: UIImage(imageLiteralResourceName: "MapPin_Tolls2_32.png"))
                 annotationView.leftCalloutAccessoryView = iconView
                 //annotationView.calloutOffset = CGPoint(x: 0, y: 32);
 
-            case "accomodation":
+            case Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_accomodation").lowercased():
                 annotationView.image = UIImage(imageLiteralResourceName: "MapPin_Accomodation_32.png")
                 let iconView = UIImageView(image: UIImage(imageLiteralResourceName: "MapPin_Accomodation_32.png"))
                 annotationView.leftCalloutAccessoryView = iconView
                 //annotationView.calloutOffset = CGPoint(x: 0, y: 32);
 
-            case "transport":
+            case Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_transport").lowercased():
                 annotationView.image = UIImage(imageLiteralResourceName: "MapPin_Transport_32.png")
                 let iconView = UIImageView(image: UIImage(imageLiteralResourceName: "MapPin_Transport_32.png"))
                 annotationView.leftCalloutAccessoryView = iconView
                 //annotationView.calloutOffset = CGPoint(x: 0, y: 32);
 
-            case "food":
+            case Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_food").lowercased():
                 annotationView.image = UIImage(imageLiteralResourceName: "MapPin_Food_32.png")
                 let iconView = UIImageView(image: UIImage(imageLiteralResourceName: "MapPin_Food_32.png"))
                 annotationView.leftCalloutAccessoryView = iconView
                 //annotationView.calloutOffset = CGPoint(x: 0, y: 32);
-
-            default:
+                
+            case Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_others").lowercased():
                 annotationView.image = UIImage(imageLiteralResourceName: "MapPin_Other_32.png")
                 let iconView = UIImageView(image: UIImage(imageLiteralResourceName: "MapPin_Other_32.png"))
                 annotationView.leftCalloutAccessoryView = iconView
-                //annotationView.calloutOffset = CGPoint(x: 0, y: 32);
+
+            default:
+                annotationView.image = UIImage(imageLiteralResourceName: "MapPin_User_32.png")
+                let iconView = UIImageView(image: UIImage(imageLiteralResourceName: "MapPin_User_32.png"))
+                annotationView.leftCalloutAccessoryView = iconView
+                break
             }
         }
         return annotationView
@@ -210,11 +246,20 @@ class TripLocationsViewController: UIViewController,LocationManagerDelegate, MKM
     func mapView(_ mapView: MKMapView, annotationView view: MKAnnotationView, calloutAccessoryControlTapped control: UIControl) {
         
         if let annotation = view.annotation as? CustomPointAnnotation {
-            let exp = _expenses[annotation.tag]
-            
-            let banner = NotificationBanner(title: exp.ExpenseDescription, subtitle: "Date: \(exp.ExpenseDate.today2StringNoTime()) - Location: \(exp.Location1)" , style: .info)
-            banner.duration = 5
-            banner.show()
+            if(annotation.tag != -1) {
+                let exp = _expenses[annotation.tag]
+                //Date: / Location
+                let banner = NotificationBanner(title: exp.ExpenseDescription, subtitle: "\(Translations.sharedInstance.getPrompt4Key("General_Date")) \(exp.ExpenseDate.today2StringNoTime()) - \(Translations.sharedInstance.getPrompt4Key("TripLocations_Location")): \(exp.Location1)" , style: .info)
+                banner.duration = 5
+                banner.show()
+            }
+        } else {
+            if let annotation = view.annotation {
+                //My Location
+                let banner = NotificationBanner(title:Translations.sharedInstance.getPrompt4Key("TripLocations_MyLocation"), subtitle: "Lat: \(annotation.coordinate.latitude) - Long: \(annotation.coordinate.longitude)" , style: .info)
+                banner.duration = 5
+                banner.show()
+            }
         }
         
     }

@@ -678,6 +678,28 @@ class Tools: NSObject
         }
     }
     
+    /// Retornem un string que representa un valor del enum EXPENSE_TYPE
+    ///
+    /// - Parameter expense: Valor que volem transformar a string
+    /// - Returns: Expense_Type transformat a string
+    class func toStringLocalizedFromExpenseType(_ expense:EXPENSE_TYPE) -> String {
+        
+        switch expense {
+        case .ACCOMODATION:
+            return Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_accomodation").capitalized
+        case .FOOD:
+            return Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_food").capitalized
+        case .OTHERS:
+            return Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_others").capitalized
+        case .PETROL:
+            return Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_petrol").capitalized
+        case .TOLLS:
+            return Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_Tolls").capitalized
+        case .TRANSPORT:
+            return Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_transport").capitalized
+        }
+    }
+    
     /// Retornem un enum de ExPENSE_TYPE a partir del string pasat com a paràmetre
     ///
     /// - Parameter expense: Cadena que representa un EXPENSE_TYPE
@@ -700,7 +722,65 @@ class Tools: NSObject
             return.OTHERS
         }
     }
-    
+    ///Function that translates from the enum LANGUAGE to the belonging string
+    class func toStringFromLanguage(Language lang:LANGUAGE) -> String
+    {
+        switch lang {
+        case .CATALAN:
+            return "Catalan"
+        case .SPANISH:
+            return "Spanish"
+        case .ENGLISH:
+            return "English"
+        case .GERMAN:
+            return "German"
+        case .ANY:
+            return "ANY"
+        }
+    }
+    ///Function that translates from a string representing a LANGUAGE to the corresponding enum value
+    class func toLanguageFromString(Language lang:String) -> LANGUAGE
+    {
+        switch lang
+        {
+        case "Catalan":
+            return LANGUAGE.CATALAN
+        case "Català":
+            return LANGUAGE.CATALAN
+        case "Catalán":
+            return LANGUAGE.CATALAN
+        case "Catalanisch":
+            return LANGUAGE.CATALAN
+        case "Spanish":
+            return LANGUAGE.SPANISH
+        case "Español":
+            return LANGUAGE.SPANISH
+        case "Espanyol":
+            return LANGUAGE.SPANISH
+        case "Spanisch":
+            return LANGUAGE.SPANISH
+        case "English":
+            return LANGUAGE.ENGLISH
+        case "Inglés":
+            return LANGUAGE.ENGLISH
+        case "Anglès":
+            return LANGUAGE.ENGLISH
+        case "Englisch":
+            return LANGUAGE.ENGLISH
+        case "German":
+            return LANGUAGE.GERMAN
+        case "Alemán":
+            return LANGUAGE.GERMAN
+        case "Alemany":
+            return LANGUAGE.GERMAN
+        case "Deutsch":
+            return LANGUAGE.GERMAN
+        case "ANY":
+            return LANGUAGE.ANY
+        default:
+            return LANGUAGE.ANY
+        }
+    }
     class func sorterForExpenseByDateDesc(this:Expense, that:Expense) -> Bool
     {
         return this.ExpenseDate > that.ExpenseDate

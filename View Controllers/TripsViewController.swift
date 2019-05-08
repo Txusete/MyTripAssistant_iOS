@@ -33,6 +33,7 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
             self.loadGoogleAddBanner()
         }
         
+        loadPrompts()
         loadTrips()
         tableTrips.reloadData()
     }
@@ -46,6 +47,15 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
     
     @IBAction func buttonDelete_Clicked(_ sender: Any) {
         toggleEditing()
+    }
+    
+    // MARK: ************** Load Prompts  ********************
+    func loadPrompts()
+    {
+        self.title = Translations.sharedInstance.getPrompt4Key("MainMenuTableViewController_my trips")
+        self.buttonAdd.setTitle(Translations.sharedInstance.getPrompt4Key("General_Add"), for: UIControl.State.normal)
+        self.buttonDelete.setTitle(Translations.sharedInstance.getPrompt4Key("General_Delete"), for: UIControl.State.normal)        
+        
     }
     // MARK: *************** Calculations **************
     func loadGoogleAddBanner()
@@ -64,12 +74,12 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
         if(tableTrips.isEditing)
         {
             //Hecho
-            buttonDelete.setTitle("Done", for: UIControl.State.normal)
+            buttonDelete.setTitle(Translations.sharedInstance.getPrompt4Key("General_Done"), for: UIControl.State.normal)
         }
         else
         {
             //Borrar
-            buttonDelete.setTitle("Delete", for: UIControl.State.normal)
+            buttonDelete.setTitle(Translations.sharedInstance.getPrompt4Key("General_Delete"), for: UIControl.State.normal)
         }
     }
     
@@ -81,7 +91,8 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
         (_dictTrips, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle ,AvgeConsumptionX100 ,ImagePath , AvgeKMxDeposit ,AvgeDistancePerLitre , DefaultTrip , VehicleID , TotalMoney , DateStart FROM Trips ORDER BY DateStart DESC", forTypes: ["Int64","String","Double","Double","String","Double","Double","String","Double","Double","Bool","Int64","Double","Date"])
         
         if(!bSuccess) {
-            let banner = NotificationBanner(title: "Error retrieving Trips", subtitle: strError , style: .danger)
+            //Error retrieving Trips
+            let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_error retrieving trips"), subtitle: strError , style: .danger)
             banner.show()
         }
     }
@@ -98,8 +109,10 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
         
         if let trip = Tools.decodeTripFromArray(_dictTrips[indexPath.row]!) {
             cell.labelTripName.text = trip.TripName
-            cell.labelDate.text = "Date: \(trip.TripStartDate.today2StringNoTime())"
-            cell.labelTotalSpent.text = "Total Spent: \((trip.TotalMoney*100).rounded()/100)  \(Config.sharedInstance.currencyUnit)"
+            //Date:
+            cell.labelDate.text = "\(Translations.sharedInstance.getPrompt4Key("General_Date")) \(trip.TripStartDate.today2StringNoTime())"
+            //Spent:
+            cell.labelTotalSpent.text = "\(Translations.sharedInstance.getPrompt4Key("General_Spent")) \((trip.TotalMoney*100).rounded()/100)  \(Config.sharedInstance.currencySymbol)"
             
             //Picture
             if(Tools.checkIfFileExistsAtDocumentsPath(trip.TripImagePath))
@@ -116,10 +129,10 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
         if editingStyle == .delete
         {
             //Eliminar Viaje - Està segur@ de querer eliminar este Viaje?
-            let ac = UIAlertController(title: "Delete Trip", message:"Are you sure you want to eliminate this Trip? This action cannot be undone", preferredStyle: .actionSheet)
+            let ac = UIAlertController(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_delete trips"), message:Translations.sharedInstance.getPrompt4Key("MyTripsViewController_delete trips info"), preferredStyle: .actionSheet)
             
             //Borrar
-            let eliminar = UIAlertAction(title: "Delete", style: .destructive, handler:
+            let eliminar = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Delete"), style: .destructive, handler:
             { (alert) in
                 
                 //volem esborrar un Viatge
@@ -131,7 +144,8 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
                     (bSuccess,strError) = SQLiteWrapper.sharedInstance.deleteRowsOnTable("Trips", withCondition: "_rowid_ = \(trip.ID)")
                     
                     if(!bSuccess) {
-                        let banner = NotificationBanner(title: "Error deleting Trip", subtitle: strError , style: .warning)
+                        //Error deleting trip
+                        let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_error deleting trips"), subtitle: strError , style: .warning)
                         banner.show()
                         return
                     } else {
@@ -142,7 +156,8 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
                     (bSuccess,strError) = Tools.deleteFileAtDocumentDirWithName(trip.TripImagePath)
                     
                     if(!bSuccess) {
-                        let banner = NotificationBanner(title: "Error deleting Image Trip", subtitle: strError , style: .warning)
+                        //error deleting image trip
+                        let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_error deleting image trip"), subtitle: strError , style: .warning)
                         banner.show()
                     }
                     
@@ -151,7 +166,8 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
                     (dictResults,bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore FROM Expenses WHERE TripID = \(trip.ID)", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double"])
                     
                     if(!bSuccess) {
-                        let banner = NotificationBanner(title: "Error occurred while retrieving Expenses associated to this trip", subtitle: strError , style: .warning)
+                        //Error occurred while retrieving Expenses associated to this trip
+                        let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_error retrieving expenses"), subtitle: strError , style: .warning)
                         banner.show()
                         return
                     } else {
@@ -161,7 +177,8 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
                                     (bSuccess,strError) = Tools.deleteFileAtDocumentDirWithName(expense.ExpenseImagePath)
                                     
                                     if(!bSuccess) {
-                                        let banner = NotificationBanner(title: "Error deleting  Expense image", subtitle: strError , style: .warning)
+                                        //Error deleting  Expense image
+                                        let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_error deleting image expense"), subtitle: strError , style: .warning)
                                         banner.show()
                                     }
                                 }
@@ -172,12 +189,14 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
                         (bSuccess,strError) = SQLiteWrapper.sharedInstance.deleteRowsOnTable("Expenses", withCondition: "TripID = \(trip.ID)")
                         
                         if(!bSuccess) {
-                            let banner = NotificationBanner(title: "Error deleting Trip", subtitle: strError , style: .warning)
+                            //Error deleting trip
+                            let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_error deleting trips"), subtitle: strError , style: .warning)
                             banner.show()
                         }
                     }
                 } else {
-                    let banner = NotificationBanner(title: "Error deleting Trip", subtitle: "Found nil" , style: .warning)
+                    //Error deleting trip
+                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_error deleting trips"), subtitle: "Found nil" , style: .warning)
                     banner.show()
                 }
                 
@@ -185,7 +204,7 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
             })
             
             //Cancelar
-            let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (alert) in
+            let cancel = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Cancel"), style: .cancel) { (alert) in
                 self.toggleEditing()
                 
             }
@@ -208,6 +227,10 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         // Get the new view controller using segue.destination.
         // Pass the selected object to the new view controller.
+        let backItem = UIBarButtonItem()
+        backItem.title = Translations.sharedInstance.getPrompt4Key("General_Back") //"Back"
+        navigationItem.backBarButtonItem = backItem // This will show in the next view controller being pushed
+        self.navigationController?.navigationBar.topItem?.backBarButtonItem = backItem // This will show in the next view controller being pushed
         
         if(segue.identifier=="segueShowTrip") {
             if let vc = segue.destination as? CurrentTripViewController {

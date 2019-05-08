@@ -37,9 +37,15 @@ class SelectDateViewController: UIViewController,FSCalendarDelegate,FSCalendarDa
             self.loadGoogleAddBanner()
         }
         
+        loadPrompts()
         calendar.delegate = self
     }
     
+    // MARK: ************** Load Prompts  ********************
+    func loadPrompts()
+    {
+        self.title = Translations.sharedInstance.getPrompt4Key("SelectDateViewController_title")
+    }
     // MARK: *************** Calculations **************
     func loadGoogleAddBanner()
     {

@@ -10,7 +10,12 @@ import UIKit
 import NotificationBannerSwift
 
 class MainMenuTableViewController: UITableViewController {
-
+    @IBOutlet var labelSettings: UILabel!
+    @IBOutlet var labelMyVehicles: UILabel!
+    @IBOutlet var labelCurrentTrip: UILabel!
+    @IBOutlet var labelAddTrip: UILabel!
+    @IBOutlet var labelMyTrips: UILabel!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -27,6 +32,21 @@ class MainMenuTableViewController: UITableViewController {
         self.navigationController?.setNavigationBarHidden(true, animated: animated)
         super.viewWillAppear(animated)
         
+        if(Config.APP_LANGUAGE == .ANY)
+        {
+            Config.APP_LANGUAGE = .ENGLISH
+            Config.sharedInstance.saveConfig()
+            let storyBoard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
+            let vc = storyBoard.instantiateViewController(withIdentifier: "sceneSelectLanguage") as! LanguageSelectionViewController
+            
+            let backItem = UIBarButtonItem()
+            backItem.title = Translations.sharedInstance.getPrompt4Key("General_Back") //"Back"
+            
+            self.navigationController?.navigationBar.topItem?.backBarButtonItem = backItem // This will show in the next view controller being pushed
+            navigationController?.pushViewController(vc, animated: false)
+        }
+        
+        loadPrompts()
         self.checkDefaultTrip()
     }
     
@@ -35,8 +55,17 @@ class MainMenuTableViewController: UITableViewController {
         super.viewWillDisappear(animated)            
     }
     
-    // MARK: ***** CALCULATIONS *****
+    // MARK: ************** Load Prompts  ********************
+    func loadPrompts()
+    {
+      self.labelMyTrips.text = Translations.sharedInstance.getPrompt4Key("MainMenuTableViewController_my trips")
     
+         self.labelAddTrip.text = Translations.sharedInstance.getPrompt4Key("MainMenuTableViewController_add trip")
+         self.labelSettings.text = Translations.sharedInstance.getPrompt4Key("MainMenuTableViewController_settings")
+         self.labelMyVehicles.text = Translations.sharedInstance.getPrompt4Key("MainMenuTableViewController_my vehicles")
+         self.labelCurrentTrip.text = Translations.sharedInstance.getPrompt4Key("MainMenuTableViewController_current trip")
+    }
+    // MARK: ***** CALCULATIONS *****
     /// Busquem a la BBDD si hi ha algun trip configurat com a trip actual
     func checkDefaultTrip() {
         var value = Dictionary<Int,[Any?]>()
@@ -47,12 +76,14 @@ class MainMenuTableViewController: UITableViewController {
             if let trip = Tools.decodeTripFromArray(value[0]!) {
                 if let current = Config.sharedInstance.currentTrip {
                     if(trip.ID != current.ID){
-                        let banner = NotificationBanner(title: "Current Trip", subtitle: trip.TripName , style: .info)
+                        //Current Trip
+                        let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MainMenuTableViewController_current trip"), subtitle: trip.TripName , style: .info)
                         banner.duration = 3
                         banner.show()
                     }
                 } else {
-                    let banner = NotificationBanner(title: "Current Trip", subtitle: trip.TripName , style: .info)
+                    //Current Trip
+                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MainMenuTableViewController_current trip"), subtitle: trip.TripName , style: .info)
                     banner.duration = 3
                     banner.show()
                 }
@@ -72,7 +103,7 @@ class MainMenuTableViewController: UITableViewController {
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         // #warning Incomplete implementation, return the number of rows
-        return 4
+        return 5
     }
 
     override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
@@ -133,6 +164,10 @@ class MainMenuTableViewController: UITableViewController {
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         // Get the new view controller using segue.destination.
         // Pass the selected object to the new view controller.
+        let backItem = UIBarButtonItem()
+        backItem.title = Translations.sharedInstance.getPrompt4Key("General_Back") //"Back"
+        navigationItem.backBarButtonItem = backItem // This will show in the next view controller being pushed
+        self.navigationController?.navigationBar.topItem?.backBarButtonItem = backItem // This will show in the next view controller being pushed
         
         if segue.identifier == "segueShowTripSummary" {
             if let trip = Config.sharedInstance.currentTrip{
@@ -140,7 +175,8 @@ class MainMenuTableViewController: UITableViewController {
                     vc._currentTrip = trip
                 }
             } else {
-                let banner = NotificationBanner(title: "Error!", subtitle: "A Default Trip cant be found. Please set one of the trips as Default (or create), before using this function" , style: .danger)
+                //A Default Trip cant be found. Please set one of the trips as Default (or create), before using this function
+                let banner = NotificationBanner(title: "Error!", subtitle: Translations.sharedInstance.getPrompt4Key("MainMenuTableViewController_error default trip") , style: .danger)
                 banner.duration = 5
                 banner.show()
             }
@@ -150,7 +186,8 @@ class MainMenuTableViewController: UITableViewController {
     override func shouldPerformSegue(withIdentifier identifier: String, sender: Any?) -> Bool {
         if identifier == "segueShowTripSummary" {
             if(Config.sharedInstance.currentTrip == nil) {
-                let banner = NotificationBanner(title: "Error!", subtitle: "A Default Trip cant be found. Please set one of the trips as Default (or create), before using this function" , style: .danger)
+                //A Default Trip cant be found. Please set one of the trips as Default (or create), before using this function
+                let banner = NotificationBanner(title: "Error!", subtitle: Translations.sharedInstance.getPrompt4Key("MainMenuTableViewController_error default trip") , style: .danger)
                 banner.duration = 5
                 banner.show()
                 return false

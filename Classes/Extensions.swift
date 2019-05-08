@@ -35,7 +35,7 @@ extension String
      Removes the non numerical characters of the instance
     */
     var numbers: String {
-        return String(describing: filter { String($0).rangeOfCharacter(from: CharacterSet(charactersIn: "0123456789.")) != nil })
+        return String(describing: filter { String($0).rangeOfCharacter(from: CharacterSet(charactersIn: "0123456789.-")) != nil })
     }
     
     /**

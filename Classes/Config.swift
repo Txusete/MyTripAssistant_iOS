@@ -17,11 +17,13 @@ class Config: NSObject
     static let GoogleAddsTestDevice = "3e671ce086f2e40b6c5173a69dad09ab"
     /// Show Google Adds or not
     static let GoogleAddsEnabled = true
+    static var APP_LANGUAGE = LANGUAGE.ANY
   
     // Variables to save
     var distanceUnits = UNITS.METRIC
     var volumeUnits = UNITS.METRIC
-    var currencyUnit = "€"
+    var currencySymbol = "$"
+    var countryCode = "us_EN"
     /// In case we have a default trip selected, we can access the values here directly
     var currentTrip: Trip?
     
@@ -58,8 +60,12 @@ class Config: NSObject
                                     self.distanceUnits = Tools.toUNITFromString(value1)
                                 case "Volume Units":
                                     self.volumeUnits = Tools.toUNITFromString(value1)
-                                case "Show Only User Ingredients":
-                                    //self.ShowOnlyUserIngredients = Tools.booleanFromString(value1)
+                                case "Language":
+                                    Config.APP_LANGUAGE = Tools.toLanguageFromString(Language: value1)
+                                case "Currency Symbol":
+                                    self.currencySymbol = value1
+                                case "Currency Symbol And Country Code":
+                                    self.countryCode = value1
                                 break
                             default:
                                 break
@@ -82,6 +88,9 @@ class Config: NSObject
         
         var writeString = "Distance Units = \(Tools.toStringFromUNIT(distanceUnits))\n"
         writeString += "Volume Units = \(Tools.toStringFromUNIT(volumeUnits))\n"
+        writeString += "Language = \(Tools.toStringFromLanguage(Language: Config.APP_LANGUAGE))\n"
+        writeString += "Currency Symbol = \(self.currencySymbol)\n"
+        writeString += "Currency Symbol And Country Code = \(self.countryCode)\n"
         
         do
         {

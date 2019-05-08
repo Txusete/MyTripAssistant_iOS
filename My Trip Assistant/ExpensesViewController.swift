@@ -41,6 +41,8 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         tableExpenses.delegate = self
         tableExpenses.dataSource = self
         
+        loadPrompts()
+        
         if(Config.GoogleAddsEnabled) {
             self.loadGoogleAddBanner()
         }
@@ -61,6 +63,14 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
     @IBAction func buttonDelete_Clicked(_ sender: Any) {
         toggleEditing()
     }
+    // MARK: ************** Load Prompts  ********************
+    func loadPrompts()
+    {
+        self.title = Translations.sharedInstance.getPrompt4Key("ExpensesViewController_title")
+        
+        self.buttonAdd.setTitle(Translations.sharedInstance.getPrompt4Key("General_Add"), for: UIControl.State.normal)
+        self.buttonDelete.setTitle(Translations.sharedInstance.getPrompt4Key("General_Delete"), for: UIControl.State.normal)
+    }
     // MARK: *************** Calculations **************
     func loadGoogleAddBanner()
     {
@@ -78,12 +88,12 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         if(tableExpenses.isEditing)
         {
             //Hecho
-            buttonDelete.setTitle("Done", for: UIControl.State.normal)
+            buttonDelete.setTitle(Translations.sharedInstance.getPrompt4Key("General_Done"), for: UIControl.State.normal)
         }
         else
         {
             //Borrar
-            buttonDelete.setTitle("Delete", for: UIControl.State.normal)
+            buttonDelete.setTitle(Translations.sharedInstance.getPrompt4Key("General_Delete"), for: UIControl.State.normal)
         }
     }
     
@@ -103,12 +113,14 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         _dTotalTransport = 0.0
         _dTotalAccomodation = 0.0
         _dTotalOthers = 0.0
+        var dTotalDistanceToIgnore = 0.0
         var dMaxOdometer = 0.0
         
         (dictExpenses, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore FROM Expenses WHERE TripID = \(trip.ID) ORDER BY ExpenseDate ASC", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double"])
         
         if(!bSuccess) {
-            let banner = NotificationBanner(title: "Error occurred while retrieving Expenses", subtitle: strError , style: .warning)
+            //Error occurred while retrieving Expenses
+            let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_error retrieving expenses"), subtitle: strError , style: .warning)
             banner.show()
         } else {
             for rawExpense in dictExpenses.values {
@@ -129,6 +141,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
                         if(dMaxOdometer < expense.OdometerEnd) {
                             dMaxOdometer = expense.OdometerEnd
                         }
+                        dTotalDistanceToIgnore = dTotalDistanceToIgnore + expense.Distance2Ignore
                     case .TOLLS:
                         _dTotalTolls = _dTotalTolls + expense.ExpenseValue
                         _tollExpenses.append(expense)
@@ -148,7 +161,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
             
             if(_petrolExpenses.count > 0) {
                 //potser acabem d'afegir una nova expense de petrol desde aquesta view, hem de recalcular la distància total del trip
-                self._currentTrip?.TotalDistance = (dMaxOdometer - trip.OdometerStart) > 0 ? (dMaxOdometer - trip.OdometerStart) : 0
+                self._currentTrip?.TotalDistance = (dMaxOdometer - dTotalDistanceToIgnore - trip.OdometerStart) > 0 ? (dMaxOdometer - dTotalDistanceToIgnore - trip.OdometerStart) : 0
                 
                 if( self._currentTrip!.TotalDistance > 0) {
                     //updatejem BBDD
@@ -160,7 +173,8 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
                     (bSuccess,strError) = SQLiteWrapper.sharedInstance.updateRowInTable("Trips", withColumnNames: ["TotalDistance"], andValues: objects, withCondition: "_rowid_ = \(self._currentTrip!.ID)")
                     
                     if(!bSuccess){
-                        Tools.alertPopUpWithMessage("There was a problem saving the total distance for this Trip: \(strError). Please try again", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                        //There was a problem saving the total distance for this Trip, please try again.
+                        Tools.alertPopUpWithMessage("\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorSavingDistance")) \(strError)", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                     }
                 }
             }
@@ -242,22 +256,22 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         {
         case 0:
             //Petrol
-            return _petrolExpenses.count == 0 ? "" : "Petrol (\((_dTotalPetrol*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
+            return _petrolExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_petrol")) (\((_dTotalPetrol*100).rounded()/100) \(Config.sharedInstance.currencySymbol))"
         case 1:
             //Tolls
-            return _tollExpenses.count == 0 ? "" : "Tolls/Parkings (\((_dTotalTolls*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
+            return _tollExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_TollsParking")) (\((_dTotalTolls*100).rounded()/100) \(Config.sharedInstance.currencySymbol))"
         case 2:
             //accomodation
-            return _accomodationExpenses.count == 0 ? "" : "Accomodation (\((_dTotalAccomodation*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
+            return _accomodationExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_accomodation")) (\((_dTotalAccomodation*100).rounded()/100) \(Config.sharedInstance.currencySymbol))"
         case 3:
             //Transport
-            return _transportExpenses.count == 0 ? "" : "Transport (\((_dTotalTransport*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
+            return _transportExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_transport")) (\((_dTotalTransport*100).rounded()/100) \(Config.sharedInstance.currencySymbol))"
         case 4:
             //Food
-            return _foodExpenses.count == 0 ? "" : "Food (\((_dTotalFood*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
+            return _foodExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_food")) (\((_dTotalFood*100).rounded()/100) \(Config.sharedInstance.currencySymbol))"
         case 5:
             //Others
-            return _otherExpenses.count == 0 ? "" : "Others (\((_dTotalOthers*100).rounded()/100) \(Config.sharedInstance.currencyUnit))"
+            return _otherExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_others")) (\((_dTotalOthers*100).rounded()/100) \(Config.sharedInstance.currencySymbol))"
         default:
             return ""
         }
@@ -266,7 +280,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         
         let myLabel = UILabel()
-        myLabel.frame = CGRect(x: 10, y: 0, width: tableView.frame.width, height: 22)
+        myLabel.frame = CGRect(x: 10, y: 0, width: tableView.frame.width, height: 25)
         myLabel.font = UIFont.italicSystemFont(ofSize: 24)
         myLabel.text = self.tableView(tableView, titleForHeaderInSection: section)
         myLabel.textColor = UIColor.darkGray
@@ -309,11 +323,14 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         
         if let expense = currentExpense {
             cell.labelExpenseDesc.text = expense.ExpenseDescription
-            cell.labelDate.text = "Date: \(expense.ExpenseDate.today2StringNoTime())"
-            cell.labelSpent.text = "Spent: \(expense.ExpenseValue)  \(Config.sharedInstance.currencyUnit)"
+            //Date:
+            cell.labelDate.text = "\(Translations.sharedInstance.getPrompt4Key("General_Date")) \(expense.ExpenseDate.today2StringNoTime())"
+            //Spent:
+            cell.labelSpent.text = "\(Translations.sharedInstance.getPrompt4Key("General_Spent")) \(expense.ExpenseValue)  \(Config.sharedInstance.currencySymbol)"
             cell.labelLocation1.text = expense.Location1
         }
         
+        cell.backgroundColor = UIColor.lightGray
         return cell
     }
     
@@ -322,10 +339,10 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         if editingStyle == .delete
         {
             //Eliminar Gasto - Està segur@ de querer eliminar este Gasto?
-            let ac = UIAlertController(title: "Delete Expense", message:"Are you sure you want to eliminate this Expense? This action cannot be undone", preferredStyle: .actionSheet)
+            let ac = UIAlertController(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_deleteExpense"), message:Translations.sharedInstance.getPrompt4Key("ExpensesViewController_deleteExpenseDetail"), preferredStyle: .actionSheet)
             
             //Borrar
-            let eliminar = UIAlertAction(title: "Delete", style: .destructive, handler:
+            let eliminar = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Delete"), style: .destructive, handler:
             { (alert) in
                 
                 //volem esborrar una Despesa
@@ -360,12 +377,12 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
                     var strError = ""
                     
                     //Finalment esborrem la despesa i la seva imatge
-                    
                     if(expense.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
                         (bSuccess,strError) = Tools.deleteFileAtDocumentDirWithName(expense.ExpenseImagePath)
                         
                         if(!bSuccess) {
-                            let banner = NotificationBanner(title: "Error deleting  Expense image", subtitle: strError , style: .warning)
+                            //Error deleting Expense image
+                            let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_error deleting image expense"), subtitle: strError , style: .warning)
                             banner.show()
                         }
                     }
@@ -374,7 +391,8 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
                     (bSuccess,strError) = SQLiteWrapper.sharedInstance.deleteRowsOnTable("Expenses", withCondition: "_rowid_ = \(expense.ID)")
                     
                     if(!bSuccess) {
-                        let banner = NotificationBanner(title: "Error deleting Expense", subtitle: strError , style: .warning)
+                        //Error deleting Expense
+                        let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_error deleting expense"), subtitle: strError , style: .warning)
                         banner.show()
                     } else {
                         switch indexPath.section
@@ -402,7 +420,8 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
                         }
                     }
                 } else {
-                    let banner = NotificationBanner(title: "Error deleting Expense", subtitle: "Found nil" , style: .warning)
+                    //Error deleting Expense
+                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_error deleting expense"), subtitle: "Found nil" , style: .warning)
                     banner.show()
                 }
                 
@@ -411,7 +430,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
             })
             
             //Cancelar
-            let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (alert) in
+            let cancel = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Cancel"), style: .cancel) { (alert) in
                 self.toggleEditing()
                 
             }
@@ -463,8 +482,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
                         vc._expense2Modif = _otherExpenses[indexPath.row]
                     default:
                         break
-                    }
-                    
+                    }                    
                 }
             }
         }

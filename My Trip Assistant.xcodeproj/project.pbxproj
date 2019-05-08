@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		1137BC877DC5B036BFD78096 /* Pods_My_Trip_Assistant.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 71262129D6EA7E71F75D173C /* Pods_My_Trip_Assistant.framework */; };
+		8813F88E227B20A50023AD5C /* MapPin_Tolls2_32.png in Resources */ = {isa = PBXBuildFile; fileRef = 8813F88D227B20A50023AD5C /* MapPin_Tolls2_32.png */; };
+		8813F890227B2FCB0023AD5C /* MapPin_User_32.png in Resources */ = {isa = PBXBuildFile; fileRef = 8813F88F227B2FCA0023AD5C /* MapPin_User_32.png */; };
 		8816C88F225652870044B155 /* CurrentTripViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8816C88C225652870044B155 /* CurrentTripViewController.swift */; };
 		8816C890225652870044B155 /* SelectDateViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8816C88D225652870044B155 /* SelectDateViewController.swift */; };
 		8816C891225652870044B155 /* AddTripViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8816C88E225652870044B155 /* AddTripViewController.swift */; };
@@ -34,6 +36,16 @@
 		885E6396224901DE00348B8C /* Common.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885E6393224901DE00348B8C /* Common.swift */; };
 		885E6397224901DE00348B8C /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885E6394224901DE00348B8C /* Config.swift */; };
 		885E639922490F8300348B8C /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885E639822490F8300348B8C /* Extensions.swift */; };
+		886D9CBB2280177C00244919 /* MainMenu_Settings.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 886D9CBA2280177C00244919 /* MainMenu_Settings.jpg */; };
+		886D9CBD228018A000244919 /* MainMenu_Settings2.png in Resources */ = {isa = PBXBuildFile; fileRef = 886D9CBC228018A000244919 /* MainMenu_Settings2.png */; };
+		886D9CC12280347100244919 /* SettingsTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 886D9CC02280347100244919 /* SettingsTableViewController.swift */; };
+		886D9CC322804D4C00244919 /* CurrencySymbolViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 886D9CC222804D4C00244919 /* CurrencySymbolViewController.swift */; };
+		886D9CC522804D6A00244919 /* LanguageSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 886D9CC422804D6A00244919 /* LanguageSelectionViewController.swift */; };
+		886D9CC822804E8900244919 /* Translations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 886D9CC722804E8900244919 /* Translations.swift */; };
+		886D9CCE2280528A00244919 /* Settings_Distance.png in Resources */ = {isa = PBXBuildFile; fileRef = 886D9CCA2280528900244919 /* Settings_Distance.png */; };
+		886D9CCF2280528A00244919 /* Settings_Volume.png in Resources */ = {isa = PBXBuildFile; fileRef = 886D9CCB2280528900244919 /* Settings_Volume.png */; };
+		886D9CD02280528A00244919 /* SettingsMenu_CurrencySymbol.png in Resources */ = {isa = PBXBuildFile; fileRef = 886D9CCC2280528900244919 /* SettingsMenu_CurrencySymbol.png */; };
+		886D9CD12280528A00244919 /* Settings_Language.png in Resources */ = {isa = PBXBuildFile; fileRef = 886D9CCD2280528900244919 /* Settings_Language.png */; };
 		88A12DE6224CFCC2001F7DB6 /* Tools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A12DE5224CFCC2001F7DB6 /* Tools.swift */; };
 		88A12DE8224E4746001F7DB6 /* VehiclesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A12DE7224E4746001F7DB6 /* VehiclesViewController.swift */; };
 		88A12DEA224E577C001F7DB6 /* VehicleTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A12DE9224E577C001F7DB6 /* VehicleTableViewCell.swift */; };
@@ -58,6 +70,8 @@
 /* Begin PBXFileReference section */
 		542A1FF994FFDD0FBA64AB6D /* Pods-My Trip Assistant.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-My Trip Assistant.debug.xcconfig"; path = "Pods/Target Support Files/Pods-My Trip Assistant/Pods-My Trip Assistant.debug.xcconfig"; sourceTree = "<group>"; };
 		71262129D6EA7E71F75D173C /* Pods_My_Trip_Assistant.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_My_Trip_Assistant.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		8813F88D227B20A50023AD5C /* MapPin_Tolls2_32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MapPin_Tolls2_32.png; sourceTree = "<group>"; };
+		8813F88F227B2FCA0023AD5C /* MapPin_User_32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MapPin_User_32.png; sourceTree = "<group>"; };
 		8816C88C225652870044B155 /* CurrentTripViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CurrentTripViewController.swift; sourceTree = "<group>"; };
 		8816C88D225652870044B155 /* SelectDateViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SelectDateViewController.swift; sourceTree = "<group>"; };
 		8816C88E225652870044B155 /* AddTripViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddTripViewController.swift; sourceTree = "<group>"; };
@@ -86,6 +100,16 @@
 		885E6393224901DE00348B8C /* Common.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Common.swift; sourceTree = "<group>"; };
 		885E6394224901DE00348B8C /* Config.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 		885E639822490F8300348B8C /* Extensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		886D9CBA2280177C00244919 /* MainMenu_Settings.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = MainMenu_Settings.jpg; sourceTree = "<group>"; };
+		886D9CBC228018A000244919 /* MainMenu_Settings2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MainMenu_Settings2.png; sourceTree = "<group>"; };
+		886D9CC02280347100244919 /* SettingsTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTableViewController.swift; sourceTree = "<group>"; };
+		886D9CC222804D4C00244919 /* CurrencySymbolViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CurrencySymbolViewController.swift; sourceTree = "<group>"; };
+		886D9CC422804D6A00244919 /* LanguageSelectionViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LanguageSelectionViewController.swift; sourceTree = "<group>"; };
+		886D9CC722804E8900244919 /* Translations.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Translations.swift; sourceTree = "<group>"; };
+		886D9CCA2280528900244919 /* Settings_Distance.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Settings_Distance.png; sourceTree = "<group>"; };
+		886D9CCB2280528900244919 /* Settings_Volume.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Settings_Volume.png; sourceTree = "<group>"; };
+		886D9CCC2280528900244919 /* SettingsMenu_CurrencySymbol.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SettingsMenu_CurrencySymbol.png; sourceTree = "<group>"; };
+		886D9CCD2280528900244919 /* Settings_Language.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Settings_Language.png; sourceTree = "<group>"; };
 		88A12DE5224CFCC2001F7DB6 /* Tools.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Tools.swift; sourceTree = "<group>"; };
 		88A12DE7224E4746001F7DB6 /* VehiclesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehiclesViewController.swift; sourceTree = "<group>"; };
 		88A12DE9224E577C001F7DB6 /* VehicleTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleTableViewCell.swift; sourceTree = "<group>"; };
@@ -158,8 +182,10 @@
 		88239C2422646F080028CA4F /* MapPins */ = {
 			isa = PBXGroup;
 			children = (
+				8813F88D227B20A50023AD5C /* MapPin_Tolls2_32.png */,
 				88239C332264A11F0028CA4F /* MapPin_Other_32.png */,
 				88239C2A226486070028CA4F /* MapPin_Accomodation_32.png */,
+				8813F88F227B2FCA0023AD5C /* MapPin_User_32.png */,
 				88239C2C226486070028CA4F /* MapPin_Food_32.png */,
 				88239C2D226486070028CA4F /* MapPin_Other.png */,
 				88239C29226486070028CA4F /* MapPin_Tolls_32.png */,
@@ -206,6 +232,9 @@
 		885E637B224622F900348B8C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				886D9CC92280526D00244919 /* Settings */,
+				886D9CBC228018A000244919 /* MainMenu_Settings2.png */,
+				886D9CBA2280177C00244919 /* MainMenu_Settings.jpg */,
 				88F83D1B226606AC001D7A53 /* appIcon2_1024.png */,
 				88239C2422646F080028CA4F /* MapPins */,
 				88A421C422579D69001B21A7 /* DefaultImageExpense1.jpeg */,
@@ -227,13 +256,14 @@
 		885E638E2249015300348B8C /* Classes */ = {
 			isa = PBXGroup;
 			children = (
-				88A12DEF2250007F001F7DB6 /* UINavigationBarBackButtonHandler.swift */,
-				88A12DE5224CFCC2001F7DB6 /* Tools.swift */,
 				885E6393224901DE00348B8C /* Common.swift */,
 				885E6394224901DE00348B8C /* Config.swift */,
 				885E639822490F8300348B8C /* Extensions.swift */,
-				885E63902249019A00348B8C /* SQLiteWrapper.swift */,
 				88239C20226203B10028CA4F /* LocationManager.swift */,
+				885E63902249019A00348B8C /* SQLiteWrapper.swift */,
+				88A12DE5224CFCC2001F7DB6 /* Tools.swift */,
+				886D9CC722804E8900244919 /* Translations.swift */,
+				88A12DEF2250007F001F7DB6 /* UINavigationBarBackButtonHandler.swift */,
 			);
 			path = Classes;
 			sourceTree = "<group>";
@@ -248,9 +278,31 @@
 				881C130C2253937D001D5D16 /* Add Trip */,
 				88A12DE7224E4746001F7DB6 /* VehiclesViewController.swift */,
 				88A12DEE224E6E6D001F7DB6 /* Vehicles */,
+				886D9CC02280347100244919 /* SettingsTableViewController.swift */,
+				886D9CC622804D6E00244919 /* Settings */,
 				88A12DF32250059C001F7DB6 /* ImageZoomViewController.swift */,
 			);
 			path = "View Controllers";
+			sourceTree = "<group>";
+		};
+		886D9CC622804D6E00244919 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				886D9CC422804D6A00244919 /* LanguageSelectionViewController.swift */,
+				886D9CC222804D4C00244919 /* CurrencySymbolViewController.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		886D9CC92280526D00244919 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				886D9CCA2280528900244919 /* Settings_Distance.png */,
+				886D9CCD2280528900244919 /* Settings_Language.png */,
+				886D9CCB2280528900244919 /* Settings_Volume.png */,
+				886D9CCC2280528900244919 /* SettingsMenu_CurrencySymbol.png */,
+			);
+			path = Settings;
 			sourceTree = "<group>";
 		};
 		88A12DEB224E5781001F7DB6 /* View Cells */ = {
@@ -340,15 +392,19 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				886D9CBB2280177C00244919 /* MainMenu_Settings.jpg in Resources */,
 				8816C89822565B8D0044B155 /* DefaultImageTrip1.jpg in Resources */,
 				88239C2F226486070028CA4F /* MapPin_Accomodation_32.png in Resources */,
 				885E638722478CE800348B8C /* MainMenu_Vehicles2.jpg in Resources */,
 				885E63742246124B00348B8C /* LaunchScreen.storyboard in Resources */,
 				88239C31226486070028CA4F /* MapPin_Food_32.png in Resources */,
 				88239C2822647B870028CA4F /* MapPin_Petrol_32.png in Resources */,
+				886D9CBD228018A000244919 /* MainMenu_Settings2.png in Resources */,
 				88A7AE152254AC9400D9F5A5 /* DefaultVehiclePlane.jpg in Resources */,
 				885E63712246124B00348B8C /* Assets.xcassets in Resources */,
+				886D9CD02280528A00244919 /* SettingsMenu_CurrencySymbol.png in Resources */,
 				885E63812246311800348B8C /* MainMenu_MyTrips.jpg in Resources */,
+				8813F890227B2FCB0023AD5C /* MapPin_User_32.png in Resources */,
 				88A421C122578DFA001B21A7 /* ExpenseBackground.jpg in Resources */,
 				88A7AE182254BC8F00D9F5A5 /* DefaultVehicleNo.png in Resources */,
 				88239C2E226486070028CA4F /* MapPin_Tolls_32.png in Resources */,
@@ -357,12 +413,16 @@
 				885E636F2246124900348B8C /* Main.storyboard in Resources */,
 				88A7AE162254AC9400D9F5A5 /* DefaultVehicleTrain.jpg in Resources */,
 				88239C30226486070028CA4F /* MapPin_Transport_32.png in Resources */,
+				886D9CCF2280528A00244919 /* Settings_Volume.png in Resources */,
 				88239C32226486070028CA4F /* MapPin_Other.png in Resources */,
 				885E638B2247925200348B8C /* MainMenu_CurrentTrip.jpg in Resources */,
+				886D9CCE2280528A00244919 /* Settings_Distance.png in Resources */,
 				88239C342264A11F0028CA4F /* MapPin_Other_32.png in Resources */,
 				88A12DF62251F6DE001F7DB6 /* DefaultImageVehicle.jpg in Resources */,
+				886D9CD12280528A00244919 /* Settings_Language.png in Resources */,
 				88A421C522579D6A001B21A7 /* DefaultImageExpense1.jpeg in Resources */,
 				885E63892247916700348B8C /* MainMenu_AddTrip.png in Resources */,
+				8813F88E227B20A50023AD5C /* MapPin_Tolls2_32.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -433,6 +493,8 @@
 				8816C891225652870044B155 /* AddTripViewController.swift in Sources */,
 				885E63912249019B00348B8C /* SQLiteWrapper.swift in Sources */,
 				88239C23226338980028CA4F /* TripLocationsViewController.swift in Sources */,
+				886D9CC522804D6A00244919 /* LanguageSelectionViewController.swift in Sources */,
+				886D9CC322804D4C00244919 /* CurrencySymbolViewController.swift in Sources */,
 				88A12DEA224E577C001F7DB6 /* VehicleTableViewCell.swift in Sources */,
 				885E636A2246124900348B8C /* AppDelegate.swift in Sources */,
 				8816C890225652870044B155 /* SelectDateViewController.swift in Sources */,
@@ -441,10 +503,12 @@
 				88A12DF02250007F001F7DB6 /* UINavigationBarBackButtonHandler.swift in Sources */,
 				88A421CB225B9E45001B21A7 /* TripTableViewCell.swift in Sources */,
 				8816C88F225652870044B155 /* CurrentTripViewController.swift in Sources */,
+				886D9CC822804E8900244919 /* Translations.swift in Sources */,
 				885E6396224901DE00348B8C /* Common.swift in Sources */,
 				88239C21226203B10028CA4F /* LocationManager.swift in Sources */,
 				88A12DE6224CFCC2001F7DB6 /* Tools.swift in Sources */,
 				885E6397224901DE00348B8C /* Config.swift in Sources */,
+				886D9CC12280347100244919 /* SettingsTableViewController.swift in Sources */,
 				885E639922490F8300348B8C /* Extensions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

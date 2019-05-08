@@ -68,6 +68,14 @@ struct Place {
     var Description = ""
 }
 
+struct Prompts
+{
+    var Spanish: String = ""
+    var Catalan: String = ""
+    var English: String = ""
+    var German: String = ""
+}
+
 enum EXPENSE_TYPE {
     case PETROL
     case TOLLS
@@ -84,11 +92,21 @@ enum DATE_CALLER {
     case MODIFY_EXPENSE
 }
 
+enum LANGUAGE
+{
+    case CATALAN
+    case SPANISH
+    case ENGLISH
+    case GERMAN
+    case ANY
+}
+
 enum DELEGATE_REASON {
     case LOCATION1
     case LOCATION2
     case ERROR
     case LOCATION_OBJECT
+    case USER_LOCATION
 }
 
 class CustomPointAnnotation: MKPointAnnotation {

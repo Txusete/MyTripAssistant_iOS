@@ -86,7 +86,11 @@ class LocationManager: NSObject {
                 if(strPlace == "") {
                     self.delegate?.LocationManagerFinishedLoadingData(reason: .ERROR, withObject: strPlace)
                 } else {
-                    self.delegate?.LocationManagerFinishedLoadingData(reason: location, withObject: strPlace)
+                    if(location == .USER_LOCATION){
+                        self.delegate?.LocationManagerFinishedLoadingData(reason: location, withObject: placemark.location)
+                    } else {
+                        self.delegate?.LocationManagerFinishedLoadingData(reason: location, withObject: strPlace)
+                    }
                 }
             }
         } else {

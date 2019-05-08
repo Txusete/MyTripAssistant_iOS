@@ -28,6 +28,12 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
     @IBOutlet var tableVehicles: UITableView!
     @IBOutlet var switchCurrentTrip: UISwitch!
     @IBOutlet var labelDateValue: UILabel!
+    @IBOutlet var labelTripName: UILabel!
+    @IBOutlet var labelOdometer: UILabel!
+    @IBOutlet var labelSetAsCurrentTrip: UILabel!
+    @IBOutlet var labelStartDate: UILabel!
+    @IBOutlet var labelTripDescription: UILabel!
+    @IBOutlet var labelVehicle2use: UILabel!
     
     
     override func viewDidLoad() {
@@ -36,7 +42,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
         textOdometerStart.delegate = self
         textTripName.delegate = self
         
-        let saveButton: UIBarButtonItem = UIBarButtonItem.init(title: "Save", style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.saveButtonClicked(_:)))
+        let saveButton: UIBarButtonItem = UIBarButtonItem.init(title: Translations.sharedInstance.getPrompt4Key("General_Save"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.saveButtonClicked(_:)))
         
         self.navigationItem.rightBarButtonItem = saveButton
     }
@@ -44,11 +50,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
-        if(_bModification) {
-            self.title = "Edit Trip"
-        } else {
-            self.title = "New Trip"
-        }
+       loadPrompts()
         
         textTripName.delegate = self
         textOdometerStart.delegate = self
@@ -97,16 +99,16 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
             if(!_bChangesSaved)
             {
                 //Viaje no guardado! - Los cambios efectuados a este viaje no han sido guardados, està segur@ de querer descartar los cambios?
-                let ac = UIAlertController(title:"Trip not saved!", message: "The changes done to this Trip are not saved, are you sure you want to discard the changes?", preferredStyle: .actionSheet)
+                let ac = UIAlertController(title:Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripnotsaved"), message: Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripnotsaveddetail"), preferredStyle: .actionSheet)
                 
                 //Descartar Cambios
-                let descartar = UIAlertAction(title: "Discard Changes", style: .destructive, handler: { (alert) in
+                let descartar = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Discard changes"), style: .destructive, handler: { (alert) in
                     self._bAllowComeBack = true
                     self.navigationController?.popViewController(animated: true)
                 })
                 
                 //Cancelar
-                let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (alert) in
+                let cancel = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Cancel"), style: .cancel) { (alert) in
                     self._bAllowComeBack = false
                 }
                 
@@ -131,6 +133,24 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
     func textFieldDidBeginEditing(_ textField: UITextField)
     {
         textField.selectAll(nil)//si no ponemos nil, se selecciona todo el texto y muestra el menú de copy/paste...
+    }
+    
+    // MARK: ************** Load Prompts  ********************
+    func loadPrompts()
+    {
+        if(self._bModification){
+            self.title = Translations.sharedInstance.getPrompt4Key("AddTripViewController_titleModif")
+        } else {
+            self.title = Translations.sharedInstance.getPrompt4Key("AddTripViewController_title")
+        }
+
+        labelTripName.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripname")
+        labelOdometer.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_odometer start") + ":"
+        labelSetAsCurrentTrip.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_setascurrenttrip")
+        labelStartDate.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_startDate")
+        labelTripDescription.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripdescription")
+        labelVehicle2use.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_vehicle2use")
+        
     }
     // MARK: *************** Calculations **************
     func loadGoogleAddBanner()
@@ -187,10 +207,10 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
             {
                 //volem desar els canvis a un trip ja existent
                 //Modificar viaje - Está segur@ de querer modificar los datos de este viaje? Los cambios no se podrán deshacer
-                let ac = UIAlertController(title: "Question!", message:  "Are you sure you want to modify the data for this Trip? The changes cannot be undone", preferredStyle: .actionSheet)
+                let ac = UIAlertController(title: Translations.sharedInstance.getPrompt4Key("General_Question"), message:  Translations.sharedInstance.getPrompt4Key("AddTripViewController_modifytripdetail"), preferredStyle: .actionSheet)
 
                 //Guardar cambios
-                let descartar = UIAlertAction(title: "Save changes", style: .default, handler: { (alert) in
+                let descartar = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Save changes"), style: .default, handler: { (alert) in
 
                     if(self.saveTrip())
                     {
@@ -204,7 +224,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                     else
                     {
                         //No se han podido guardar los datos de este viaje en la base de datos, inténtelo más tarde!
-                        let ac2 = UIAlertController(title: "ERROR!", message: "There was a problem saving the changes for this Trip, please try again", preferredStyle: .actionSheet)
+                        let ac2 = UIAlertController(title: "ERROR!", message: Translations.sharedInstance.getPrompt4Key("AddTripViewController_errorsavingtrip"), preferredStyle: .actionSheet)
                         ac2.popoverPresentationController?.sourceView=self.view
                         ac2.popoverPresentationController?.sourceRect = CGRect(x: self.view.bounds.midX,y: self.view.bounds.maxY, width: 0, height: 0)
                         ac2.popoverPresentationController?.permittedArrowDirections=[]
@@ -213,7 +233,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                 })
 
                 //Cancelar
-                let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (alert) in
+                let cancel = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Cancel"), style: .cancel) { (alert) in
                     self._bAllowComeBack = false
                 }
 
@@ -237,19 +257,20 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                     //we have a custom vehicle, we need an odometer value
                     if((textOdometerStart.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="") || textTripName.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="") {
                         //No puede añadirse un Trip vacío
-                        Tools.alertPopUpWithMessage("Please fill the Trip Name and Odometer Start fields to be able to create a Trip", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                        Tools.alertPopUpWithMessage(Translations.sharedInstance.getPrompt4Key("AddTripViewController_addfieldtocreatetrip1"), withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                         bSuccess = false
                     }
                 } else {
                     //we have a default vehicle we dont need an odometer value
                     if( textTripName.text?.trimmingCharacters(in: .whitespacesAndNewlines)=="") {
                         //No puede añadirse un Trip vacío
-                        Tools.alertPopUpWithMessage("Please fill the Trip Name field to be able to create a Trip", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                        Tools.alertPopUpWithMessage(Translations.sharedInstance.getPrompt4Key("AddTripViewController_addfieldtocreatetrip2"), withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                         bSuccess = false
                     }
                 }
             } else {
-                Tools.alertPopUpWithMessage("Please select a Vehicle to be able to create a Trip", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                //Please select a Vehicle to be able to create a Trip
+                Tools.alertPopUpWithMessage(Translations.sharedInstance.getPrompt4Key("AddTripViewController_addfieldtocreatetrip3"), withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                 bSuccess = false
             }
             
@@ -293,14 +314,16 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                     (bSuccess,strError) = allTripsToFalseDefault()
                     
                     if(!bSuccess){
-                        Tools.alertPopUpWithMessage("There was a problem modifying the default trip values: \(strError).", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                        //There was a problem modifying the default trip values
+                        Tools.alertPopUpWithMessage("\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_errormodifyingstandardvalues")) \(strError).", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                     }
                 }
 
                 (bSuccess,strError) = SQLiteWrapper.sharedInstance.updateRowInTable("Trips", withColumnNames: ["TripName","OdometerStart","DateStart","TripDescription","VehicleID","DefaultTrip"], andValues: objects, withCondition: "_rowid_ = \(_trip2Modify!.ID)")
 
                 if(!bSuccess){
-                    Tools.alertPopUpWithMessage("There was a problem saving the changes for this Trip: \(strError). Please try again", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                    //There was a problem saving the changes for this Trip: \(strError). Please try again
+                    Tools.alertPopUpWithMessage("\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_errorsavingtrip")) \(strError).", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                 }
             }
         }
@@ -339,14 +362,15 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                 (bSuccess,strError) = allTripsToFalseDefault()
                 
                 if(!bSuccess){
-                    Tools.alertPopUpWithMessage("There was a problem modifying the default trip values: \(strError).", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                    //There was a problem modifying the default trip values
+                    Tools.alertPopUpWithMessage("\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_errormodifyingstandardvalues")) \(strError).", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
                 }
             }
             
             (bSuccess,strError) = SQLiteWrapper.sharedInstance.insertRowInTable("Trips", withColumnNames: "TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle, AvgeConsumptionX100, ImagePath, AvgeKMxDeposit, AvgeDistancePerLitre, DefaultTrip, VehicleID, TotalMoney, DateStart", andValues: objects)
             
             if(!bSuccess) {
-                Tools.alertPopUpWithMessage("There was a problem saving the changes for this Trip: \(strError). Please try again", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                Tools.alertPopUpWithMessage("\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_errorsavingtrip")) \(strError).", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
             }
             return bSuccess
         }
@@ -379,7 +403,8 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
         (_dictVehicles, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_,VehicleName,Odometer,AvgeConsumptionSingle,AvgeConsumptionX100,ImagePath,AvgeKMxDeposit,AvgeDistancePerLitre, DefaultVehicle FROM VEHICLES ORDER BY DefaultVehicle ASC,VehicleName ASC", forTypes: ["Int64","String","Double","Double","Double","String","Double","Double","Int"])
         
         if(!bSuccess) {
-            let banner = NotificationBanner(title: "Error retrieving Vehicles", subtitle: strError , style: .danger)
+            //Error retrieving Vehicles
+            let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("AddTripViewController_errorretrievingvehivles"), subtitle: strError , style: .danger)
             banner.show()
         }
     }
@@ -400,8 +425,8 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                 cell.labelOdometer.text = ""
                 cell.labelConsumption.text = ""
             } else {
-                cell.labelOdometer.text = "Odometer: \((vehicle.Odometer*1000).rounded()/1000) \(Config.sharedInstance.getDistanceUnit())"
-                cell.labelConsumption.text = "Avge: \((vehicle.AvgeConsumptionx100*1000).rounded()/1000) \(Config.sharedInstance.getConsumptionUnits(forSingleUnit: false))"
+                cell.labelOdometer.text = "\(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_odometer")) \((vehicle.Odometer*1000).rounded()/1000) \(Config.sharedInstance.getDistanceUnit())"
+                cell.labelConsumption.text = "\(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_average")) \((vehicle.AvgeConsumptionx100*1000).rounded()/1000) \(Config.sharedInstance.getConsumptionUnits(forSingleUnit: false))"
             }
             
             if(vehicle.ID == _vehicleSelected?.ID) {

@@ -68,6 +68,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             }
         }
         
+        Config.sharedInstance.loadConfig()
+        Translations.sharedInstance.loadPrompts()
+        
         return true
     }
     
