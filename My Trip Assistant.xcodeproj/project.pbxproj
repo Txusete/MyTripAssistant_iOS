@@ -46,6 +46,11 @@
 		886D9CCF2280528A00244919 /* Settings_Volume.png in Resources */ = {isa = PBXBuildFile; fileRef = 886D9CCB2280528900244919 /* Settings_Volume.png */; };
 		886D9CD02280528A00244919 /* SettingsMenu_CurrencySymbol.png in Resources */ = {isa = PBXBuildFile; fileRef = 886D9CCC2280528900244919 /* SettingsMenu_CurrencySymbol.png */; };
 		886D9CD12280528A00244919 /* Settings_Language.png in Resources */ = {isa = PBXBuildFile; fileRef = 886D9CCD2280528900244919 /* Settings_Language.png */; };
+		886D9CED22840C0300244919 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 886D9CEF22840C0300244919 /* InfoPlist.strings */; };
+		886D9CF522840EB800244919 /* LaunchScreen_en.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 886D9CF422840EB800244919 /* LaunchScreen_en.storyboard */; };
+		886D9CF722840ED500244919 /* LaunchScreen_es.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 886D9CF622840ED500244919 /* LaunchScreen_es.storyboard */; };
+		886D9CF922840EE700244919 /* LaunchScreen_ca.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 886D9CF822840EE700244919 /* LaunchScreen_ca.storyboard */; };
+		886D9CFB22840EFC00244919 /* LaunchScreen_de.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 886D9CFA22840EFC00244919 /* LaunchScreen_de.storyboard */; };
 		88A12DE6224CFCC2001F7DB6 /* Tools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A12DE5224CFCC2001F7DB6 /* Tools.swift */; };
 		88A12DE8224E4746001F7DB6 /* VehiclesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A12DE7224E4746001F7DB6 /* VehiclesViewController.swift */; };
 		88A12DEA224E577C001F7DB6 /* VehicleTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A12DE9224E577C001F7DB6 /* VehicleTableViewCell.swift */; };
@@ -110,6 +115,14 @@
 		886D9CCB2280528900244919 /* Settings_Volume.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Settings_Volume.png; sourceTree = "<group>"; };
 		886D9CCC2280528900244919 /* SettingsMenu_CurrencySymbol.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SettingsMenu_CurrencySymbol.png; sourceTree = "<group>"; };
 		886D9CCD2280528900244919 /* Settings_Language.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Settings_Language.png; sourceTree = "<group>"; };
+		886D9CEE22840C0300244919 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		886D9CF022840C1900244919 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		886D9CF122840C2600244919 /* ca */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ca; path = ca.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		886D9CF222840C3300244919 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		886D9CF422840EB800244919 /* LaunchScreen_en.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen_en.storyboard; sourceTree = "<group>"; };
+		886D9CF622840ED500244919 /* LaunchScreen_es.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen_es.storyboard; sourceTree = "<group>"; };
+		886D9CF822840EE700244919 /* LaunchScreen_ca.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen_ca.storyboard; sourceTree = "<group>"; };
+		886D9CFA22840EFC00244919 /* LaunchScreen_de.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen_de.storyboard; sourceTree = "<group>"; };
 		88A12DE5224CFCC2001F7DB6 /* Tools.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Tools.swift; sourceTree = "<group>"; };
 		88A12DE7224E4746001F7DB6 /* VehiclesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehiclesViewController.swift; sourceTree = "<group>"; };
 		88A12DE9224E577C001F7DB6 /* VehicleTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleTableViewCell.swift; sourceTree = "<group>"; };
@@ -220,11 +233,12 @@
 		885E63682246124900348B8C /* My Trip Assistant */ = {
 			isa = PBXGroup;
 			children = (
+				886D9CF322840E6400244919 /* LaunchScreens */,
 				885E63692246124900348B8C /* AppDelegate.swift */,
 				885E636D2246124900348B8C /* Main.storyboard */,
 				885E63702246124B00348B8C /* Assets.xcassets */,
-				885E63722246124B00348B8C /* LaunchScreen.storyboard */,
 				885E63752246124B00348B8C /* Info.plist */,
+				886D9CEF22840C0300244919 /* InfoPlist.strings */,
 			);
 			path = "My Trip Assistant";
 			sourceTree = "<group>";
@@ -305,6 +319,18 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
+		886D9CF322840E6400244919 /* LaunchScreens */ = {
+			isa = PBXGroup;
+			children = (
+				885E63722246124B00348B8C /* LaunchScreen.storyboard */,
+				886D9CF422840EB800244919 /* LaunchScreen_en.storyboard */,
+				886D9CF622840ED500244919 /* LaunchScreen_es.storyboard */,
+				886D9CF822840EE700244919 /* LaunchScreen_ca.storyboard */,
+				886D9CFA22840EFC00244919 /* LaunchScreen_de.storyboard */,
+			);
+			path = LaunchScreens;
+			sourceTree = "<group>";
+		};
 		88A12DEB224E5781001F7DB6 /* View Cells */ = {
 			isa = PBXGroup;
 			children = (
@@ -376,6 +402,9 @@
 			knownRegions = (
 				en,
 				Base,
+				es,
+				ca,
+				de,
 			);
 			mainGroup = 885E635D2246124900348B8C;
 			productRefGroup = 885E63672246124900348B8C /* Products */;
@@ -393,11 +422,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				886D9CBB2280177C00244919 /* MainMenu_Settings.jpg in Resources */,
+				886D9CED22840C0300244919 /* InfoPlist.strings in Resources */,
 				8816C89822565B8D0044B155 /* DefaultImageTrip1.jpg in Resources */,
 				88239C2F226486070028CA4F /* MapPin_Accomodation_32.png in Resources */,
 				885E638722478CE800348B8C /* MainMenu_Vehicles2.jpg in Resources */,
 				885E63742246124B00348B8C /* LaunchScreen.storyboard in Resources */,
 				88239C31226486070028CA4F /* MapPin_Food_32.png in Resources */,
+				886D9CF722840ED500244919 /* LaunchScreen_es.storyboard in Resources */,
+				886D9CFB22840EFC00244919 /* LaunchScreen_de.storyboard in Resources */,
 				88239C2822647B870028CA4F /* MapPin_Petrol_32.png in Resources */,
 				886D9CBD228018A000244919 /* MainMenu_Settings2.png in Resources */,
 				88A7AE152254AC9400D9F5A5 /* DefaultVehiclePlane.jpg in Resources */,
@@ -407,6 +439,8 @@
 				8813F890227B2FCB0023AD5C /* MapPin_User_32.png in Resources */,
 				88A421C122578DFA001B21A7 /* ExpenseBackground.jpg in Resources */,
 				88A7AE182254BC8F00D9F5A5 /* DefaultVehicleNo.png in Resources */,
+				886D9CF522840EB800244919 /* LaunchScreen_en.storyboard in Resources */,
+				886D9CF922840EE700244919 /* LaunchScreen_ca.storyboard in Resources */,
 				88239C2E226486070028CA4F /* MapPin_Tolls_32.png in Resources */,
 				88A7AE142254AC9400D9F5A5 /* DefaultVehicleShip.jpg in Resources */,
 				88F83D1C226606AC001D7A53 /* appIcon2_1024.png in Resources */,
@@ -532,6 +566,17 @@
 			name = LaunchScreen.storyboard;
 			sourceTree = "<group>";
 		};
+		886D9CEF22840C0300244919 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				886D9CEE22840C0300244919 /* en */,
+				886D9CF022840C1900244919 /* es */,
+				886D9CF122840C2600244919 /* ca */,
+				886D9CF222840C3300244919 /* de */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
@@ -539,6 +584,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -601,6 +647,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";

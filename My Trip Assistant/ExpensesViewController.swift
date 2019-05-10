@@ -9,8 +9,9 @@
 import UIKit
 import Firebase
 import NotificationBannerSwift
+import MessageUI
 
-class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDataSource {
+class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDataSource,MFMailComposeViewControllerDelegate {
     
     var _dTotalPetrol = 0.0
     var _dTotalTolls = 0.0
@@ -33,6 +34,10 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        let exportButton: UIBarButtonItem = UIBarButtonItem.init(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_exportExpenses"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.exportButtonClicked(_:)))
+        
+        self.navigationItem.rightBarButtonItem = exportButton
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -63,6 +68,63 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
     @IBAction func buttonDelete_Clicked(_ sender: Any) {
         toggleEditing()
     }
+    
+    @objc func exportButtonClicked(_ sender: AnyObject)
+    {
+        //Check to see the device can send email.
+        if( MFMailComposeViewController.canSendMail() )
+        {
+            if let trip = _currentTrip{
+                print("Can send email.")
+                
+                let date = Date()
+                let formatter = DateFormatter()
+                formatter.dateFormat = "yyyyMMdd"
+                let dateResult = formatter.string(from: date)
+                
+                let mailComposer = MFMailComposeViewController()
+                mailComposer.mailComposeDelegate = self
+                
+                //Set the subject and message of the email
+                //Trip Expenses Summary
+                mailComposer.setSubject("\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportSubject")) - \(trip.TripName) \(trip.TripStartDate.today2StringNoTime())")
+                //Trip Expenses Summary
+                //Name:
+                //Description:
+                //Start Date:
+                //Total Expense:
+                //Report created by My Trip Assistant (tm)
+                mailComposer.setMessageBody("\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportSubject"))\n\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripname")) \(trip.TripName)\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripdescription")) \(trip.TripDescription)\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_startDate")) \(trip.TripStartDate.today2StringNoTime())\n\(Translations.sharedInstance.getPrompt4Key("General_Spent")) \(trip.TotalMoney) \(Config.sharedInstance.currencySymbol)\n\n\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportCretedBy"))\n\n", isHTML: false)
+                
+                let reportFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesSummary - \(dateResult).csv")
+                
+                do
+                {
+                    try exportExpensesToCSV(Filename: reportFile)
+                }
+                catch let ohNo as NSError
+                {
+                    //error exporting expenses
+//                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
+//                    banner.show()
+                }
+                
+                
+                if let fileData = NSData(contentsOfFile: reportFile.path)
+                {
+                    print("File data loaded.")
+                    mailComposer.addAttachmentData(fileData as Data, mimeType: "text/csv", fileName: "TripExpensesSummary - \(dateResult)")
+                }
+                
+                //mailComposer.view.tintColor = UIColor.black  //by apple policy, not recommended to change the email composer UI
+                
+                self.present(mailComposer, animated: true, completion: nil)
+            }
+        } else {
+            let banner = NotificationBanner(title: "ERROR!", subtitle: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorEmailAccount"), style: .warning)
+            banner.show()
+        }
+    }
     // MARK: ************** Load Prompts  ********************
     func loadPrompts()
     {
@@ -72,6 +134,48 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         self.buttonDelete.setTitle(Translations.sharedInstance.getPrompt4Key("General_Delete"), for: UIControl.State.normal)
     }
     // MARK: *************** Calculations **************
+    func exportExpensesToCSV(Filename filename: URL) throws -> Void {
+        do
+        {
+            //tipo gasto \t fecha \t nombre \t valor \t lugar/desde \t hasta \t pricexl \t odometer \t km2ignore \t comentarios
+            var writeString = Translations.sharedInstance.getPrompt4Key("ExpensesViewController_exportExpensesHeader") + "\n"
+            
+            for expens in _petrolExpenses {
+                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+            }
+            for expens in _tollExpenses {
+                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+            }
+            for expens in _accomodationExpenses {
+                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+            }
+            for expens in _transportExpenses {
+                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+            }
+            for expens in _foodExpenses {
+                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+            }
+            for expens in _otherExpenses {
+                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+            }
+            
+            do
+            {
+                try writeString.write(to: filename, atomically: false, encoding: String.Encoding.utf8)
+            }
+            catch let ohNo as NSError
+            {
+                let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
+                banner.show()
+                throw ohNo
+            }
+        }
+        catch let error as NSError
+        {
+            throw error
+        }
+    }
+    
     func loadGoogleAddBanner()
     {
         let request = GADRequest()
@@ -181,7 +285,10 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         }
     }
 
-    
+    func mailComposeController(_ controller: MFMailComposeViewController, didFinishWith result: MFMailComposeResult, error: Error?)
+    {
+        self.dismiss(animated: true, completion: nil)
+    }
     // MARK: ************* Table View Delegates ****************
     func numberOfSections(in tableView: UITableView) -> Int {
 
@@ -302,21 +409,27 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         case 0:
             //Petrol
             currentExpense = _petrolExpenses[indexPath.row]
+            cell.backgroundColor = UIColor.white//init(red: 239/255, green: 239/255, blue: 239/255, alpha: 1)
         case 1:
             //Tolls
             currentExpense = _tollExpenses[indexPath.row]
+            cell.backgroundColor = UIColor.init(red: 187/255, green: 231/255, blue: 255/255, alpha: 1)
         case 2:
             //accomodation
             currentExpense = _accomodationExpenses[indexPath.row]
+            cell.backgroundColor = UIColor.init(red: 255/255, green: 219/255, blue: 184/255, alpha: 1)
         case 3:
             //Transport
             currentExpense = _transportExpenses[indexPath.row]
+            cell.backgroundColor = UIColor.init(red: 255/255, green: 202/255, blue: 204/255, alpha: 1)
         case 4:
             //Food
             currentExpense = _foodExpenses[indexPath.row]
+            cell.backgroundColor = UIColor.init(red: 186/255, green: 255/255, blue: 199/255, alpha: 1)
         case 5:
             //Others
             currentExpense = _otherExpenses[indexPath.row]
+            cell.backgroundColor = UIColor.init(red: 255/255, green: 203/255, blue: 251/255, alpha: 1)
         default:
             break
         }
@@ -329,8 +442,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
             cell.labelSpent.text = "\(Translations.sharedInstance.getPrompt4Key("General_Spent")) \(expense.ExpenseValue)  \(Config.sharedInstance.currencySymbol)"
             cell.labelLocation1.text = expense.Location1
         }
-        
-        cell.backgroundColor = UIColor.lightGray
+       // cell.backgroundColor = UIColor.init(red: 255/255, green: 203/255, blue: 251/255, alpha: 1)
         return cell
     }
     

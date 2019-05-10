@@ -416,7 +416,7 @@
                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 </variation>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="U9c-NO-WDf">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="U9c-NO-WDf">
                                 <rect key="frame" x="137.5" y="455.5" width="45" height="21"/>
                                 <color key="backgroundColor" red="0.84843069314956665" green="0.84556788206100464" blue="0.84852796792984009" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
@@ -436,7 +436,7 @@
                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 </variation>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ykL-y2-T1O">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="ykL-y2-T1O">
                                 <rect key="frame" x="137.5" y="484.5" width="45" height="21"/>
                                 <color key="backgroundColor" red="0.92125898599624634" green="0.93223774433135986" blue="0.93509608507156372" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
@@ -456,7 +456,7 @@
                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 </variation>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="t3T-ny-ks2">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="t3T-ny-ks2">
                                 <rect key="frame" x="305" y="513.5" width="45" height="21"/>
                                 <color key="backgroundColor" red="0.84843069314956665" green="0.84556788206100464" blue="0.84852796792984009" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
@@ -486,7 +486,7 @@
                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 </variation>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8Pg-dq-Z4T">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="8Pg-dq-Z4T">
                                 <rect key="frame" x="305" y="484.5" width="45" height="21"/>
                                 <color key="backgroundColor" red="0.92125898599624634" green="0.93223774433135986" blue="0.93509608507156372" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
@@ -506,7 +506,7 @@
                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 </variation>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8eA-7u-Lhj">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="8eA-7u-Lhj">
                                 <rect key="frame" x="305" y="542.5" width="45" height="21"/>
                                 <color key="backgroundColor" red="0.92125898599624634" green="0.93223774433135986" blue="0.93509608507156372" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
@@ -544,7 +544,7 @@
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Gr-9t-KEp">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4654" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="2Gr-9t-KEp">
                                 <rect key="frame" x="305" y="455.5" width="45" height="21"/>
                                 <color key="backgroundColor" red="0.84843069314956665" green="0.84556788206100464" blue="0.84852796792984009" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
@@ -1713,7 +1713,8 @@
                         <outlet property="labelComments" destination="7BC-4Q-WlC" id="53Z-zJ-tR3"/>
                         <outlet property="labelDescription" destination="zcO-M6-ORw" id="dM2-mw-JJS"/>
                         <outlet property="labelDistance2Ignore" destination="kwp-c7-Mfi" id="WWR-Ap-PIS"/>
-                        <outlet property="labelExpenseDate" destination="pI6-H9-LQZ" id="sgK-Yj-XRI"/>
+                        <outlet property="labelExpenseDate" destination="Sgm-wt-RNf" id="0BX-zC-dBl"/>
+                        <outlet property="labelExpenseDateInfo" destination="pI6-H9-LQZ" id="nlo-R5-pGu"/>
                         <outlet property="labelLocation1" destination="G0K-5I-Laf" id="DcR-zK-u3H"/>
                         <outlet property="labelLocation2" destination="1Fg-ra-04p" id="Nef-UR-DmH"/>
                         <outlet property="labelOdometer" destination="0Un-aB-j2B" id="AvF-uc-bMZ"/>
@@ -2011,7 +2012,7 @@
         <!--Settings-->
         <scene sceneID="uY8-Fn-y30">
             <objects>
-                <tableViewController title="Settings" id="crG-CN-0jX" customClass="SettingsTableViewController" customModule="MisRecetasDeCocina" customModuleProvider="target" sceneMemberID="viewController">
+                <tableViewController title="Settings" id="crG-CN-0jX" customClass="SettingsTableViewController" customModule="My_Trip_Assistant" customModuleProvider="target" sceneMemberID="viewController">
                     <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="grouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" id="IIQ-0E-8uP">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2223,7 +2224,7 @@
         <!--Select Language-->
         <scene sceneID="iAM-wG-g1N">
             <objects>
-                <viewController storyboardIdentifier="sceneSelectLanguage" title="Select Language" id="bFC-xb-4Zo" customClass="LanguageSelectionViewController" customModule="MisRecetasDeCocina" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="sceneSelectLanguage" title="Select Language" id="bFC-xb-4Zo" customClass="LanguageSelectionViewController" customModule="My_Trip_Assistant" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="9Ap-aB-OBE">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2255,7 +2256,7 @@
         <!--Currency Symbol View Controller-->
         <scene sceneID="bXa-P8-8B9">
             <objects>
-                <viewController title="Select Currency" id="dWt-3p-BFi" userLabel="Currency Symbol View Controller" customClass="CurrencySymbolViewController" customModule="Store_Manager" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController title="Select Currency" id="dWt-3p-BFi" userLabel="Currency Symbol View Controller" customClass="CurrencySymbolViewController" customModule="My_Trip_Assistant" customModuleProvider="target" sceneMemberID="viewController">
                     <layoutGuides>
                         <viewControllerLayoutGuide type="top" id="JSG-j7-dn4"/>
                         <viewControllerLayoutGuide type="bottom" id="Tkf-50-5Az"/>
@@ -2325,7 +2326,7 @@
     </resources>
     <inferredMetricsTieBreakers>
         <segue reference="SMX-F9-5hN"/>
-        <segue reference="Yep-77-oPy"/>
+        <segue reference="zc6-gd-ihq"/>
         <segue reference="JVE-6W-ilU"/>
     </inferredMetricsTieBreakers>
 </document>

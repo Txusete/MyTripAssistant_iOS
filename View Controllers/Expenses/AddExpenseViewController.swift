@@ -28,6 +28,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
     @IBOutlet var textExpenseDescription: UITextField!
     @IBOutlet var labelExpenseDate: UILabel!
     @IBOutlet var textExpenseValue: UITextField!
+    @IBOutlet var labelExpenseDateInfo: UILabel!
     @IBOutlet var labelLocation1: UILabel!
     @IBOutlet var buttonDetectLocation1: UIButton!
     @IBOutlet var textLocation1: UITextField!
@@ -94,7 +95,14 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 }
             }
         } else {
-            self.textOdometerValue.text = _currentTrip != nil ? "\(((_currentTrip!.OdometerStart + _currentTrip!.TotalDistance)*1000).rounded()/1000)" : ""
+            //we need to know the odometer value of the vehicle used
+            
+            if(_currentTrip != nil){
+                if let vehicle = Tools.getVehicleWithID(_currentTrip!.VehicleID) {
+                    self.textOdometerValue.text = "\((vehicle.Odometer*1000).rounded()/1000)"
+                }
+            }
+           
             self.textExpenseDescription.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_petrol")
         }
     }
@@ -367,7 +375,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         segmentExpenseTypes.setTitle(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_food"), forSegmentAt: 4)
         segmentExpenseTypes.setTitle(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_others"), forSegmentAt: 5)
         labelDescription.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_description")
-        labelExpenseDate.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_expensedate")
+        labelExpenseDateInfo.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_expensedate")
         labelSpent.text = Translations.sharedInstance.getPrompt4Key("TripLocations_Spent") + ":"
         labelLocation1.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_location1")
         labelLocation2.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_location1")

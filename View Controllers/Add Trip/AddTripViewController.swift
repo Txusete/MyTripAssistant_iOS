@@ -329,7 +329,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
         }
         else
         {
-            // estem afegint un viatje nou a la llista
+            // estem afegint un Viatge nou a la llista
             var trip = Trip()
             
             trip.TripName = textTripName.text!

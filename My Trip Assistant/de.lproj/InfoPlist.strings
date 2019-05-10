@@ -1,0 +1,13 @@
+/* 
+  InfoPlist.strings
+  My Trip Assistant
+
+  Created by Txus C on 09.05.19.
+  Copyright © 2019 NenaWapiCorp. All rights reserved.
+*/
+CFBundleDisplayName = "Mein Reiseassistent";
+NSCameraUsageDescription = "Dieses Programm verwendet die Kamera, um Ihre Gerichte und Zutaten fotografieren zu können";
+NSPhotoLibraryAddUsageDescription = "Sie können Fotos in Ihrer Bibliothek speichern";
+NSPhotoLibraryUsageDescription = "Sie können Bilder aus Ihrer Bibliothek auswählen";
+UILaunchStoryboardName = "LaunchScreen_de";
+NSLocationWhenInUseUsageDescription = "Sie können Ihren Ausgabeneinträgen einen Standort hinzufügen";
