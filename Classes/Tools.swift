@@ -503,7 +503,7 @@ class Tools: NSObject
         
         var decodedExpense: Expense = Expense()
         
-        if(values.count != 14){
+        if(values.count != 15){
             return nil
         }
         
@@ -572,6 +572,11 @@ class Tools: NSObject
             //Distance2Ignore
             decodedExpense.Distance2Ignore = value
         }
+        if let value = values[14] as? String {
+            //Location2
+            decodedExpense.CurrencyUsed = value
+        }
+        
         
         return decodedExpense
     }
@@ -788,5 +793,58 @@ class Tools: NSObject
     class func sorterForExpenseByDateAsc(this:Expense, that:Expense) -> Bool
     {
         return this.ExpenseDate < that.ExpenseDate
+    }
+    
+    /// Retornem un string que conté totes les possibles monedes utilitzades per un determinat trip y ExpenseType separat per "/". Per exemple €/$
+    ///
+    /// - Parameters:
+    ///   - tripID: Id del Viatge del qual buscarem les differents Monedes
+    ///   - expenseType: Tipus de despesa de la qual cercar les differents monedes
+    /// - Returns: String amb les monedes utilitzades
+    class func getCurrencySymbolsUsedForTrip(tripID:Int, andExpenseType expenseType:EXPENSE_TYPE) -> String {
+        var bSuccess = false
+        var dictExpenses = Dictionary<Int,[Any?]>()
+        
+        (dictExpenses, bSuccess,_) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT Distinct(CurrencyUsed) FROM Expenses WHERE TripID = \(tripID) AND ExpenseType = '\(Tools.toStringFromExpenseType(expenseType))'", forTypes: ["String"])
+        
+        if(bSuccess) {
+            if(dictExpenses.values.count == 1) {
+                return dictExpenses[0]![0] as! String
+            }
+            var strCurrencys = ""
+            for rawExpense in dictExpenses.values {
+                strCurrencys = strCurrencys + (rawExpense[0]! as! String) + "/"
+            }
+            if(strCurrencys.count > 0) {
+                return strCurrencys.subStringFromStartPosition(0, lenght: strCurrencys.count-1)
+            }
+        }
+        return Config.sharedInstance.currencySymbol
+    }
+    /// Retornem un string que conté totes les possibles monedes utilitzades per un determinat trip separat per "/". Per exemple €/$
+    ///
+    /// - Parameters:
+    ///   - tripID: Id del Viatge del qual buscarem les differents Monedes
+    /// - Returns: String amb les monedes utilitzades
+    class func getCurrencySymbolsUsedForTrip(tripID:Int) -> String {
+        var bSuccess = false
+        var dictExpenses = Dictionary<Int,[Any?]>()
+        
+        (dictExpenses, bSuccess,_) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT Distinct(CurrencyUsed) FROM Expenses WHERE TripID = \(tripID)", forTypes: ["String"])
+        
+        if(bSuccess) {
+            if(dictExpenses.values.count == 1) {
+                return dictExpenses[0]![0] as! String
+            }
+            
+            var strCurrencys = ""
+            for rawExpense in dictExpenses.values {
+                strCurrencys = strCurrencys + (rawExpense[0]! as! String) + "/"
+            }
+            if(strCurrencys.count > 0) {
+                return strCurrencys.subStringFromStartPosition(0, lenght: strCurrencys.count-1)
+            }
+        }
+        return Config.sharedInstance.currencySymbol
     }
 }

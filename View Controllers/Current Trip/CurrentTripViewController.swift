@@ -199,7 +199,7 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
         var strError = ""
         var dictResults = Dictionary<Int,[Any?]>()
         
-        (dictResults,bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore FROM Expenses WHERE TripID = \(trip.ID)", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double"])
+        (dictResults,bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore, CurrencyUsed FROM Expenses WHERE TripID = \(trip.ID)", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double","String"])
         
         if(!bSuccess) {
             // "Error occurred while retrieving Expenses"
@@ -239,13 +239,13 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
         
         self.labelOdometerValue.text = "\((updatedTrip.OdometerStart*1000).rounded()/1000)"
         self.labelTotalDistanceValue.text = "\((updatedTrip.TotalDistance*1000).rounded()/1000)"
-        self.labelTotalSpentValue.text = "\((updatedTrip.TotalMoney*100).rounded()/100) \(Config.sharedInstance.currencySymbol)"
-        self.labelPetrolValue.text = "\((dTotalPetrol*100).rounded()/100) \(Config.sharedInstance.currencySymbol)"
-        self.labelTollsValue.text = "\((dTotalTolls*100).rounded()/100) \(Config.sharedInstance.currencySymbol)"
-        self.labelAccomodationValue.text = "\((dTotalAccomodation*100).rounded()/100) \(Config.sharedInstance.currencySymbol)"
-        self.labelFoodValue.text = "\((dTotalFood*100).rounded()/100) \(Config.sharedInstance.currencySymbol)"
-        self.labelOthersValue.text = "\((dTotalOthers*100).rounded()/100) \(Config.sharedInstance.currencySymbol)"
-         self.labelTransportValue.text = "\((dTotalTransport*100).rounded()/100) \(Config.sharedInstance.currencySymbol)"
+        self.labelTotalSpentValue.text = "\((updatedTrip.TotalMoney*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: trip.ID))"
+        self.labelPetrolValue.text = "\((dTotalPetrol*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: trip.ID, andExpenseType: .PETROL))"
+        self.labelTollsValue.text = "\((dTotalTolls*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: trip.ID, andExpenseType: .TOLLS))"
+        self.labelAccomodationValue.text = "\((dTotalAccomodation*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: trip.ID, andExpenseType: .ACCOMODATION))"
+        self.labelFoodValue.text = "\((dTotalFood*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: trip.ID, andExpenseType: .FOOD))"
+        self.labelOthersValue.text = "\((dTotalOthers*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: trip.ID, andExpenseType: .OTHERS))"
+         self.labelTransportValue.text = "\((dTotalTransport*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: trip.ID, andExpenseType: .TRANSPORT))"
         
         //ara calculem els consums
         if(petrolExpenses.count > 0) {

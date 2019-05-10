@@ -128,7 +128,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 //La consulta no ha fallat, mirem el resultat
                 if(!bResult) {
                     //La taula encara no existeix, la creem
-                    (bSuccess,strError) = SQLiteWrapper.sharedInstance.createTableWithName("Expenses", andColumns: "TripID Int, ExpenseType nvarchar(25), ExpenseDescription nvarchar(250), ExpenseDate nvarchar(50), Comments nvarchar(500), ImagePath nvarchar(250), Location1 nvarchar(250), Location2 nvarchar(250), PricexLiter Double, OdometerStart Double, OdometerEnd Double, Value Double, Distance2Ignore Double")
+                    (bSuccess,strError) = SQLiteWrapper.sharedInstance.createTableWithName("Expenses", andColumns: "TripID Int, ExpenseType nvarchar(25), ExpenseDescription nvarchar(250), ExpenseDate nvarchar(50), Comments nvarchar(500), ImagePath nvarchar(250), Location1 nvarchar(250), Location2 nvarchar(250), PricexLiter Double, OdometerStart Double, OdometerEnd Double, Value Double, Distance2Ignore Double, CurrencyUsed nvarchar(5)")
                     
                     if(!bSuccess) {
                         let banner = NotificationBanner(title: "Error occurred while creating table Expenses", subtitle: strError , style: .warning)

@@ -60,6 +60,7 @@ struct Expense {
     var OdometerEnd = 0.0
     var ExpenseValue = 0.0
     var Distance2Ignore = 0.0
+    var CurrencyUsed = "€"
 }
 
 struct Place {

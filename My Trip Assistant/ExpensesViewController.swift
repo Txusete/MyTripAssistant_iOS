@@ -100,7 +100,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
                 
                 do
                 {
-                    try exportExpensesToCSV(Filename: reportFile)
+                    try exportExpensesToCSV(Filename: reportFile, andAddAttachmentsTo: mailComposer)
                 }
                 catch let ohNo as NSError
                 {
@@ -109,12 +109,13 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
 //                    banner.show()
                 }
                 
-                
+
                 if let fileData = NSData(contentsOfFile: reportFile.path)
                 {
                     print("File data loaded.")
                     mailComposer.addAttachmentData(fileData as Data, mimeType: "text/csv", fileName: "TripExpensesSummary - \(dateResult)")
                 }
+                
                 
                 //mailComposer.view.tintColor = UIColor.black  //by apple policy, not recommended to change the email composer UI
                 
@@ -134,29 +135,41 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         self.buttonDelete.setTitle(Translations.sharedInstance.getPrompt4Key("General_Delete"), for: UIControl.State.normal)
     }
     // MARK: *************** Calculations **************
-    func exportExpensesToCSV(Filename filename: URL) throws -> Void {
+    func exportExpensesToCSV(Filename filename: URL, andAddAttachmentsTo mailComposer:MFMailComposeViewController) throws -> Void {
         do
         {
-            //tipo gasto \t fecha \t nombre \t valor \t lugar/desde \t hasta \t pricexl \t odometer \t km2ignore \t comentarios
+            //tipo gasto \t fecha \t nombre \t valor \t Moneda \t lugar/desde \t hasta \t pricexl \t odometer \t km2ignore \t comentarios
             var writeString = Translations.sharedInstance.getPrompt4Key("ExpensesViewController_exportExpensesHeader") + "\n"
             
             for expens in _petrolExpenses {
-                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+                
+                addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
             }
             for expens in _tollExpenses {
-                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+                
+                addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
             }
             for expens in _accomodationExpenses {
-                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+                
+                addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
             }
             for expens in _transportExpenses {
-                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+                
+                addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
             }
             for expens in _foodExpenses {
-                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+                
+               addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
             }
             for expens in _otherExpenses {
-                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+                
+                addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
             }
             
             do
@@ -176,6 +189,17 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         }
     }
     
+    func addImage2EmailComposer(_ mailComposer:MFMailComposeViewController, andImagePath imagePath: String){
+        
+        if(imagePath != "Expenses/DefaultExpense.jpg"){
+            let file = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(imagePath)
+            
+            if let fileData = NSData(contentsOfFile: file.path)
+            {
+                mailComposer.addAttachmentData(fileData as Data, mimeType: "image/jpeg", fileName: imagePath.replacingOccurrences(of: "Expenses/", with: ""))
+            }
+        }
+    }
     func loadGoogleAddBanner()
     {
         let request = GADRequest()
@@ -220,7 +244,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         var dTotalDistanceToIgnore = 0.0
         var dMaxOdometer = 0.0
         
-        (dictExpenses, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore FROM Expenses WHERE TripID = \(trip.ID) ORDER BY ExpenseDate ASC", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double"])
+        (dictExpenses, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore, CurrencyUsed FROM Expenses WHERE TripID = \(trip.ID) ORDER BY ExpenseDate ASC", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double","String"])
         
         if(!bSuccess) {
             //Error occurred while retrieving Expenses
@@ -363,22 +387,22 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         {
         case 0:
             //Petrol
-            return _petrolExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_petrol")) (\((_dTotalPetrol*100).rounded()/100) \(Config.sharedInstance.currencySymbol))"
+            return _petrolExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_petrol")) (\((_dTotalPetrol*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .PETROL)))"
         case 1:
             //Tolls
-            return _tollExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_TollsParking")) (\((_dTotalTolls*100).rounded()/100) \(Config.sharedInstance.currencySymbol))"
+            return _tollExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_TollsParking")) (\((_dTotalTolls*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .TOLLS)))"
         case 2:
             //accomodation
-            return _accomodationExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_accomodation")) (\((_dTotalAccomodation*100).rounded()/100) \(Config.sharedInstance.currencySymbol))"
+            return _accomodationExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_accomodation")) (\((_dTotalAccomodation*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .ACCOMODATION)))"
         case 3:
             //Transport
-            return _transportExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_transport")) (\((_dTotalTransport*100).rounded()/100) \(Config.sharedInstance.currencySymbol))"
+            return _transportExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_transport")) (\((_dTotalTransport*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .TRANSPORT)))"
         case 4:
             //Food
-            return _foodExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_food")) (\((_dTotalFood*100).rounded()/100) \(Config.sharedInstance.currencySymbol))"
+            return _foodExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_food")) (\((_dTotalFood*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .FOOD)))"
         case 5:
             //Others
-            return _otherExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_others")) (\((_dTotalOthers*100).rounded()/100) \(Config.sharedInstance.currencySymbol))"
+            return _otherExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_others")) (\((_dTotalOthers*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .OTHERS)))"
         default:
             return ""
         }
@@ -439,7 +463,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
             //Date:
             cell.labelDate.text = "\(Translations.sharedInstance.getPrompt4Key("General_Date")) \(expense.ExpenseDate.today2StringNoTime())"
             //Spent:
-            cell.labelSpent.text = "\(Translations.sharedInstance.getPrompt4Key("General_Spent")) \(expense.ExpenseValue)  \(Config.sharedInstance.currencySymbol)"
+            cell.labelSpent.text = "\(Translations.sharedInstance.getPrompt4Key("TripLocations_Spent")) \(expense.ExpenseValue)  \(expense.CurrencyUsed)"
             cell.labelLocation1.text = expense.Location1
         }
        // cell.backgroundColor = UIColor.init(red: 255/255, green: 203/255, blue: 251/255, alpha: 1)

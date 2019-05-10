@@ -11,6 +11,10 @@ import Firebase
 
 class CurrencySymbolViewController: UIViewController,UIPickerViewDelegate,UIPickerViewDataSource
 {
+    var _vcAddExpense: AddExpenseViewController?
+    var _expense2Modify: Expense?
+    var _dateCaller = DATE_CALLER.NEW_TRIP
+    
     @IBOutlet var GoogleBannerView: GADBannerView!
     @IBOutlet var pickerViewCurrencySymbols: UIPickerView!
     
@@ -100,12 +104,29 @@ class CurrencySymbolViewController: UIViewController,UIPickerViewDelegate,UIPick
     {
         if(component == 0 )
         {
-            Config.sharedInstance.countryCode = _astrLocales[row]
-            
-            let numberFormatter = NumberFormatter()
-            numberFormatter.locale = Locale(identifier: _astrLocales[row])
-            
-            Config.sharedInstance.currencySymbol = numberFormatter.currencySymbol
+            if let vc = _vcAddExpense {
+                //from add expense
+                let numberFormatter = NumberFormatter()
+                numberFormatter.locale = Locale(identifier: _astrLocales[row])
+                vc._selectedCurrency = numberFormatter.currencySymbol
+
+                if(self._dateCaller == .MODIFY_EXPENSE) {
+                    if self._expense2Modify != nil {
+                        //estem modificant la moneda d'una despesa existent
+                        self._expense2Modify?.CurrencyUsed = numberFormatter.currencySymbol
+                        vc._expense2Modif = self._expense2Modify
+                    }
+                }
+                self.navigationController?.popViewController(animated: true)
+            } else {
+                //from config screen
+                Config.sharedInstance.countryCode = _astrLocales[row]
+                
+                let numberFormatter = NumberFormatter()
+                numberFormatter.locale = Locale(identifier: _astrLocales[row])
+                
+                Config.sharedInstance.currencySymbol = numberFormatter.currencySymbol
+            }
         }
     }
 

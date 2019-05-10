@@ -22,6 +22,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
     var _currentTrip: Trip?
     var _selectedDate = Date()
     var _expense2Modif: Expense?
+    var _selectedCurrency = Config.sharedInstance.currencySymbol
     
     @IBOutlet var GoogleBannerView: GADBannerView!
     @IBOutlet var segmentExpenseTypes: UISegmentedControl!
@@ -47,6 +48,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
     @IBOutlet var labelDescription: UILabel!
     @IBOutlet var labelSpent: UILabel!
     @IBOutlet var labelComments: UILabel!
+    @IBOutlet var buttonCurrencySymbol: UIButton!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -74,6 +76,8 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 self.textPricexLiterValue.text = "\((expense.PricexLiter*1000).rounded()/1000)"
                 self.textOdometerValue.text = "\((expense.OdometerEnd*1000).rounded()/1000)"
                 self.textDistance2Ignore.text = "\((expense.Distance2Ignore*1000).rounded()/1000)"
+                self.buttonCurrencySymbol.setTitle(expense.CurrencyUsed, for: .normal)
+                self._selectedCurrency = expense.CurrencyUsed
                 
                 switch expense.ExpenseType {
                 case .ACCOMODATION:
@@ -102,7 +106,6 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                     self.textOdometerValue.text = "\((vehicle.Odometer*1000).rounded()/1000)"
                 }
             }
-           
             self.textExpenseDescription.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_petrol")
         }
     }
@@ -125,6 +128,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         textExpenseDescription.delegate = self
         
         self.labelExpenseDate.text = _selectedDate.today2StringNoTime()
+        self.buttonCurrencySymbol.setTitle(_selectedCurrency, for: .normal)
         
         Config.sharedInstance.locationManager.delegate = self
     }
@@ -433,7 +437,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         {
             let strOdometer = _currentTrip != nil ? "\(((_currentTrip!.OdometerStart + _currentTrip!.TotalDistance)*1000).rounded()/1000)" : ""
             
-            if(!textIsDefault() || textOdometerValue.text != strOdometer || _bPictureChanged || textExpenseValue.text != "" || textLocation1.text != "" || textLocation2.text != "" ||  textPricexLiterValue.text != "" || textDistance2Ignore.text != "" || textComments.text != "" || segmentExpenseTypes.selectedSegmentIndex != 0 || _selectedDate.today2StringNoTime() != Date().today2StringNoTime())
+            if(!textIsDefault() || textOdometerValue.text != strOdometer || _bPictureChanged || textExpenseValue.text != "" || textLocation1.text != "" || textLocation2.text != "" ||  textPricexLiterValue.text != "" || textDistance2Ignore.text != "" || textComments.text != "" || segmentExpenseTypes.selectedSegmentIndex != 0 || _selectedDate.today2StringNoTime() != Date().today2StringNoTime() || buttonCurrencySymbol.title(for: .normal)! != Config.sharedInstance.currencySymbol)
             {
                 return true
             }
@@ -447,7 +451,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
             //estàvem modificant / mirant una Despesa en detall
             if let expense = _expense2Modif
             {
-                if(textExpenseDescription.text == expense.ExpenseDescription && textOdometerValue.text == "\((expense.OdometerEnd*1000).rounded()/1000)" && !_bPictureChanged && textExpenseValue.text == "\((expense.ExpenseValue*100).rounded()/100)" && textLocation1.text == expense.Location1 && textLocation2.text == expense.Location2 &&  textPricexLiterValue.text == "\((expense.PricexLiter*1000).rounded()/1000)" && textDistance2Ignore.text == "\((expense.Distance2Ignore*1000).rounded()/1000)" && textComments.text == expense.Comments && expenseType() == expense.ExpenseType && _selectedDate.today2StringNoTime() == expense.ExpenseDate.today2StringNoTime())
+                if(textExpenseDescription.text == expense.ExpenseDescription && textOdometerValue.text == "\((expense.OdometerEnd*1000).rounded()/1000)" && !_bPictureChanged && textExpenseValue.text == "\((expense.ExpenseValue*100).rounded()/100)" && textLocation1.text == expense.Location1 && textLocation2.text == expense.Location2 &&  textPricexLiterValue.text == "\((expense.PricexLiter*1000).rounded()/1000)" && textDistance2Ignore.text == "\((expense.Distance2Ignore*1000).rounded()/1000)" && textComments.text == expense.Comments && expenseType() == expense.ExpenseType && _selectedDate.today2StringNoTime() == expense.ExpenseDate.today2StringNoTime() && buttonCurrencySymbol.title(for: .normal)! == expense.CurrencyUsed)
                 {
                     return false
                 }
@@ -619,6 +623,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 _expense2Modif?.OdometerEnd = Double(textOdometerValue.text!.replacingOccurrences(of: ",", with: ".").numbers != "" ? textOdometerValue.text!.replacingOccurrences(of: ",", with: ".").numbers : "0")!
                 _expense2Modif?.ExpenseValue = Double(textExpenseValue.text!.replacingOccurrences(of: ",", with: ".").numbers != "" ? textExpenseValue.text!.replacingOccurrences(of: ",", with: ".").numbers : "0")!
                 _expense2Modif?.Distance2Ignore = Double(textDistance2Ignore.text!.replacingOccurrences(of: ",", with: ".").numbers != "" ? textDistance2Ignore.text!.replacingOccurrences(of: ",", with: ".").numbers : "0")!
+                _expense2Modif?.CurrencyUsed = buttonCurrencySymbol.title(for: .normal)!
 
                 if(_bPictureChanged)
                 {
@@ -640,8 +645,9 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 objects.append(_expense2Modif!.OdometerEnd)
                 objects.append(_expense2Modif!.ExpenseValue)
                 objects.append(_expense2Modif!.Distance2Ignore)
+                objects.append(_expense2Modif!.CurrencyUsed)
 
-                (bSuccess,strError) = SQLiteWrapper.sharedInstance.updateRowInTable("Expenses", withColumnNames: ["ExpenseType", "ExpenseDescription", "ExpenseDate", "Comments", "ImagePath", "Location1", "Location2", "PricexLiter", "OdometerEnd", "Value", "Distance2Ignore"], andValues: objects, withCondition: "_rowid_ = \(_expense2Modif!.ID)")
+                (bSuccess,strError) = SQLiteWrapper.sharedInstance.updateRowInTable("Expenses", withColumnNames: ["ExpenseType", "ExpenseDescription", "ExpenseDate", "Comments", "ImagePath", "Location1", "Location2", "PricexLiter", "OdometerEnd", "Value", "Distance2Ignore","CurrencyUsed"], andValues: objects, withCondition: "_rowid_ = \(_expense2Modif!.ID)")
 
                 if(!bSuccess){
                     //There was a problem saving the changes for this Expense
@@ -667,6 +673,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 expense.ExpenseValue = Double(textExpenseValue.text!.replacingOccurrences(of: ",", with: ".").numbers != "" ? textExpenseValue.text!.replacingOccurrences(of: ",", with: ".").numbers : "0")!
                 expense.Distance2Ignore = Double(textDistance2Ignore.text!.replacingOccurrences(of: ",", with: ".").numbers != "" ? textDistance2Ignore.text!.replacingOccurrences(of: ",", with: ".").numbers : "0")!
                 expense.OdometerStart = trip.OdometerStart + trip.TotalDistance
+                expense.CurrencyUsed = buttonCurrencySymbol.title(for: .normal)!
 
                 if(_bPictureChanged) {
                     expense.ExpenseImagePath = "Expenses/\(expense.ExpenseDescription)\(Date().day())\(Date().hour())\(Date().minute())\(Date().second()).jpg"
@@ -693,8 +700,9 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 objects.append(expense.OdometerEnd)
                 objects.append(expense.ExpenseValue)
                 objects.append(expense.Distance2Ignore)
+                objects.append(expense.CurrencyUsed)
 
-                (bSuccess,strError) = SQLiteWrapper.sharedInstance.insertRowInTable("Expenses", withColumnNames: "TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore", andValues: objects)
+                (bSuccess,strError) = SQLiteWrapper.sharedInstance.insertRowInTable("Expenses", withColumnNames: "TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore,CurrencyUsed", andValues: objects)
 
                 if(!bSuccess) {
                     //There was a problem saving the changes for this Expense: \(strError). Please try again
@@ -778,6 +786,17 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         // Pass the selected object to the new view controller.
         if(segue.identifier == "segueSelectDate") {
             if let vc = segue.destination as? SelectDateViewController {
+                
+                vc._vcAddExpense = self
+                if(_bModification) {
+                    vc._dateCaller = .MODIFY_EXPENSE
+                    vc._expense2Modify = self._expense2Modif
+                } else {
+                    vc._dateCaller = .NEW_EXPENSE
+                }
+            }
+        } else if(segue.identifier == "segueSelectCurrency") {
+            if let vc = segue.destination as? CurrencySymbolViewController {
                 
                 vc._vcAddExpense = self
                 if(_bModification) {

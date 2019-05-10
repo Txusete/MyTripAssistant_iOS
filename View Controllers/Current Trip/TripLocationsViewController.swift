@@ -164,7 +164,7 @@ class TripLocationsViewController: UIViewController,LocationManagerDelegate, MKM
                 pin.coordinate = place.Location!.coordinate
                 pin.title = Tools.toStringLocalizedFromExpenseType(place.Expens.ExpenseType)
                 //Spent
-                pin.subtitle = place.Expens.ExpenseDescription + " - \(Translations.sharedInstance.getPrompt4Key("TripLocations_Spent")): \((place.Expens.ExpenseValue*100).rounded()/100) \(Config.sharedInstance.currencySymbol)"
+                pin.subtitle = place.Expens.ExpenseDescription + " - \(Translations.sharedInstance.getPrompt4Key("TripLocations_Spent")): \((place.Expens.ExpenseValue*100).rounded()/100) \(place.Expens.CurrencyUsed)"
                 self.mapTripLocations.addAnnotation(pin)
                 pin.tag = getOrderForExpense(place.Expens)
                 
