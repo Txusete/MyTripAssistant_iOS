@@ -45,7 +45,7 @@ class Translations: NSObject
         
         //MainMenuTableViewController
         _dictTranslations.updateValue(Prompts.init(Spanish: "Mis Viajes",Catalan: "Els Meus Viatges",English: "My Trips",German: "Meine Reisen" ), forKey: "MainMenuTableViewController_my trips")
-        _dictTranslations.updateValue(Prompts.init(Spanish: "Añadir Viajes",Catalan: "Afegir Viatge",English: "Add Trip",German: "Reise hinzufügen" ), forKey: "MainMenuTableViewController_add trip")
+        _dictTranslations.updateValue(Prompts.init(Spanish: "Añadir Viaje",Catalan: "Afegir Viatge",English: "Add Trip",German: "Reise hinzufügen" ), forKey: "MainMenuTableViewController_add trip")
         _dictTranslations.updateValue(Prompts.init(Spanish: "Viaje Actual",Catalan: "Viatge Actual",English: "Current Trip",German: "Aktuelle Reise" ), forKey: "MainMenuTableViewController_current trip")
         _dictTranslations.updateValue(Prompts.init(Spanish: "Mis Vehículos",Catalan: "Els Meus Vehícles",English: "My Vehicles",German: "Meine Fahrzeuge" ), forKey: "MainMenuTableViewController_my vehicles")
         _dictTranslations.updateValue(Prompts.init(Spanish: "Mis Viajes",Catalan: "Els Meus Viatges",English: "My Trips",German: "Meine Reisen" ), forKey: "MainMenuTableViewController_my trips")

@@ -435,7 +435,12 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
     {
         if(!_bModification)
         {
-            let strOdometer = _currentTrip != nil ? "\(((_currentTrip!.OdometerStart + _currentTrip!.TotalDistance)*1000).rounded()/1000)" : ""
+            var strOdometer = "0"
+            if(_currentTrip != nil){
+                if let vehicle = Tools.getVehicleWithID(_currentTrip!.VehicleID) {
+                    strOdometer = "\((vehicle.Odometer*1000).rounded()/1000)"
+                }
+            }
             
             if(!textIsDefault() || textOdometerValue.text != strOdometer || _bPictureChanged || textExpenseValue.text != "" || textLocation1.text != "" || textLocation2.text != "" ||  textPricexLiterValue.text != "" || textDistance2Ignore.text != "" || textComments.text != "" || segmentExpenseTypes.selectedSegmentIndex != 0 || _selectedDate.today2StringNoTime() != Date().today2StringNoTime() || buttonCurrencySymbol.title(for: .normal)! != Config.sharedInstance.currencySymbol)
             {
