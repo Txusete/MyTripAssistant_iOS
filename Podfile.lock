@@ -59,6 +59,7 @@ PODS:
     - MarqueeLabel/Swift (~> 3.2.0)
     - SnapKit (~> 4.2.0)
   - SnapKit (4.2.0)
+  - Zip (1.1.0)
 
 DEPENDENCIES:
   - Firebase/AdMob
@@ -66,6 +67,7 @@ DEPENDENCIES:
   - FSCalendar
   - IQKeyboardManagerSwift
   - NotificationBannerSwift
+  - Zip (~> 1.1)
 
 SPEC REPOS:
   https://github.com/cocoapods/specs.git:
@@ -82,6 +84,7 @@ SPEC REPOS:
     - nanopb
     - NotificationBannerSwift
     - SnapKit
+    - Zip
 
 SPEC CHECKSUMS:
   Firebase: 59d557e064217fab6a03ff00baa73c06e73832e6
@@ -97,7 +100,8 @@ SPEC CHECKSUMS:
   nanopb: 2901f78ea1b7b4015c860c2fdd1ea2fee1a18d48
   NotificationBannerSwift: 007774aa590cc9680647b92b2f217bef5c00c32c
   SnapKit: fe8a619752f3f27075cc9a90244d75c6c3f27e2a
+  Zip: 8877eede3dda76bcac281225c20e71c25270774c
 
-PODFILE CHECKSUM: a5a751f8b9aca9cb117637045b3ca0639f3fb597
+PODFILE CHECKSUM: 93273c39d64613ff4f467d58d4d3a765449be0b5
 
 COCOAPODS: 1.5.3

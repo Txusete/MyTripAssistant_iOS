@@ -10,6 +10,7 @@ import UIKit
 import Firebase
 import IQKeyboardManagerSwift
 import NotificationBannerSwift
+import Zip
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -24,6 +25,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         //keyboard manager to avoid hiding text boxes accidentally
         IQKeyboardManager.shared.enable = true
         
+        FirebaseConfiguration.shared.setLoggerLevel(FirebaseLoggerLevel.min)
+        FirebaseApp.configure()
         GADMobileAds.configure(withApplicationID: "ca-app-pub-2234749939542398~7208011532")
         
         //To avoid the lag that occurs when showing a keyboard for the first time:
@@ -236,6 +239,30 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             print(ohno.localizedDescription)
         }
         
+    }
+    
+    func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
+        if(url.isFileURL && url.absoluteString.hasSuffix("MyTrip")){
+            print ("New airdropFile to process")
+            
+            var bSuccess=false
+            var strError = ""
+            let renamedFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesData.zip")
+            
+            (bSuccess,strError) = Tools.deleteFileAtDocumentDirWithName(renamedFile.lastPathComponent)
+            
+            if(!bSuccess){
+                print(strError)
+            }
+            
+            do{
+             _ = try FileManager.default.moveItem(at: url, to: renamedFile)
+            } catch let ohno as NSError{
+                print(ohno.localizedDescription)
+            }
+            return true
+        }
+        return false
     }
 
     func applicationWillResignActive(_ application: UIApplication) {

@@ -8,6 +8,25 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
 	<string>My Trip Assistant</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeIconFiles</key>
+			<array>
+				<string>appIcon2_1024.png</string>
+			</array>
+			<key>CFBundleTypeName</key>
+			<string>My Trip Assistant Expense Data</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.NenaWapiCorp.MyTripAssistant-TripExpensesData</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -23,6 +42,8 @@
 	<key>CFBundleVersion</key>
 	<string>4</string>
 	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>This application will use the camera to be able to take pictures of your receipts,trips and vehicles</string>
@@ -54,6 +75,54 @@
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>My Trip Assistant Expense Data</string>
+			<key>UTTypeIconFiles</key>
+			<array>
+				<string>appIcon2_1024.png</string>
+			</array>
+			<key>UTTypeIdentifier</key>
+			<string>com.NenaWapiCorp.MyTripAssistant-TripExpensesData</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>MyTrip</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>My Trip Assistant Expense Data</string>
+			<key>UTTypeIconFiles</key>
+			<array>
+				<string>appIcon2_1024.png</string>
+			</array>
+			<key>UTTypeIdentifier</key>
+			<string>com.NenaWapiCorp.MyTripAssistant-TripExpensesData</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>MyTrip</string>
+				</array>
+			</dict>
+		</dict>
 	</array>
 </dict>
 </plist>

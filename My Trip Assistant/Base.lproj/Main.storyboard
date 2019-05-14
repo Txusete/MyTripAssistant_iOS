@@ -214,7 +214,7 @@
         <!--Trip Summary-->
         <scene sceneID="tii-DB-kOU">
             <objects>
-                <viewController title="Trip Summary" id="144-V1-i78" customClass="CurrentTripViewController" customModule="My_Trip_Assistant" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="sceneCurrentTrip" title="Trip Summary" id="144-V1-i78" customClass="CurrentTripViewController" customModule="My_Trip_Assistant" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="BQ8-th-sjY">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2019,6 +2019,99 @@
             </objects>
             <point key="canvasLocation" x="3006" y="-949"/>
         </scene>
+        <!--Export Methods View Controller-->
+        <scene sceneID="KzX-3t-Fas">
+            <objects>
+                <tableViewController storyboardIdentifier="sceneExportMethods" id="h6K-h3-U73" userLabel="Export Methods View Controller" customClass="ExportMethodsTableViewController" customModule="My_Trip_Assistant" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="DKk-dm-nKR">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <sections>
+                            <tableViewSection id="Bsc-AI-Yky">
+                                <cells>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="50" id="xd2-qc-VsP">
+                                        <rect key="frame" x="0.0" y="0.0" width="375" height="50"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="xd2-qc-VsP" id="tx8-lx-3uH">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="49.5"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="BV5-bQ-txT">
+                                                    <rect key="frame" x="36" y="12.5" width="323" height="24.5"/>
+                                                    <subviews>
+                                                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="MapPin_User_32.png" translatesAutoresizingMaskIntoConstraints="NO" id="f2E-Ru-nMg">
+                                                            <rect key="frame" x="0.0" y="0.0" width="24" height="24.5"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" secondItem="f2E-Ru-nMg" secondAttribute="height" multiplier="50:51" id="gT9-ER-qUl"/>
+                                                                <constraint firstAttribute="width" constant="24" id="io2-pd-fKc"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Email" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AzJ-hX-w9X">
+                                                            <rect key="frame" x="34" y="0.0" width="289" height="24.5"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="22"/>
+                                                            <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="BV5-bQ-txT" firstAttribute="centerY" secondItem="tx8-lx-3uH" secondAttribute="centerY" id="BOk-Qt-JuC"/>
+                                                <constraint firstItem="BV5-bQ-txT" firstAttribute="centerY" secondItem="tx8-lx-3uH" secondAttribute="centerY" id="aGB-Zy-8MM"/>
+                                                <constraint firstItem="BV5-bQ-txT" firstAttribute="leading" secondItem="tx8-lx-3uH" secondAttribute="leadingMargin" constant="20" id="bo1-AC-2sK"/>
+                                                <constraint firstAttribute="trailingMargin" secondItem="BV5-bQ-txT" secondAttribute="trailing" id="svq-5q-yCv"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="50" id="YjF-Gg-dqM">
+                                        <rect key="frame" x="0.0" y="50" width="375" height="50"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="YjF-Gg-dqM" id="9zr-Se-GaF">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="49.5"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="9Ea-ad-M8G">
+                                                    <rect key="frame" x="36" y="12.5" width="323" height="24.5"/>
+                                                    <subviews>
+                                                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="MapPin_User_32.png" translatesAutoresizingMaskIntoConstraints="NO" id="LYA-3d-Vhb">
+                                                            <rect key="frame" x="0.0" y="0.0" width="24" height="24.5"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" secondItem="LYA-3d-Vhb" secondAttribute="height" multiplier="50:51" id="1Cl-cU-dWa"/>
+                                                                <constraint firstAttribute="width" constant="24" id="Yze-Oh-Xek"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="AirDrop" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oG6-Z5-mXq">
+                                                            <rect key="frame" x="34" y="0.0" width="289" height="24.5"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="22"/>
+                                                            <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="9Ea-ad-M8G" firstAttribute="centerY" secondItem="9zr-Se-GaF" secondAttribute="centerY" id="HKy-MX-Y3L"/>
+                                                <constraint firstAttribute="trailingMargin" secondItem="9Ea-ad-M8G" secondAttribute="trailing" id="bEX-NG-a2S"/>
+                                                <constraint firstItem="9Ea-ad-M8G" firstAttribute="leading" secondItem="9zr-Se-GaF" secondAttribute="leadingMargin" constant="20" id="dWY-8f-FGY"/>
+                                                <constraint firstItem="9Ea-ad-M8G" firstAttribute="centerY" secondItem="9zr-Se-GaF" secondAttribute="centerY" id="ey8-VB-w3s"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </cells>
+                            </tableViewSection>
+                        </sections>
+                        <connections>
+                            <outlet property="dataSource" destination="h6K-h3-U73" id="lnc-XU-rj9"/>
+                            <outlet property="delegate" destination="h6K-h3-U73" id="YY7-da-eTY"/>
+                        </connections>
+                    </tableView>
+                    <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="rMC-q7-lvy" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3695" y="-949"/>
+        </scene>
         <!--Settings-->
         <scene sceneID="uY8-Fn-y30">
             <objects>
@@ -2329,6 +2422,7 @@
         <image name="MainMenu_Settings2.png" width="613" height="640"/>
         <image name="MainMenu_Vehicles2.jpg" width="960" height="375"/>
         <image name="MainTabBar_Settings.png" width="16" height="16"/>
+        <image name="MapPin_User_32.png" width="32" height="32"/>
         <image name="SettingsMenu_CurrencySymbol.png" width="50" height="50"/>
         <image name="Settings_Distance.png" width="50" height="50"/>
         <image name="Settings_Language.png" width="50" height="50"/>
@@ -2336,7 +2430,7 @@
     </resources>
     <inferredMetricsTieBreakers>
         <segue reference="KSE-5S-Cyp"/>
-        <segue reference="Ygx-ZZ-24Y"/>
+        <segue reference="SMX-F9-5hN"/>
         <segue reference="zc6-gd-ihq"/>
         <segue reference="JVE-6W-ilU"/>
     </inferredMetricsTieBreakers>

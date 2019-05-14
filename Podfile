@@ -16,4 +16,7 @@ target 'My Trip Assistant' do
   #keyboard with done button and go to next text field
   pod 'IQKeyboardManagerSwift'
   
+  #Zip and unzip files
+  pod 'Zip', '~> 1.1'
+  
 end

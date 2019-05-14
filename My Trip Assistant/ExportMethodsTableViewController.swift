@@ -1,0 +1,368 @@
+//
+//  ExportMethodsTableViewController.swift
+//  My Trip Assistant
+//
+//  Created by Txus C on 13.05.19.
+//  Copyright © 2019 NenaWapiCorp. All rights reserved.
+//
+
+import UIKit
+import MessageUI
+import NotificationBannerSwift
+import Zip
+
+class ExportMethodsTableViewController: UITableViewController,MFMailComposeViewControllerDelegate {
+
+    var _vcExpenses: ExpensesViewController?
+    var _reportFile2Delete=""
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        // Uncomment the following line to preserve selection between presentations
+        // self.clearsSelectionOnViewWillAppear = false
+
+        // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
+        // self.navigationItem.rightBarButtonItem = self.editButtonItem
+    }
+
+    // MARK: - Table view data source
+
+    override func numberOfSections(in tableView: UITableView) -> Int {
+        // #warning Incomplete implementation, return the number of sections
+        return 1
+    }
+
+    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        // #warning Incomplete implementation, return the number of rows
+        return 2
+    }
+
+    //MARK: ***************** CALCULATIONS ***************
+    func exportByEmail(){
+        //Check to see the device can send email.
+        if( MFMailComposeViewController.canSendMail() )
+        {
+            if let trip = _vcExpenses?._currentTrip {
+                print("Can send email.")
+                
+                let date = Date()
+                let formatter = DateFormatter()
+                formatter.dateFormat = "yyyyMMdd"
+                let dateResult = formatter.string(from: date)
+                
+                let mailComposer = MFMailComposeViewController()
+                mailComposer.mailComposeDelegate = self
+                
+                //Set the subject and message of the email
+                //Trip Expenses Summary
+                mailComposer.setSubject("\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportSubject")) - \(trip.TripName) \(trip.TripStartDate.today2StringNoTime())")
+                //Trip Expenses Summary
+                //Name:
+                //Description:
+                //Start Date:
+                //Total Expense:
+                //Report created by My Trip Assistant (tm)
+                mailComposer.setMessageBody("\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportSubject"))\n\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripname")) \(trip.TripName)\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripdescription")) \(trip.TripDescription)\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_startDate")) \(trip.TripStartDate.today2StringNoTime())\n\(Translations.sharedInstance.getPrompt4Key("General_Spent")) \(trip.TotalMoney) \(Config.sharedInstance.currencySymbol)\n\n\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportCretedBy"))\n\n", isHTML: false)
+                
+                let reportFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesSummary - \(dateResult).csv")
+                self._reportFile2Delete = "TripExpensesSummary - \(dateResult).csv"
+                
+                do
+                {
+                    try exportExpensesToCSV(Filename: reportFile, andAddAttachmentsTo: mailComposer)
+                }
+                catch let ohNo as NSError
+                {
+                    //error exporting expenses
+                    //                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
+                    //                    banner.show()
+                }
+                
+                if let fileData = NSData(contentsOfFile: reportFile.path)
+                {
+                    print("File data loaded.")
+                    mailComposer.addAttachmentData(fileData as Data, mimeType: "text/csv", fileName: "TripExpensesSummary - \(dateResult)")
+                }
+                //mailComposer.view.tintColor = UIColor.black  //by apple policy, not recommended to change the email composer UI
+                
+                self.present(mailComposer, animated: true, completion: nil)
+            }
+        } else {
+            let banner = NotificationBanner(title: "ERROR!", subtitle: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorEmailAccount"), style: .warning)
+            banner.show()
+        }
+    }
+    
+    func exportExpensesToCSV(Filename filename: URL, andAddAttachmentsTo mailComposer:MFMailComposeViewController) throws -> Void {
+        do
+        {
+            //tipo gasto \t fecha \t nombre \t valor \t Moneda \t lugar/desde \t hasta \t pricexl \t odometer \t km2ignore \t comentarios
+            var writeString = Translations.sharedInstance.getPrompt4Key("ExpensesViewController_exportExpensesHeader") + "\n"
+            
+            if let expenses = _vcExpenses {
+                for expens in expenses._petrolExpenses {
+                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+                    
+                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
+                }
+                for expens in expenses._tollExpenses {
+                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+                    
+                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
+                }
+                for expens in expenses._accomodationExpenses {
+                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+                    
+                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
+                }
+                for expens in expenses._transportExpenses {
+                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+                    
+                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
+                }
+                for expens in expenses._foodExpenses {
+                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+                    
+                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
+                }
+                for expens in expenses._otherExpenses {
+                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+                    
+                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
+                }
+                
+                do
+                {
+                    try writeString.write(to: filename, atomically: false, encoding: String.Encoding.utf8)
+                }
+                catch let ohNo as NSError
+                {
+                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
+                    banner.show()
+                    throw ohNo
+                }
+            }
+        }
+        catch let error as NSError
+        {
+            let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: error.localizedDescription , style: .warning)
+            banner.show()
+            throw error
+        }
+    }
+    func addImage2EmailComposer(_ mailComposer:MFMailComposeViewController, andImagePath imagePath: String){
+        
+        if(imagePath != "Expenses/DefaultExpense.jpg"){
+            let file = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(imagePath)
+            
+            if let fileData = NSData(contentsOfFile: file.path)
+            {
+                mailComposer.addAttachmentData(fileData as Data, mimeType: "image/jpeg", fileName: imagePath.replacingOccurrences(of: "Expenses/", with: ""))
+            }
+        }
+    }
+    
+    func sendByAirdrop() {
+        //primer comprimim les fotos i exportem la info
+        let reportFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesSummary.csv")
+        
+        var imagePaths = exportExpensesToCSVAndGetImagePaths(Filename: reportFile)
+        imagePaths.append(reportFile)
+        
+        do{
+            let file = try Zip.quickZipFiles(imagePaths, fileName: "Archive")
+            print(file)
+            _ = Tools.deleteFileAtDocumentDirWithName(reportFile.lastPathComponent)
+            
+            let renamedFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesData.MyTrip")
+            
+            if(FileManager.default.fileExists(atPath: renamedFile.path)){
+                _ = try FileManager.default.removeItem(at: renamedFile)
+            }
+            
+            _ = try FileManager.default.moveItem(at: file, to: renamedFile)
+            
+            let data = AirDropCustomData(withURL: renamedFile, andSubject: "My Trip Assistant Expenses Information")
+            
+            let activityViewController = UIActivityViewController(activityItems: [data], applicationActivities: nil)
+            activityViewController.popoverPresentationController?.sourceView = self.view // so that iPads won't crash
+            
+            // exclude some activity types from the list (optional)
+            activityViewController.excludedActivityTypes = [
+                UIActivity.ActivityType.assignToContact,
+                UIActivity.ActivityType.postToTwitter,
+                 UIActivity.ActivityType.postToWeibo,
+                 UIActivity.ActivityType.message,
+                 UIActivity.ActivityType.mail,
+                 UIActivity.ActivityType.print,
+                 UIActivity.ActivityType.copyToPasteboard,
+                 UIActivity.ActivityType.assignToContact,
+                 UIActivity.ActivityType.saveToCameraRoll,
+                 UIActivity.ActivityType.addToReadingList,
+                 UIActivity.ActivityType.postToFlickr,
+                 UIActivity.ActivityType.postToVimeo,
+                 UIActivity.ActivityType.postToTencentWeibo,
+            UIActivity.ActivityType.addToReadingList,
+            UIActivity.ActivityType.openInIBooks]
+            
+            // present the view controller
+            self.present(activityViewController, animated: true, completion: nil)
+            
+            
+        } catch let error as NSError {
+            let banner = NotificationBanner(title: "Error compressing information", subtitle: error.localizedDescription , style: .warning)
+            banner.show()
+        }
+        
+        
+    }
+    func exportExpensesToCSVAndGetImagePaths(Filename filename: URL) -> [URL] {
+        
+        var urlPaths = [URL]()
+        do
+        {
+            var writeString = ""
+            
+            if let expenses = _vcExpenses {
+                for expens in expenses._petrolExpenses {
+                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+                   
+                    if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+                    urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+                    }
+                }
+                for expens in expenses._tollExpenses {
+                   writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+                    
+                    if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+                        urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+                    }
+                }
+                for expens in expenses._accomodationExpenses {
+                   writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+                    
+                    if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+                        urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+                    }
+                }
+                for expens in expenses._transportExpenses {
+                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+                    
+                    if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+                        urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+                    }
+                }
+                for expens in expenses._foodExpenses {
+                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+                    
+                    if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+                        urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+                    }
+                }
+                for expens in expenses._otherExpenses {
+                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+                    
+                    if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+                        urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+                    }
+                }
+                
+                do
+                {
+                    try writeString.write(to: filename, atomically: false, encoding: String.Encoding.utf8)
+                }
+                catch let ohNo as NSError
+                {
+                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
+                    banner.show()
+                    throw ohNo
+                }
+            }
+        }
+        catch let error as NSError
+        {
+            let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: error.localizedDescription , style: .warning)
+            banner.show()
+        }
+        
+        return urlPaths
+    }
+    
+    // MARK: **************** EMAIL Composer delegate ***************
+    func mailComposeController(_ controller: MFMailComposeViewController, didFinishWith result: MFMailComposeResult, error: Error?)
+    {
+        self.dismiss(animated: true, completion: nil)
+        _ = Tools.deleteFileAtDocumentDirWithName(_reportFile2Delete)
+    }
+    
+    // MARK: **************** TABLE Delegates ****************
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        if(indexPath.row == 0) {
+            //email
+            exportByEmail()
+        } else if(indexPath.row == 1) {
+            sendByAirdrop()
+            //airdrop
+        }
+        
+    }
+    
+    
+    
+    /*
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "reuseIdentifier", for: indexPath)
+
+        // Configure the cell...
+
+        return cell
+    }
+    */
+
+    /*
+    // Override to support conditional editing of the table view.
+    override func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
+        // Return false if you do not want the specified item to be editable.
+        return true
+    }
+    */
+
+    /*
+    // Override to support editing the table view.
+    override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
+        if editingStyle == .delete {
+            // Delete the row from the data source
+            tableView.deleteRows(at: [indexPath], with: .fade)
+        } else if editingStyle == .insert {
+            // Create a new instance of the appropriate class, insert it into the array, and add a new row to the table view
+        }    
+    }
+    */
+
+    /*
+    // Override to support rearranging the table view.
+    override func tableView(_ tableView: UITableView, moveRowAt fromIndexPath: IndexPath, to: IndexPath) {
+
+    }
+    */
+
+    /*
+    // Override to support conditional rearranging of the table view.
+    override func tableView(_ tableView: UITableView, canMoveRowAt indexPath: IndexPath) -> Bool {
+        // Return false if you do not want the item to be re-orderable.
+        return true
+    }
+    */
+
+    /*
+    // MARK: - Navigation
+
+    // In a storyboard-based application, you will often want to do a little preparation before navigation
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        // Get the new view controller using segue.destination.
+        // Pass the selected object to the new view controller.
+    }
+    */
+
+}

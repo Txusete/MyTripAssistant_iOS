@@ -20,6 +20,8 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
     var _startDate = Date()
     var _trip2Modify: Trip?
     var _vcCurrentTrip: CurrentTripViewController?
+    var _bTrip4ExportedExpenses = false
+    var _vcTrips: TripsViewController?
     
     @IBOutlet var GoogleBannerView: GADBannerView!
     @IBOutlet var textTripName: UITextField!
@@ -278,6 +280,14 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                 if(self.saveTrip()){
                     self._bChangesSaved = true
                     self._bAllowComeBack = true
+                    
+                    if(_bTrip4ExportedExpenses){
+                        //hem creat un nou Viatge per afegir un nou fitxer de despeses enviat per airdrop, informem del tripID a fer servir per importar totes les despeses
+                        if (_vcTrips != nil){
+                            _vcTrips?._iTripID2ImportExpenses = Tools.getLastTripID()
+                        }
+                    }
+                    
                     self.navigationController?.popViewController(animated: true)
                 }
             }
@@ -337,7 +347,12 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
             trip.TripStartDate = _startDate
             trip.TripDescription = self.textTripDescription.text!
             trip.VehicleID = _vehicleSelected!.ID
-            trip.DefaultTrip = self.switchCurrentTrip.isOn
+            
+            if(_bTrip4ExportedExpenses) {
+                trip.DefaultTrip = false
+            } else {
+                trip.DefaultTrip = self.switchCurrentTrip.isOn
+            }
             
             //Afegim el vehicle a la BBDD
             var objects = [Any]()

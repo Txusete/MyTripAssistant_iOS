@@ -661,6 +661,46 @@ class Tools: NSObject
             }
         }
     }
+    /// Probem a cercar a la base de dades a la taula de Trips per un Trip amb el ID donat
+    ///
+    /// - Parameter id: ID del Vehicle a cercar
+    /// - Returns: Trip trobat o nil si no existia
+    class func getTripWithID(_ id: Int) -> Trip? {
+        var bSuccess = false
+        var dictTrip = Dictionary<Int,[Any?]>()
+        
+        (dictTrip, bSuccess,_) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle ,AvgeConsumptionX100 ,ImagePath , AvgeKMxDeposit ,AvgeDistancePerLitre , DefaultTrip , VehicleID , TotalMoney , DateStart FROM Trips WHERE _rowid_=\(id)", forTypes: ["Int64","String","Double","Double","String","Double","Double","String","Double","Double","Bool","Int64","Double","Date"])
+        
+        if(!bSuccess) {
+            return nil
+        } else {
+            if(dictTrip.values.count > 0) {
+                return Tools.decodeTripFromArray(dictTrip[0]!)
+            } else {
+                return nil
+            }
+        }
+    }
+    /// Retornem el ID de l'ultim viatge introduït a la BBDD
+    ///
+    /// - Parameter id: ID del Vehicle a cercar
+    /// - Returns: Vehicle trobat o nil si no existia
+    class func getLastTripID() -> Int {
+        var bSuccess = false
+        var dictTrips = Dictionary<Int,[Any?]>()
+        
+        (dictTrips, bSuccess,_) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_ FROM Trips ORDER BY _rowid_ DESC LIMIT 1", forTypes: ["Int64"])
+        
+        if(!bSuccess) {
+            return 0
+        } else {
+            if(dictTrips.values.count ==  1) {
+                return Int(dictTrips[0]![0] as! Int64)
+            } else {
+                return 0
+            }
+        }
+    }
     
     /// Retornem un string que representa un valor del enum EXPENSE_TYPE
     ///
@@ -710,23 +750,24 @@ class Tools: NSObject
     /// - Parameter expense: Cadena que representa un EXPENSE_TYPE
     /// - Returns: Valor EXPENSE_TYPE resultant de parsejar el string passat com a paràmetre. En cas de no reconeixer l'string retornem OTHER
     class func toExpenseTypeFromString(_ expense:String) -> EXPENSE_TYPE {
-        switch expense {
-        case "ACCOMODATION":
+        switch expense.uppercased() {
+        case "ACCOMODATION","ALLOTJAMENT","ALOJAMIENTO","UNTERKUNFT":
             return .ACCOMODATION
-        case "FOOD":
+        case "FOOD","MENJAR","COMIDA","ESSEN":
             return .FOOD
-        case "OTHERS":
+        case "OTHERS","ALTRES","OTROS","ANDERE":
             return .OTHERS
-        case "PETROL":
+        case "PETROL","GASOLINA","BENZINA","BENZIN","GASOLINE":
             return .PETROL
-        case "TOLLS":
+        case "TOLLS","PEATJES","PEAJES","MAUT":
             return .TOLLS
-        case "TRANSPORT":
+        case "TRANSPORT","TRANSPORTE":
             return .TRANSPORT
         default:
             return.OTHERS
         }
     }
+    
     ///Function that translates from the enum LANGUAGE to the belonging string
     class func toStringFromLanguage(Language lang:LANGUAGE) -> String
     {

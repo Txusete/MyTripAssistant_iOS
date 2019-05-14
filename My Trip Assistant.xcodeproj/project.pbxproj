@@ -23,6 +23,9 @@
 		88239C31226486070028CA4F /* MapPin_Food_32.png in Resources */ = {isa = PBXBuildFile; fileRef = 88239C2C226486070028CA4F /* MapPin_Food_32.png */; };
 		88239C32226486070028CA4F /* MapPin_Other.png in Resources */ = {isa = PBXBuildFile; fileRef = 88239C2D226486070028CA4F /* MapPin_Other.png */; };
 		88239C342264A11F0028CA4F /* MapPin_Other_32.png in Resources */ = {isa = PBXBuildFile; fileRef = 88239C332264A11F0028CA4F /* MapPin_Other_32.png */; };
+		8824B8E5228969650031B242 /* ExportMethodsTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8824B8E4228969650031B242 /* ExportMethodsTableViewController.swift */; };
+		8824B8EB2289A23C0031B242 /* AirDropCustomData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8824B8EA2289A23C0031B242 /* AirDropCustomData.swift */; };
+		8824B8ED228AA13B0031B242 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8824B8EC228AA13A0031B242 /* GoogleService-Info.plist */; };
 		885E636A2246124900348B8C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885E63692246124900348B8C /* AppDelegate.swift */; };
 		885E636F2246124900348B8C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 885E636D2246124900348B8C /* Main.storyboard */; };
 		885E63712246124B00348B8C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 885E63702246124B00348B8C /* Assets.xcassets */; };
@@ -90,6 +93,9 @@
 		88239C2C226486070028CA4F /* MapPin_Food_32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MapPin_Food_32.png; sourceTree = "<group>"; };
 		88239C2D226486070028CA4F /* MapPin_Other.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MapPin_Other.png; sourceTree = "<group>"; };
 		88239C332264A11F0028CA4F /* MapPin_Other_32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MapPin_Other_32.png; sourceTree = "<group>"; };
+		8824B8E4228969650031B242 /* ExportMethodsTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ExportMethodsTableViewController.swift; path = "../../My Trip Assistant/ExportMethodsTableViewController.swift"; sourceTree = "<group>"; };
+		8824B8EA2289A23C0031B242 /* AirDropCustomData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirDropCustomData.swift; sourceTree = "<group>"; };
+		8824B8EC228AA13A0031B242 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		885E63662246124900348B8C /* My Trip Assistant.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "My Trip Assistant.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		885E63692246124900348B8C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		885E636E2246124900348B8C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
@@ -238,6 +244,7 @@
 				885E636D2246124900348B8C /* Main.storyboard */,
 				885E63702246124B00348B8C /* Assets.xcassets */,
 				885E63752246124B00348B8C /* Info.plist */,
+				8824B8EC228AA13A0031B242 /* GoogleService-Info.plist */,
 				886D9CEF22840C0300244919 /* InfoPlist.strings */,
 			);
 			path = "My Trip Assistant";
@@ -278,6 +285,7 @@
 				88A12DE5224CFCC2001F7DB6 /* Tools.swift */,
 				886D9CC722804E8900244919 /* Translations.swift */,
 				88A12DEF2250007F001F7DB6 /* UINavigationBarBackButtonHandler.swift */,
+				8824B8EA2289A23C0031B242 /* AirDropCustomData.swift */,
 			);
 			path = Classes;
 			sourceTree = "<group>";
@@ -354,6 +362,7 @@
 			children = (
 				88A421CC225FBE08001B21A7 /* ExpensesViewController.swift */,
 				88A421BD22577F67001B21A7 /* AddExpenseViewController.swift */,
+				8824B8E4228969650031B242 /* ExportMethodsTableViewController.swift */,
 			);
 			path = Expenses;
 			sourceTree = "<group>";
@@ -427,6 +436,7 @@
 				88239C2F226486070028CA4F /* MapPin_Accomodation_32.png in Resources */,
 				885E638722478CE800348B8C /* MainMenu_Vehicles2.jpg in Resources */,
 				885E63742246124B00348B8C /* LaunchScreen.storyboard in Resources */,
+				8824B8ED228AA13B0031B242 /* GoogleService-Info.plist in Resources */,
 				88239C31226486070028CA4F /* MapPin_Food_32.png in Resources */,
 				886D9CF722840ED500244919 /* LaunchScreen_es.storyboard in Resources */,
 				886D9CFB22840EFC00244919 /* LaunchScreen_de.storyboard in Resources */,
@@ -476,6 +486,7 @@
 				"${BUILT_PRODUCTS_DIR}/MarqueeLabel/MarqueeLabel.framework",
 				"${BUILT_PRODUCTS_DIR}/NotificationBannerSwift/NotificationBannerSwift.framework",
 				"${BUILT_PRODUCTS_DIR}/SnapKit/SnapKit.framework",
+				"${BUILT_PRODUCTS_DIR}/Zip/Zip.framework",
 				"${BUILT_PRODUCTS_DIR}/nanopb/nanopb.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
@@ -486,6 +497,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MarqueeLabel.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/NotificationBannerSwift.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SnapKit.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Zip.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/nanopb.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -530,6 +542,8 @@
 				886D9CC522804D6A00244919 /* LanguageSelectionViewController.swift in Sources */,
 				886D9CC322804D4C00244919 /* CurrencySymbolViewController.swift in Sources */,
 				88A12DEA224E577C001F7DB6 /* VehicleTableViewCell.swift in Sources */,
+				8824B8EB2289A23C0031B242 /* AirDropCustomData.swift in Sources */,
+				8824B8E5228969650031B242 /* ExportMethodsTableViewController.swift in Sources */,
 				885E636A2246124900348B8C /* AppDelegate.swift in Sources */,
 				8816C890225652870044B155 /* SelectDateViewController.swift in Sources */,
 				88A421BE22577F67001B21A7 /* AddExpenseViewController.swift in Sources */,

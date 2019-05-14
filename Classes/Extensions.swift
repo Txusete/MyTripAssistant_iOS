@@ -282,6 +282,13 @@ extension Date
     {
         return String(format: "%02d/%02d/%04d", self.day(),self.month(),self.year())
     }
+    
+    ///We return a date set to the passed arguments (in the form or dd/MM/yyyy)
+    func fromComponents(date:String) -> Date? {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat =  "dd/MM/yyyy"
+        return dateFormatter.date(from: date)
+    }
 }
 // MARK: *************************** EXTENSION UIIMAGE *********************
 extension UIImage
@@ -310,6 +317,21 @@ extension UIImage
         UIGraphicsEndImageContext()
         return result
     }
+    
+    func resizeImageWith(newSize: CGSize) -> UIImage {
+        
+        let horizontalRatio = newSize.width / size.width
+        let verticalRatio = newSize.height / size.height
+        
+        let ratio = max(horizontalRatio, verticalRatio)
+        let newSize = CGSize(width: size.width * ratio, height: size.height * ratio)
+        UIGraphicsBeginImageContextWithOptions(newSize, true, 0)
+        draw(in: CGRect(origin: CGPoint(x: 0, y: 0), size: newSize))
+        let newImage = UIGraphicsGetImageFromCurrentImageContext()
+        UIGraphicsEndImageContext()
+        return newImage!
+    }
+
 }
 
 // MARK: *************************** EXTENSION UIVIEWCONTROLLER *********************

@@ -71,6 +71,11 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
     
     @objc func exportButtonClicked(_ sender: AnyObject)
     {
+        let storyBoard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
+        let vc = storyBoard.instantiateViewController(withIdentifier: "sceneExportMethods") as! ExportMethodsTableViewController
+        vc._vcExpenses = self
+        navigationController?.pushViewController(vc, animated: true)
+        /*
         //Check to see the device can send email.
         if( MFMailComposeViewController.canSendMail() )
         {
@@ -125,6 +130,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
             let banner = NotificationBanner(title: "ERROR!", subtitle: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorEmailAccount"), style: .warning)
             banner.show()
         }
+ */
     }
     // MARK: ************** Load Prompts  ********************
     func loadPrompts()
