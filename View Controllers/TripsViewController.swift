@@ -92,7 +92,7 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
             let ac = UIAlertController(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_questionExpenseToImport"), message:  Translations.sharedInstance.getPrompt4Key("MyTripsViewController_questionExpenseToImportDetail"), preferredStyle: .actionSheet)
             
             //Importar a un nuevo viaje
-            let newTrip = UIAlertAction(title: "Importar a un nuevo Viaje", style: .default, handler: { (alert) in
+            let newTrip = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_import2NewTrip"), style: .default, handler: { (alert) in
                 
                 self.unpackExportedExpensesFile(tripExpensesDataFile)
                 
@@ -107,17 +107,17 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
                 self.navigationController?.pushViewController(vc, animated: true)
             })
             //Importar a un viaje existente
-            let existingTrip = UIAlertAction(title: "Importar a un Viaje existente", style: .default, handler: { (alert) in
+            let existingTrip = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_import2ExistingTrip"), style: .default, handler: { (alert) in
                 
                 self.unpackExportedExpensesFile(tripExpensesDataFile)
                 self._bSelectTrip2ImportExpenses = true
                 //Seleccionar Viaje al que importar los gastos
-                let banner = NotificationBanner(title: "Select Trip to import the expenses" , style: .info)
+                let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_selectTrip2ImportExpenses") , style: .info)
                 banner.show()
                 
             })
             //Borrar archivo
-            let deleteFile = UIAlertAction(title: "Borrar archivo", style: .destructive, handler: { (alert) in
+            let deleteFile = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_deleteExpensesFile"), style: .destructive, handler: { (alert) in
                 
                 var bsuccess=false
                 var strError=""
@@ -125,11 +125,11 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
                 (bsuccess,strError) = Tools.deleteFileAtDocumentDirWithName(tripExpensesDataFile.lastPathComponent)
                 if(bsuccess){
                     //File deleted
-                    let banner = NotificationBanner(title: "File deleted",  style: .info)
+                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_fileDeleted"),  style: .info)
                     banner.show()
                 } else {
                     //Error deleting file
-                    let banner = NotificationBanner(title: "Error deleting file", subtitle: strError, style: .danger)
+                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_errorfileDeleted"), subtitle: strError, style: .danger)
                     banner.show()
                 }                
             })
@@ -158,7 +158,8 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
                 _ = try Zip.quickUnzipFile(filename)
             }
         } catch let ohno as NSError{
-            let banner = NotificationBanner(title: "Error unzipping information", subtitle: ohno.localizedDescription , style: .danger)
+            //Error unzipping expenses
+            let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_errorUnzipping"), subtitle: ohno.localizedDescription , style: .danger)
             banner.show()
         }
     }
@@ -211,8 +212,8 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
                             (bSuccess,strError) = SQLiteWrapper.sharedInstance.insertRowInTable("Expenses", withColumnNames: "TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore,CurrencyUsed", andValues: objects)
                             
                             if(!bSuccess) {
-                                //There was a problem saving the changes for this Expense: \(strError). Please try again
-                                let banner = NotificationBanner(title: "Error inserting row on expenses table", subtitle: strError , style: .danger)
+                                //Error inserting row on Expenses table
+                                let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_errorInsertingRow"), subtitle: strError , style: .danger)
                                 banner.show()
                             } else {
                                 let originImageUrl = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesData/" + expense.ExpenseImagePath.replacingOccurrences(of: "Expenses/", with: ""))
@@ -239,7 +240,8 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
                     self.navigationController?.pushViewController(vc, animated: true)
                 }
             } catch let ohno as NSError{
-                let banner = NotificationBanner(title: "Error processing expenses data file", subtitle: ohno.localizedDescription , style: .danger)
+                //Error processing expenses data file
+                let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_errorProcesingExpensesFile"), subtitle: ohno.localizedDescription , style: .danger)
                 banner.show()
             }
             

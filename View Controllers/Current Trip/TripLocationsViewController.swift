@@ -30,7 +30,10 @@ class TripLocationsViewController: UIViewController,LocationManagerDelegate, MKM
         self.mapTripLocations.delegate=self
         Config.sharedInstance.locationManager.delegate = self
         self.mapTripLocations.showsUserLocation = true
-        
+        mapTripLocations.showsScale = true
+        mapTripLocations.showsCompass = true
+        mapTripLocations.showsBuildings = true
+        mapTripLocations.showsPointsOfInterest = true
        // getExpensesForTrip(trip)
         //afegim una expense que representa el usuari actual
        // Config.sharedInstance.locationManager.getCurrentPlaceForLocation(DELEGATE_REASON.USER_LOCATION)
@@ -45,9 +48,26 @@ class TripLocationsViewController: UIViewController,LocationManagerDelegate, MKM
         }
         
         loadPrompts()
-//        Config.sharedInstance.locationManager.getLocationForPlaceCalled("wilhelmstr 5, 85302 gerolsbach, alemanya")
-//        Config.sharedInstance.locationManager.getLocationForPlaceCalled("sant cugat del vallés, catalunya")
-       // Config.sharedInstance.locationManager.getLocationForPlaceCalled("miamisburg, ohio")
+    }
+    @IBAction func defaultViewButton_clicked(_ sender: Any) {
+        mapTripLocations.mapType = .standard
+    }
+    @IBAction func satViewButton_clicked(_ sender: Any) {
+        mapTripLocations.mapType = .satellite
+    }
+    @IBAction func hibridViewButtonClicked(_ sender: Any) {
+        mapTripLocations.mapType = .hybrid
+    }
+    
+    @IBAction func centerOnMeButton_Clicked(_ sender: Any) {
+        mapTripLocations.setUserTrackingMode(MKUserTrackingMode.follow, animated: true)
+    }
+    @IBAction func centerRouteButton_Clicked(_ sender: Any) {
+        setVisibleRectToFitPlaces()
+    }
+    
+    @IBAction func showTrafficButton_Clicked(_ sender: Any) {
+        mapTripLocations.showsTraffic = true
     }
     
     override func viewWillDisappear(_ animated: Bool) {

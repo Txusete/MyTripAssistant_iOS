@@ -1031,6 +1031,43 @@
                             <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" mapType="standard" translatesAutoresizingMaskIntoConstraints="NO" id="SfD-Od-i2I">
                                 <rect key="frame" x="0.0" y="64" width="375" height="603"/>
                             </mapView>
+                            <toolbar opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="BZR-RR-00d">
+                                <rect key="frame" x="0.0" y="623" width="375" height="44"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
+                                <items>
+                                    <barButtonItem title="Default" image="MapView_Default.png" id="SBH-d6-2rG">
+                                        <connections>
+                                            <action selector="defaultViewButton_clicked:" destination="IgJ-Vn-3ZI" id="u2d-X7-wak"/>
+                                        </connections>
+                                    </barButtonItem>
+                                    <barButtonItem title="Sat" image="MapView_Sat.png" id="Bif-wQ-vys">
+                                        <connections>
+                                            <action selector="satViewButton_clicked:" destination="IgJ-Vn-3ZI" id="vEL-I5-rZe"/>
+                                        </connections>
+                                    </barButtonItem>
+                                    <barButtonItem title="Hybrid" image="MapView_Hybrid.png" id="HHs-WO-p0J">
+                                        <connections>
+                                            <action selector="hibridViewButtonClicked:" destination="IgJ-Vn-3ZI" id="cwo-Oo-K0b"/>
+                                        </connections>
+                                    </barButtonItem>
+                                    <barButtonItem title="Item" image="MapView_Traffic.png" id="3uD-6H-ipq">
+                                        <connections>
+                                            <action selector="showTrafficButton_Clicked:" destination="IgJ-Vn-3ZI" id="gct-Nn-Akg"/>
+                                        </connections>
+                                    </barButtonItem>
+                                    <barButtonItem style="plain" systemItem="flexibleSpace" id="34F-eA-Xqe"/>
+                                    <barButtonItem title="Item" image="MapView_Route.png" id="gT6-cK-kyC">
+                                        <connections>
+                                            <action selector="centerRouteButton_Clicked:" destination="IgJ-Vn-3ZI" id="5JQ-EC-PVn"/>
+                                        </connections>
+                                    </barButtonItem>
+                                    <barButtonItem title="Center on Me" image="MapView_User.png" id="l7V-KV-VaY">
+                                        <connections>
+                                            <action selector="centerOnMeButton_Clicked:" destination="IgJ-Vn-3ZI" id="yVi-Qv-MHc"/>
+                                        </connections>
+                                    </barButtonItem>
+                                </items>
+                            </toolbar>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
@@ -1625,7 +1662,7 @@
                                 <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                             </textView>
                             <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="248" verticalCompressionResistancePriority="748" image="DefaultImageExpense1.jpeg" translatesAutoresizingMaskIntoConstraints="NO" id="GxV-FE-bkf">
-                                <rect key="frame" x="10" y="488" width="355" height="124"/>
+                                <rect key="frame" x="10" y="488" width="355" height="99"/>
                                 <gestureRecognizers/>
                                 <connections>
                                     <outletCollection property="gestureRecognizers" destination="Wsb-J0-nRH" appends="YES" id="oPZ-cW-2P5"/>
@@ -1644,6 +1681,13 @@
                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
                                 <textInputTraits key="textInputTraits" keyboardType="numbersAndPunctuation"/>
                             </textField>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="P0x-df-4g3">
+                                <rect key="frame" x="165" y="582" width="45" height="30"/>
+                                <state key="normal" title="Export"/>
+                                <connections>
+                                    <segue destination="h6K-h3-U73" kind="show" identifier="segueShowExportMethod" id="Ts5-jN-KVq"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
@@ -1659,7 +1703,7 @@
                             <constraint firstItem="Sgm-wt-RNf" firstAttribute="top" secondItem="jZM-b8-Nc7" secondAttribute="bottom" constant="15" id="56d-S0-FOk"/>
                             <constraint firstItem="GlQ-oV-bYv" firstAttribute="centerY" secondItem="E7z-9N-OzY" secondAttribute="centerY" id="5hH-bR-kPX"/>
                             <constraint firstItem="xBd-CV-DOM" firstAttribute="trailing" secondItem="5OO-IZ-dYl" secondAttribute="trailing" constant="10" id="7Ao-N4-MjA"/>
-                            <constraint firstItem="jo7-un-h4a" firstAttribute="top" secondItem="GxV-FE-bkf" secondAttribute="bottom" constant="5" id="7Ih-Zx-2Gh"/>
+                            <constraint firstItem="GxV-FE-bkf" firstAttribute="bottom" secondItem="P0x-df-4g3" secondAttribute="top" constant="5" id="7Ih-Zx-2Gh"/>
                             <constraint firstItem="byS-t8-HvF" firstAttribute="top" secondItem="C3W-PQ-ghu" secondAttribute="bottom" constant="15" id="8ep-aT-Ohw"/>
                             <constraint firstItem="Sgm-wt-RNf" firstAttribute="centerY" secondItem="pI6-H9-LQZ" secondAttribute="centerY" id="BZL-kC-z55"/>
                             <constraint firstItem="1Fg-ra-04p" firstAttribute="centerY" secondItem="SpJ-bc-6Gd" secondAttribute="centerY" id="D7e-om-Oq7"/>
@@ -1680,6 +1724,7 @@
                             <constraint firstItem="C3W-PQ-ghu" firstAttribute="leading" secondItem="Sgm-wt-RNf" secondAttribute="leading" id="ZGA-J9-Xfo"/>
                             <constraint firstItem="7BC-4Q-WlC" firstAttribute="leading" secondItem="zcO-M6-ORw" secondAttribute="leading" id="Zs1-YL-umt"/>
                             <constraint firstItem="0Un-aB-j2B" firstAttribute="leading" secondItem="zcO-M6-ORw" secondAttribute="leading" id="aKG-CU-MOL"/>
+                            <constraint firstItem="P0x-df-4g3" firstAttribute="centerX" secondItem="H4W-IL-WG7" secondAttribute="centerX" id="abY-QO-mON"/>
                             <constraint firstItem="kwp-c7-Mfi" firstAttribute="centerY" secondItem="byS-t8-HvF" secondAttribute="centerY" id="avX-W1-jfw"/>
                             <constraint firstItem="cPA-Ri-lSh" firstAttribute="leading" secondItem="Sgm-wt-RNf" secondAttribute="leading" id="bBs-RM-eyt"/>
                             <constraint firstItem="SpJ-bc-6Gd" firstAttribute="top" secondItem="5OO-IZ-dYl" secondAttribute="bottom" constant="15" id="bnT-7y-Hug"/>
@@ -1697,6 +1742,7 @@
                             <constraint firstItem="jo7-un-h4a" firstAttribute="bottom" secondItem="xBd-CV-DOM" secondAttribute="bottom" id="kF8-uc-5pd"/>
                             <constraint firstItem="C3W-PQ-ghu" firstAttribute="trailing" secondItem="jZM-b8-Nc7" secondAttribute="trailing" id="kLF-hZ-fD5"/>
                             <constraint firstItem="QHX-dX-afh" firstAttribute="leading" secondItem="G0K-5I-Laf" secondAttribute="trailing" constant="10" id="kVl-b0-OR6"/>
+                            <constraint firstItem="jo7-un-h4a" firstAttribute="top" secondItem="P0x-df-4g3" secondAttribute="bottom" constant="5" id="lP9-ZY-IEG"/>
                             <constraint firstItem="GlQ-oV-bYv" firstAttribute="trailing" secondItem="Sgm-wt-RNf" secondAttribute="trailing" id="mGB-St-xep"/>
                             <constraint firstItem="cPA-Ri-lSh" firstAttribute="trailing" secondItem="jZM-b8-Nc7" secondAttribute="trailing" id="nGY-50-3Gx"/>
                             <constraint firstItem="Sgm-wt-RNf" firstAttribute="trailing" secondItem="jZM-b8-Nc7" secondAttribute="trailing" id="qn3-PV-pdc"/>
@@ -1719,6 +1765,7 @@
                         <outlet property="buttonCurrencySymbol" destination="GlQ-oV-bYv" id="6IN-m3-axO"/>
                         <outlet property="buttonDetectLocation1" destination="QHX-dX-afh" id="Vmy-Sj-83n"/>
                         <outlet property="buttonDetectLocation2" destination="aHt-7p-vUz" id="mbD-nZ-4hF"/>
+                        <outlet property="buttonExportExpense" destination="P0x-df-4g3" id="ONd-xu-rNm"/>
                         <outlet property="imageExpensePicture" destination="GxV-FE-bkf" id="tWq-7J-FEk"/>
                         <outlet property="labelComments" destination="7BC-4Q-WlC" id="53Z-zJ-tR3"/>
                         <outlet property="labelDescription" destination="zcO-M6-ORw" id="dM2-mw-JJS"/>
@@ -1754,7 +1801,7 @@
                     </connections>
                 </tapGestureRecognizer>
             </objects>
-            <point key="canvasLocation" x="2292" y="-949"/>
+            <point key="canvasLocation" x="2292" y="-949.47526236881572"/>
         </scene>
         <!--My Trips-->
         <scene sceneID="stF-fI-7Mh">
@@ -2040,14 +2087,14 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="BV5-bQ-txT">
                                                     <rect key="frame" x="36" y="12.5" width="323" height="24.5"/>
                                                     <subviews>
-                                                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="MapPin_User_32.png" translatesAutoresizingMaskIntoConstraints="NO" id="f2E-Ru-nMg">
+                                                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ShareExpensesByEmail.png" translatesAutoresizingMaskIntoConstraints="NO" id="f2E-Ru-nMg">
                                                             <rect key="frame" x="0.0" y="0.0" width="24" height="24.5"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" secondItem="f2E-Ru-nMg" secondAttribute="height" multiplier="50:51" id="gT9-ER-qUl"/>
                                                                 <constraint firstAttribute="width" constant="24" id="io2-pd-fKc"/>
                                                             </constraints>
                                                         </imageView>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Email" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AzJ-hX-w9X">
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Email" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="11" translatesAutoresizingMaskIntoConstraints="NO" id="AzJ-hX-w9X">
                                                             <rect key="frame" x="34" y="0.0" width="289" height="24.5"/>
                                                             <fontDescription key="fontDescription" type="system" weight="medium" pointSize="22"/>
                                                             <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -2074,14 +2121,14 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="9Ea-ad-M8G">
                                                     <rect key="frame" x="36" y="12.5" width="323" height="24.5"/>
                                                     <subviews>
-                                                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="MapPin_User_32.png" translatesAutoresizingMaskIntoConstraints="NO" id="LYA-3d-Vhb">
+                                                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ShareExpensesByAirdrop.png" translatesAutoresizingMaskIntoConstraints="NO" id="LYA-3d-Vhb">
                                                             <rect key="frame" x="0.0" y="0.0" width="24" height="24.5"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" secondItem="LYA-3d-Vhb" secondAttribute="height" multiplier="50:51" id="1Cl-cU-dWa"/>
                                                                 <constraint firstAttribute="width" constant="24" id="Yze-Oh-Xek"/>
                                                             </constraints>
                                                         </imageView>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="AirDrop" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oG6-Z5-mXq">
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="AirDrop" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="11" translatesAutoresizingMaskIntoConstraints="NO" id="oG6-Z5-mXq">
                                                             <rect key="frame" x="34" y="0.0" width="289" height="24.5"/>
                                                             <fontDescription key="fontDescription" type="system" weight="medium" pointSize="22"/>
                                                             <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -2107,6 +2154,10 @@
                         </connections>
                     </tableView>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
+                    <connections>
+                        <outlet property="labelAirdrop" destination="oG6-Z5-mXq" id="SsR-eG-0q5"/>
+                        <outlet property="labelEmail" destination="AzJ-hX-w9X" id="5Xe-T2-B3F"/>
+                    </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="rMC-q7-lvy" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
@@ -2377,18 +2428,41 @@
                                 </constraints>
                             </view>
                             <pickerView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3i2-8N-Aka">
-                                <rect key="frame" x="0.0" y="64" width="375" height="301.5"/>
+                                <rect key="frame" x="0.0" y="396.5" width="375" height="220.5"/>
                             </pickerView>
+                            <pickerView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="IZu-sP-kc3">
+                                <rect key="frame" x="0.0" y="100" width="375" height="265.5"/>
+                            </pickerView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="All Currencies" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WP9-Fl-lJm">
+                                <rect key="frame" x="134" y="370.5" width="107" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Commonly Used" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DUz-C5-mN5">
+                                <rect key="frame" x="124" y="74" width="127" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                         <gestureRecognizers/>
                         <constraints>
+                            <constraint firstItem="DUz-C5-mN5" firstAttribute="centerX" secondItem="Eh2-Bd-NNX" secondAttribute="centerX" id="3vn-FP-rgO"/>
+                            <constraint firstItem="3i2-8N-Aka" firstAttribute="leading" secondItem="tLH-fe-azN" secondAttribute="leading" id="9A1-Nv-5QI"/>
+                            <constraint firstItem="tLH-fe-azN" firstAttribute="centerY" secondItem="IZu-sP-kc3" secondAttribute="bottom" id="AJL-be-OkC"/>
+                            <constraint firstItem="WP9-Fl-lJm" firstAttribute="top" secondItem="tLH-fe-azN" secondAttribute="centerY" constant="5" id="CV9-Oa-dpP"/>
                             <constraint firstItem="c2V-5u-hGX" firstAttribute="centerX" secondItem="Eh2-Bd-NNX" secondAttribute="centerX" id="H7e-sl-htW"/>
+                            <constraint firstItem="3i2-8N-Aka" firstAttribute="trailing" secondItem="tLH-fe-azN" secondAttribute="trailing" id="H8w-9w-IFQ"/>
+                            <constraint firstItem="WP9-Fl-lJm" firstAttribute="centerX" secondItem="Eh2-Bd-NNX" secondAttribute="centerX" id="Kav-UK-kQe"/>
                             <constraint firstItem="Tkf-50-5Az" firstAttribute="top" secondItem="c2V-5u-hGX" secondAttribute="bottom" id="Ptp-w5-9H5"/>
-                            <constraint firstAttribute="trailing" secondItem="3i2-8N-Aka" secondAttribute="trailing" id="ah2-QM-GU8"/>
-                            <constraint firstItem="3i2-8N-Aka" firstAttribute="bottom" secondItem="tLH-fe-azN" secondAttribute="centerY" id="apa-yN-g8Y"/>
-                            <constraint firstItem="3i2-8N-Aka" firstAttribute="leading" secondItem="Eh2-Bd-NNX" secondAttribute="leading" id="dt4-yL-i2C"/>
-                            <constraint firstItem="3i2-8N-Aka" firstAttribute="top" secondItem="JSG-j7-dn4" secondAttribute="bottom" id="laR-df-1AR"/>
+                            <constraint firstItem="IZu-sP-kc3" firstAttribute="leading" secondItem="tLH-fe-azN" secondAttribute="leading" id="RCm-Sy-WyE"/>
+                            <constraint firstItem="DUz-C5-mN5" firstAttribute="top" secondItem="JSG-j7-dn4" secondAttribute="bottom" constant="10" id="SMk-lm-Fln"/>
+                            <constraint firstItem="IZu-sP-kc3" firstAttribute="trailing" secondItem="tLH-fe-azN" secondAttribute="trailing" id="UvD-kh-lI5"/>
+                            <constraint firstItem="IZu-sP-kc3" firstAttribute="top" secondItem="DUz-C5-mN5" secondAttribute="bottom" constant="5" id="jlc-BN-lgg"/>
+                            <constraint firstItem="c2V-5u-hGX" firstAttribute="top" secondItem="3i2-8N-Aka" secondAttribute="bottom" id="xvj-5E-jGI"/>
+                            <constraint firstItem="3i2-8N-Aka" firstAttribute="top" secondItem="WP9-Fl-lJm" secondAttribute="bottom" constant="5" id="z0P-sA-7fP"/>
                         </constraints>
                         <viewLayoutGuide key="safeArea" id="tLH-fe-azN"/>
                         <connections>
@@ -2397,6 +2471,9 @@
                     </view>
                     <connections>
                         <outlet property="GoogleBannerView" destination="c2V-5u-hGX" id="U1Q-CC-lJB"/>
+                        <outlet property="labelAllCurrencies" destination="WP9-Fl-lJm" id="IKA-Yt-wXH"/>
+                        <outlet property="labelCommonlyUsed" destination="DUz-C5-mN5" id="r2V-W8-dFY"/>
+                        <outlet property="pickerViewCommonCurrencySymbols" destination="IZu-sP-kc3" id="vIL-IC-HLJ"/>
                         <outlet property="pickerViewCurrencySymbols" destination="3i2-8N-Aka" id="t7O-Uf-3JA"/>
                     </connections>
                 </viewController>
@@ -2422,11 +2499,18 @@
         <image name="MainMenu_Settings2.png" width="613" height="640"/>
         <image name="MainMenu_Vehicles2.jpg" width="960" height="375"/>
         <image name="MainTabBar_Settings.png" width="16" height="16"/>
-        <image name="MapPin_User_32.png" width="32" height="32"/>
+        <image name="MapView_Default.png" width="24" height="24"/>
+        <image name="MapView_Hybrid.png" width="26" height="26"/>
+        <image name="MapView_Route.png" width="25" height="25"/>
+        <image name="MapView_Sat.png" width="25" height="25"/>
+        <image name="MapView_Traffic.png" width="25" height="25"/>
+        <image name="MapView_User.png" width="25" height="25"/>
         <image name="SettingsMenu_CurrencySymbol.png" width="50" height="50"/>
         <image name="Settings_Distance.png" width="50" height="50"/>
         <image name="Settings_Language.png" width="50" height="50"/>
         <image name="Settings_Volume.png" width="50" height="50"/>
+        <image name="ShareExpensesByAirdrop.png" width="50" height="50"/>
+        <image name="ShareExpensesByEmail.png" width="50" height="50"/>
     </resources>
     <inferredMetricsTieBreakers>
         <segue reference="KSE-5S-Cyp"/>

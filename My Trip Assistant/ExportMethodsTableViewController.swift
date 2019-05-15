@@ -15,6 +15,12 @@ class ExportMethodsTableViewController: UITableViewController,MFMailComposeViewC
 
     var _vcExpenses: ExpensesViewController?
     var _reportFile2Delete=""
+    var _bSingleExpense = false
+    var _expense2Export: Expense?
+    var _tripSingleExpense: Trip?
+    
+    @IBOutlet var labelEmail: UILabel!
+    @IBOutlet var labelAirdrop: UILabel!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -25,7 +31,20 @@ class ExportMethodsTableViewController: UITableViewController,MFMailComposeViewC
         // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
         // self.navigationItem.rightBarButtonItem = self.editButtonItem
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        loadPrompts()
+    }
 
+    // MARK: ************** Load Prompts  ********************
+    func loadPrompts()
+    {
+        self.title = Translations.sharedInstance.getPrompt4Key("ExportMethodsTableViewController_Title")
+        self.labelEmail.text = Translations.sharedInstance.getPrompt4Key("ExportMethodsTableViewController_byemail")
+        self.labelAirdrop.text = Translations.sharedInstance.getPrompt4Key("ExportMethodsTableViewController_byairdrop")
+    }
     // MARK: - Table view data source
 
     override func numberOfSections(in tableView: UITableView) -> Int {
@@ -43,50 +62,86 @@ class ExportMethodsTableViewController: UITableViewController,MFMailComposeViewC
         //Check to see the device can send email.
         if( MFMailComposeViewController.canSendMail() )
         {
-            if let trip = _vcExpenses?._currentTrip {
-                print("Can send email.")
-                
-                let date = Date()
-                let formatter = DateFormatter()
-                formatter.dateFormat = "yyyyMMdd"
-                let dateResult = formatter.string(from: date)
-                
-                let mailComposer = MFMailComposeViewController()
-                mailComposer.mailComposeDelegate = self
-                
-                //Set the subject and message of the email
-                //Trip Expenses Summary
+            //print("Can send email.")
+            let date = Date()
+            let formatter = DateFormatter()
+            formatter.dateFormat = "yyyyMMdd"
+            let dateResult = formatter.string(from: date)
+            
+            let mailComposer = MFMailComposeViewController()
+            mailComposer.mailComposeDelegate = self
+            
+            if(_bSingleExpense){
+                if let expense = _expense2Export {
+                    if let trip = _tripSingleExpense {
+                        //Gasto del Viaje
+                        mailComposer.setSubject("\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportSubjectSingleExpense")) - \(trip.TripName) \(trip.TripStartDate.today2StringNoTime())")
+                        
+                        //Summary of the expense
+                        //Expense Type:
+                        //Description:
+                        //Comments:
+                        //Date:
+                        //Value:
+                        //Location/From:
+                        //To:
+                        //Pricex liter:
+                        //Odometer:
+                        //Distance to ignore:
+                        //Report created by My Trip Assistant (tm)
+                        
+                        var msgBody = "\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_singleReportExpenseSummary"))\n\n\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_singleReportExpenseType")) \(Tools.toStringLocalizedFromExpenseType( expense.ExpenseType))\n\(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_description")) \(expense.ExpenseDescription)\n\(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_comments")) \(expense.Comments)\n\(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_expensedate")) \(expense.ExpenseDate.today2StringNoTime())\n\(Translations.sharedInstance.getPrompt4Key("TripLocations_Spent")): \(expense.ExpenseValue) \(expense.CurrencyUsed)\n\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_singleReportExpenseFrom")) \(expense.Location1)\n"
+                        
+                       if(expense.ExpenseType == .PETROL){
+                        msgBody += "\(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_pricexliter")) \(Config.sharedInstance.getVolumeUnit()): \( expense.PricexLiter) \(expense.CurrencyUsed)\n\(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_odometer")) \(expense.OdometerEnd)\n\(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_km2ignore")) \(expense.Distance2Ignore) \(Config.sharedInstance.getDistanceUnit())\n"
+                        } else if(expense.ExpenseType == .TRANSPORT){
+                            msgBody += "\(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_to")) \( expense.Location2)\n"
+                        }
+                        
+                         msgBody += "\n\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportCretedBy"))\n\n"
+                        
+                        mailComposer.setMessageBody(msgBody, isHTML: false)
+                        
+                        addImage2EmailComposer(mailComposer, andImagePath: expense.ExpenseImagePath)
+                        
+                        self.present(mailComposer, animated: true, completion: nil)
+                    }
+                }
+            } else {
+                if let trip = _vcExpenses?._currentTrip {
+                    //Set the subject and message of the email
+                    //Trip Expenses Summary
                 mailComposer.setSubject("\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportSubject")) - \(trip.TripName) \(trip.TripStartDate.today2StringNoTime())")
-                //Trip Expenses Summary
-                //Name:
-                //Description:
-                //Start Date:
-                //Total Expense:
-                //Report created by My Trip Assistant (tm)
-                mailComposer.setMessageBody("\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportSubject"))\n\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripname")) \(trip.TripName)\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripdescription")) \(trip.TripDescription)\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_startDate")) \(trip.TripStartDate.today2StringNoTime())\n\(Translations.sharedInstance.getPrompt4Key("General_Spent")) \(trip.TotalMoney) \(Config.sharedInstance.currencySymbol)\n\n\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportCretedBy"))\n\n", isHTML: false)
-                
-                let reportFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesSummary - \(dateResult).csv")
-                self._reportFile2Delete = "TripExpensesSummary - \(dateResult).csv"
-                
-                do
-                {
-                    try exportExpensesToCSV(Filename: reportFile, andAddAttachmentsTo: mailComposer)
+                    //Trip Expenses Summary
+                    //Name:
+                    //Description:
+                    //Start Date:
+                    //Total Expense:
+                    //Report created by My Trip Assistant (tm)
+                    mailComposer.setMessageBody("\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportSubject"))\n\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripname")) \(trip.TripName)\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripdescription")) \(trip.TripDescription)\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_startDate")) \(trip.TripStartDate.today2StringNoTime())\n\(Translations.sharedInstance.getPrompt4Key("General_Spent")) \(trip.TotalMoney) \(Config.sharedInstance.currencySymbol)\n\n\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportCretedBy"))\n\n", isHTML: false)
+                    
+                    let reportFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesSummary - \(dateResult).csv")
+                    self._reportFile2Delete = "TripExpensesSummary - \(dateResult).csv"
+                    
+                    do
+                    {
+                        try exportExpensesToCSV(Filename: reportFile, andAddAttachmentsTo: mailComposer)
+                    }
+                    catch _ as NSError
+                    {
+                        //error exporting expenses
+                        //                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
+                        //                    banner.show()
+                    }
+                    
+                    if let fileData = NSData(contentsOfFile: reportFile.path)
+                    {
+                        print("File data loaded.")
+                        mailComposer.addAttachmentData(fileData as Data, mimeType: "text/csv", fileName: "TripExpensesSummary - \(dateResult)")
+                    }
+                    //mailComposer.view.tintColor = UIColor.black  //by apple policy, not recommended to change the email composer UI
+                    self.present(mailComposer, animated: true, completion: nil)
                 }
-                catch let ohNo as NSError
-                {
-                    //error exporting expenses
-                    //                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
-                    //                    banner.show()
-                }
-                
-                if let fileData = NSData(contentsOfFile: reportFile.path)
-                {
-                    print("File data loaded.")
-                    mailComposer.addAttachmentData(fileData as Data, mimeType: "text/csv", fileName: "TripExpensesSummary - \(dateResult)")
-                }
-                //mailComposer.view.tintColor = UIColor.black  //by apple policy, not recommended to change the email composer UI
-                
-                self.present(mailComposer, animated: true, completion: nil)
             }
         } else {
             let banner = NotificationBanner(title: "ERROR!", subtitle: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorEmailAccount"), style: .warning)
@@ -224,60 +279,69 @@ class ExportMethodsTableViewController: UITableViewController,MFMailComposeViewC
         {
             var writeString = ""
             
-            if let expenses = _vcExpenses {
-                for expens in expenses._petrolExpenses {
-                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
-                   
-                    if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
-                    urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
-                    }
-                }
-                for expens in expenses._tollExpenses {
-                   writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
-                    
-                    if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
-                        urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
-                    }
-                }
-                for expens in expenses._accomodationExpenses {
-                   writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
-                    
-                    if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
-                        urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
-                    }
-                }
-                for expens in expenses._transportExpenses {
+            if(_bSingleExpense){
+                if let expens = _expense2Export {
                     writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
                     
-                    if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
-                        urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+                    if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {                        urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
                     }
                 }
-                for expens in expenses._foodExpenses {
-                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
-                    
-                    if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+            } else {
+                //volem enviar totes les despeses i imatges d'un determinat viatge
+                if let expenses = _vcExpenses {
+                    for expens in expenses._petrolExpenses {
+                        writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+                       
+                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
                         urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+                        }
+                    }
+                    for expens in expenses._tollExpenses {
+                       writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+                        
+                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+                        }
+                    }
+                    for expens in expenses._accomodationExpenses {
+                       writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+                        
+                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+                        }
+                    }
+                    for expens in expenses._transportExpenses {
+                        writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+                        
+                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+                        }
+                    }
+                    for expens in expenses._foodExpenses {
+                        writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+                        
+                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+                        }
+                    }
+                    for expens in expenses._otherExpenses {
+                        writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+                        
+                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+                        }
                     }
                 }
-                for expens in expenses._otherExpenses {
-                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
-                    
-                    if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
-                        urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
-                    }
-                }
-                
-                do
-                {
-                    try writeString.write(to: filename, atomically: false, encoding: String.Encoding.utf8)
-                }
-                catch let ohNo as NSError
-                {
-                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
-                    banner.show()
-                    throw ohNo
-                }
+            }
+            do
+            {
+                try writeString.write(to: filename, atomically: false, encoding: String.Encoding.utf8)
+            }
+            catch let ohNo as NSError
+            {
+                let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
+                banner.show()
+                throw ohNo
             }
         }
         catch let error as NSError

@@ -26,6 +26,26 @@
 		8824B8E5228969650031B242 /* ExportMethodsTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8824B8E4228969650031B242 /* ExportMethodsTableViewController.swift */; };
 		8824B8EB2289A23C0031B242 /* AirDropCustomData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8824B8EA2289A23C0031B242 /* AirDropCustomData.swift */; };
 		8824B8ED228AA13B0031B242 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8824B8EC228AA13A0031B242 /* GoogleService-Info.plist */; };
+		8824B8EF228B08880031B242 /* ShareExpensesByEmail.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B8EE228B08880031B242 /* ShareExpensesByEmail.png */; };
+		8824B8F1228B08FA0031B242 /* ShareExpensesByAirdrop.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B8F0228B08F90031B242 /* ShareExpensesByAirdrop.png */; };
+		8824B923228C5E4C0031B242 /* MapView_Sat@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B914228C5E480031B242 /* MapView_Sat@2x.png */; };
+		8824B924228C5E4C0031B242 /* MapView_Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B915228C5E480031B242 /* MapView_Default@2x.png */; };
+		8824B925228C5E4C0031B242 /* MapView_Sat.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B916228C5E480031B242 /* MapView_Sat.png */; };
+		8824B926228C5E4C0031B242 /* MapView_Sat@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B917228C5E490031B242 /* MapView_Sat@3x.png */; };
+		8824B927228C5E4C0031B242 /* MapView_Route@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B918228C5E490031B242 /* MapView_Route@2x.png */; };
+		8824B928228C5E4C0031B242 /* MapView_User@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B919228C5E490031B242 /* MapView_User@2x.png */; };
+		8824B929228C5E4C0031B242 /* MapView_User.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B91A228C5E490031B242 /* MapView_User.png */; };
+		8824B92A228C5E4C0031B242 /* MapView_User@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B91B228C5E4A0031B242 /* MapView_User@3x.png */; };
+		8824B92B228C5E4C0031B242 /* MapView_Default@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B91C228C5E4A0031B242 /* MapView_Default@3x.png */; };
+		8824B92C228C5E4C0031B242 /* MapView_Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B91D228C5E4A0031B242 /* MapView_Default.png */; };
+		8824B92D228C5E4C0031B242 /* MapView_Route.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B91E228C5E4B0031B242 /* MapView_Route.png */; };
+		8824B92E228C5E4C0031B242 /* MapView_Hybrid@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B91F228C5E4B0031B242 /* MapView_Hybrid@2x.png */; };
+		8824B92F228C5E4C0031B242 /* MapView_Hybrid@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B920228C5E4B0031B242 /* MapView_Hybrid@3x.png */; };
+		8824B930228C5E4C0031B242 /* MapView_Route@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B921228C5E4B0031B242 /* MapView_Route@3x.png */; };
+		8824B931228C5E4C0031B242 /* MapView_Hybrid.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B922228C5E4C0031B242 /* MapView_Hybrid.png */; };
+		8824B935228C62AA0031B242 /* MapView_Traffic.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B932228C62A90031B242 /* MapView_Traffic.png */; };
+		8824B936228C62AA0031B242 /* MapView_Traffic@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B933228C62A90031B242 /* MapView_Traffic@3x.png */; };
+		8824B937228C62AA0031B242 /* MapView_Traffic@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B934228C62AA0031B242 /* MapView_Traffic@2x.png */; };
 		885E636A2246124900348B8C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885E63692246124900348B8C /* AppDelegate.swift */; };
 		885E636F2246124900348B8C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 885E636D2246124900348B8C /* Main.storyboard */; };
 		885E63712246124B00348B8C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 885E63702246124B00348B8C /* Assets.xcassets */; };
@@ -96,6 +116,26 @@
 		8824B8E4228969650031B242 /* ExportMethodsTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ExportMethodsTableViewController.swift; path = "../../My Trip Assistant/ExportMethodsTableViewController.swift"; sourceTree = "<group>"; };
 		8824B8EA2289A23C0031B242 /* AirDropCustomData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirDropCustomData.swift; sourceTree = "<group>"; };
 		8824B8EC228AA13A0031B242 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		8824B8EE228B08880031B242 /* ShareExpensesByEmail.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ShareExpensesByEmail.png; sourceTree = "<group>"; };
+		8824B8F0228B08F90031B242 /* ShareExpensesByAirdrop.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ShareExpensesByAirdrop.png; sourceTree = "<group>"; };
+		8824B914228C5E480031B242 /* MapView_Sat@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_Sat@2x.png"; path = "Resources/MapButtons/MapView_Sat@2x.png"; sourceTree = SOURCE_ROOT; };
+		8824B915228C5E480031B242 /* MapView_Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_Default@2x.png"; path = "Resources/MapButtons/MapView_Default@2x.png"; sourceTree = SOURCE_ROOT; };
+		8824B916228C5E480031B242 /* MapView_Sat.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = MapView_Sat.png; path = Resources/MapButtons/MapView_Sat.png; sourceTree = SOURCE_ROOT; };
+		8824B917228C5E490031B242 /* MapView_Sat@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_Sat@3x.png"; path = "Resources/MapButtons/MapView_Sat@3x.png"; sourceTree = SOURCE_ROOT; };
+		8824B918228C5E490031B242 /* MapView_Route@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_Route@2x.png"; path = "Resources/MapButtons/MapView_Route@2x.png"; sourceTree = SOURCE_ROOT; };
+		8824B919228C5E490031B242 /* MapView_User@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_User@2x.png"; path = "Resources/MapButtons/MapView_User@2x.png"; sourceTree = SOURCE_ROOT; };
+		8824B91A228C5E490031B242 /* MapView_User.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = MapView_User.png; path = Resources/MapButtons/MapView_User.png; sourceTree = SOURCE_ROOT; };
+		8824B91B228C5E4A0031B242 /* MapView_User@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_User@3x.png"; path = "Resources/MapButtons/MapView_User@3x.png"; sourceTree = SOURCE_ROOT; };
+		8824B91C228C5E4A0031B242 /* MapView_Default@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_Default@3x.png"; path = "Resources/MapButtons/MapView_Default@3x.png"; sourceTree = SOURCE_ROOT; };
+		8824B91D228C5E4A0031B242 /* MapView_Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = MapView_Default.png; path = Resources/MapButtons/MapView_Default.png; sourceTree = SOURCE_ROOT; };
+		8824B91E228C5E4B0031B242 /* MapView_Route.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = MapView_Route.png; path = Resources/MapButtons/MapView_Route.png; sourceTree = SOURCE_ROOT; };
+		8824B91F228C5E4B0031B242 /* MapView_Hybrid@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_Hybrid@2x.png"; path = "Resources/MapButtons/MapView_Hybrid@2x.png"; sourceTree = SOURCE_ROOT; };
+		8824B920228C5E4B0031B242 /* MapView_Hybrid@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_Hybrid@3x.png"; path = "Resources/MapButtons/MapView_Hybrid@3x.png"; sourceTree = SOURCE_ROOT; };
+		8824B921228C5E4B0031B242 /* MapView_Route@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_Route@3x.png"; path = "Resources/MapButtons/MapView_Route@3x.png"; sourceTree = SOURCE_ROOT; };
+		8824B922228C5E4C0031B242 /* MapView_Hybrid.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = MapView_Hybrid.png; path = Resources/MapButtons/MapView_Hybrid.png; sourceTree = SOURCE_ROOT; };
+		8824B932228C62A90031B242 /* MapView_Traffic.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = MapView_Traffic.png; path = ../MapView_Traffic.png; sourceTree = "<group>"; };
+		8824B933228C62A90031B242 /* MapView_Traffic@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_Traffic@3x.png"; path = "../MapView_Traffic@3x.png"; sourceTree = "<group>"; };
+		8824B934228C62AA0031B242 /* MapView_Traffic@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_Traffic@2x.png"; path = "../MapView_Traffic@2x.png"; sourceTree = "<group>"; };
 		885E63662246124900348B8C /* My Trip Assistant.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "My Trip Assistant.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		885E63692246124900348B8C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		885E636E2246124900348B8C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
@@ -214,6 +254,31 @@
 			path = MapPins;
 			sourceTree = "<group>";
 		};
+		8824B913228C5E140031B242 /* New Group */ = {
+			isa = PBXGroup;
+			children = (
+				8824B932228C62A90031B242 /* MapView_Traffic.png */,
+				8824B934228C62AA0031B242 /* MapView_Traffic@2x.png */,
+				8824B933228C62A90031B242 /* MapView_Traffic@3x.png */,
+				8824B91D228C5E4A0031B242 /* MapView_Default.png */,
+				8824B915228C5E480031B242 /* MapView_Default@2x.png */,
+				8824B91C228C5E4A0031B242 /* MapView_Default@3x.png */,
+				8824B922228C5E4C0031B242 /* MapView_Hybrid.png */,
+				8824B91F228C5E4B0031B242 /* MapView_Hybrid@2x.png */,
+				8824B920228C5E4B0031B242 /* MapView_Hybrid@3x.png */,
+				8824B91E228C5E4B0031B242 /* MapView_Route.png */,
+				8824B918228C5E490031B242 /* MapView_Route@2x.png */,
+				8824B921228C5E4B0031B242 /* MapView_Route@3x.png */,
+				8824B916228C5E480031B242 /* MapView_Sat.png */,
+				8824B914228C5E480031B242 /* MapView_Sat@2x.png */,
+				8824B917228C5E490031B242 /* MapView_Sat@3x.png */,
+				8824B91A228C5E490031B242 /* MapView_User.png */,
+				8824B919228C5E490031B242 /* MapView_User@2x.png */,
+				8824B91B228C5E4A0031B242 /* MapView_User@3x.png */,
+			);
+			path = "New Group";
+			sourceTree = "<group>";
+		};
 		885E635D2246124900348B8C = {
 			isa = PBXGroup;
 			children = (
@@ -253,6 +318,7 @@
 		885E637B224622F900348B8C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				8824B913228C5E140031B242 /* New Group */,
 				886D9CC92280526D00244919 /* Settings */,
 				886D9CBC228018A000244919 /* MainMenu_Settings2.png */,
 				886D9CBA2280177C00244919 /* MainMenu_Settings.jpg */,
@@ -270,6 +336,8 @@
 				885E63882247916500348B8C /* MainMenu_AddTrip.png */,
 				885E638622478CE700348B8C /* MainMenu_Vehicles2.jpg */,
 				885E63802246311800348B8C /* MainMenu_MyTrips.jpg */,
+				8824B8EE228B08880031B242 /* ShareExpensesByEmail.png */,
+				8824B8F0228B08F90031B242 /* ShareExpensesByAirdrop.png */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -431,41 +499,61 @@
 			buildActionMask = 2147483647;
 			files = (
 				886D9CBB2280177C00244919 /* MainMenu_Settings.jpg in Resources */,
+				8824B92C228C5E4C0031B242 /* MapView_Default.png in Resources */,
 				886D9CED22840C0300244919 /* InfoPlist.strings in Resources */,
+				8824B936228C62AA0031B242 /* MapView_Traffic@3x.png in Resources */,
 				8816C89822565B8D0044B155 /* DefaultImageTrip1.jpg in Resources */,
 				88239C2F226486070028CA4F /* MapPin_Accomodation_32.png in Resources */,
 				885E638722478CE800348B8C /* MainMenu_Vehicles2.jpg in Resources */,
 				885E63742246124B00348B8C /* LaunchScreen.storyboard in Resources */,
+				8824B935228C62AA0031B242 /* MapView_Traffic.png in Resources */,
+				8824B924228C5E4C0031B242 /* MapView_Default@2x.png in Resources */,
 				8824B8ED228AA13B0031B242 /* GoogleService-Info.plist in Resources */,
+				8824B929228C5E4C0031B242 /* MapView_User.png in Resources */,
+				8824B923228C5E4C0031B242 /* MapView_Sat@2x.png in Resources */,
 				88239C31226486070028CA4F /* MapPin_Food_32.png in Resources */,
 				886D9CF722840ED500244919 /* LaunchScreen_es.storyboard in Resources */,
 				886D9CFB22840EFC00244919 /* LaunchScreen_de.storyboard in Resources */,
 				88239C2822647B870028CA4F /* MapPin_Petrol_32.png in Resources */,
 				886D9CBD228018A000244919 /* MainMenu_Settings2.png in Resources */,
+				8824B92E228C5E4C0031B242 /* MapView_Hybrid@2x.png in Resources */,
 				88A7AE152254AC9400D9F5A5 /* DefaultVehiclePlane.jpg in Resources */,
 				885E63712246124B00348B8C /* Assets.xcassets in Resources */,
+				8824B92B228C5E4C0031B242 /* MapView_Default@3x.png in Resources */,
 				886D9CD02280528A00244919 /* SettingsMenu_CurrencySymbol.png in Resources */,
 				885E63812246311800348B8C /* MainMenu_MyTrips.jpg in Resources */,
+				8824B928228C5E4C0031B242 /* MapView_User@2x.png in Resources */,
 				8813F890227B2FCB0023AD5C /* MapPin_User_32.png in Resources */,
 				88A421C122578DFA001B21A7 /* ExpenseBackground.jpg in Resources */,
+				8824B927228C5E4C0031B242 /* MapView_Route@2x.png in Resources */,
 				88A7AE182254BC8F00D9F5A5 /* DefaultVehicleNo.png in Resources */,
 				886D9CF522840EB800244919 /* LaunchScreen_en.storyboard in Resources */,
 				886D9CF922840EE700244919 /* LaunchScreen_ca.storyboard in Resources */,
 				88239C2E226486070028CA4F /* MapPin_Tolls_32.png in Resources */,
 				88A7AE142254AC9400D9F5A5 /* DefaultVehicleShip.jpg in Resources */,
+				8824B930228C5E4C0031B242 /* MapView_Route@3x.png in Resources */,
+				8824B92A228C5E4C0031B242 /* MapView_User@3x.png in Resources */,
 				88F83D1C226606AC001D7A53 /* appIcon2_1024.png in Resources */,
 				885E636F2246124900348B8C /* Main.storyboard in Resources */,
 				88A7AE162254AC9400D9F5A5 /* DefaultVehicleTrain.jpg in Resources */,
 				88239C30226486070028CA4F /* MapPin_Transport_32.png in Resources */,
 				886D9CCF2280528A00244919 /* Settings_Volume.png in Resources */,
+				8824B937228C62AA0031B242 /* MapView_Traffic@2x.png in Resources */,
 				88239C32226486070028CA4F /* MapPin_Other.png in Resources */,
 				885E638B2247925200348B8C /* MainMenu_CurrentTrip.jpg in Resources */,
+				8824B926228C5E4C0031B242 /* MapView_Sat@3x.png in Resources */,
 				886D9CCE2280528A00244919 /* Settings_Distance.png in Resources */,
 				88239C342264A11F0028CA4F /* MapPin_Other_32.png in Resources */,
+				8824B8F1228B08FA0031B242 /* ShareExpensesByAirdrop.png in Resources */,
 				88A12DF62251F6DE001F7DB6 /* DefaultImageVehicle.jpg in Resources */,
 				886D9CD12280528A00244919 /* Settings_Language.png in Resources */,
+				8824B8EF228B08880031B242 /* ShareExpensesByEmail.png in Resources */,
+				8824B92D228C5E4C0031B242 /* MapView_Route.png in Resources */,
 				88A421C522579D6A001B21A7 /* DefaultImageExpense1.jpeg in Resources */,
+				8824B931228C5E4C0031B242 /* MapView_Hybrid.png in Resources */,
 				885E63892247916700348B8C /* MainMenu_AddTrip.png in Resources */,
+				8824B92F228C5E4C0031B242 /* MapView_Hybrid@3x.png in Resources */,
+				8824B925228C5E4C0031B242 /* MapView_Sat.png in Resources */,
 				8813F88E227B20A50023AD5C /* MapPin_Tolls2_32.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

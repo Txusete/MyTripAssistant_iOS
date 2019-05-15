@@ -49,6 +49,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
     @IBOutlet var labelSpent: UILabel!
     @IBOutlet var labelComments: UILabel!
     @IBOutlet var buttonCurrencySymbol: UIButton!
+    @IBOutlet var buttonExportExpense: UIButton!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -129,6 +130,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         
         self.labelExpenseDate.text = _selectedDate.today2StringNoTime()
         self.buttonCurrencySymbol.setTitle(_selectedCurrency, for: .normal)
+        self.buttonExportExpense.isEnabled = _bModification
         
         Config.sharedInstance.locationManager.delegate = self
     }
@@ -389,6 +391,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         labelComments.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_comments")
         buttonDetectLocation1.setTitle(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_detectlocation"), for: .normal)
         buttonDetectLocation2.setTitle(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_detectlocation"), for: .normal)
+        buttonExportExpense.setTitle(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_exportExpenses"), for: .normal)
        
     }
     // MARK: *************** Calculations **************
@@ -810,6 +813,13 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 } else {
                     vc._dateCaller = .NEW_EXPENSE
                 }
+            }
+        } else if(segue.identifier == "segueShowExportMethod") {
+            if let vc = segue.destination as? ExportMethodsTableViewController {
+                
+                vc._bSingleExpense=true
+                vc._tripSingleExpense=self._currentTrip
+                vc._expense2Export = self._expense2Modif
             }
         }
     }

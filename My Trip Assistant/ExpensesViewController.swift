@@ -75,62 +75,6 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         let vc = storyBoard.instantiateViewController(withIdentifier: "sceneExportMethods") as! ExportMethodsTableViewController
         vc._vcExpenses = self
         navigationController?.pushViewController(vc, animated: true)
-        /*
-        //Check to see the device can send email.
-        if( MFMailComposeViewController.canSendMail() )
-        {
-            if let trip = _currentTrip{
-                print("Can send email.")
-                
-                let date = Date()
-                let formatter = DateFormatter()
-                formatter.dateFormat = "yyyyMMdd"
-                let dateResult = formatter.string(from: date)
-                
-                let mailComposer = MFMailComposeViewController()
-                mailComposer.mailComposeDelegate = self
-                
-                //Set the subject and message of the email
-                //Trip Expenses Summary
-                mailComposer.setSubject("\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportSubject")) - \(trip.TripName) \(trip.TripStartDate.today2StringNoTime())")
-                //Trip Expenses Summary
-                //Name:
-                //Description:
-                //Start Date:
-                //Total Expense:
-                //Report created by My Trip Assistant (tm)
-                mailComposer.setMessageBody("\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportSubject"))\n\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripname")) \(trip.TripName)\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripdescription")) \(trip.TripDescription)\n\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_startDate")) \(trip.TripStartDate.today2StringNoTime())\n\(Translations.sharedInstance.getPrompt4Key("General_Spent")) \(trip.TotalMoney) \(Config.sharedInstance.currencySymbol)\n\n\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportCretedBy"))\n\n", isHTML: false)
-                
-                let reportFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesSummary - \(dateResult).csv")
-                
-                do
-                {
-                    try exportExpensesToCSV(Filename: reportFile, andAddAttachmentsTo: mailComposer)
-                }
-                catch let ohNo as NSError
-                {
-                    //error exporting expenses
-//                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
-//                    banner.show()
-                }
-                
-
-                if let fileData = NSData(contentsOfFile: reportFile.path)
-                {
-                    print("File data loaded.")
-                    mailComposer.addAttachmentData(fileData as Data, mimeType: "text/csv", fileName: "TripExpensesSummary - \(dateResult)")
-                }
-                
-                
-                //mailComposer.view.tintColor = UIColor.black  //by apple policy, not recommended to change the email composer UI
-                
-                self.present(mailComposer, animated: true, completion: nil)
-            }
-        } else {
-            let banner = NotificationBanner(title: "ERROR!", subtitle: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorEmailAccount"), style: .warning)
-            banner.show()
-        }
- */
     }
     // MARK: ************** Load Prompts  ********************
     func loadPrompts()
@@ -141,71 +85,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         self.buttonDelete.setTitle(Translations.sharedInstance.getPrompt4Key("General_Delete"), for: UIControl.State.normal)
     }
     // MARK: *************** Calculations **************
-    func exportExpensesToCSV(Filename filename: URL, andAddAttachmentsTo mailComposer:MFMailComposeViewController) throws -> Void {
-        do
-        {
-            //tipo gasto \t fecha \t nombre \t valor \t Moneda \t lugar/desde \t hasta \t pricexl \t odometer \t km2ignore \t comentarios
-            var writeString = Translations.sharedInstance.getPrompt4Key("ExpensesViewController_exportExpensesHeader") + "\n"
-            
-            for expens in _petrolExpenses {
-                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
-                
-                addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
-            }
-            for expens in _tollExpenses {
-                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
-                
-                addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
-            }
-            for expens in _accomodationExpenses {
-                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
-                
-                addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
-            }
-            for expens in _transportExpenses {
-                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
-                
-                addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
-            }
-            for expens in _foodExpenses {
-                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
-                
-               addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
-            }
-            for expens in _otherExpenses {
-                writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
-                
-                addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
-            }
-            
-            do
-            {
-                try writeString.write(to: filename, atomically: false, encoding: String.Encoding.utf8)
-            }
-            catch let ohNo as NSError
-            {
-                let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
-                banner.show()
-                throw ohNo
-            }
-        }
-        catch let error as NSError
-        {
-            throw error
-        }
-    }
-    
-    func addImage2EmailComposer(_ mailComposer:MFMailComposeViewController, andImagePath imagePath: String){
-        
-        if(imagePath != "Expenses/DefaultExpense.jpg"){
-            let file = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(imagePath)
-            
-            if let fileData = NSData(contentsOfFile: file.path)
-            {
-                mailComposer.addAttachmentData(fileData as Data, mimeType: "image/jpeg", fileName: imagePath.replacingOccurrences(of: "Expenses/", with: ""))
-            }
-        }
-    }
+  
     func loadGoogleAddBanner()
     {
         let request = GADRequest()
@@ -443,23 +323,23 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         case 1:
             //Tolls
             currentExpense = _tollExpenses[indexPath.row]
-            cell.backgroundColor = UIColor.init(red: 187/255, green: 231/255, blue: 255/255, alpha: 1)
+            cell.backgroundColor = UIColor.init(red: 187/255, green: 231/255, blue: 255/255, alpha: 0.5)
         case 2:
             //accomodation
             currentExpense = _accomodationExpenses[indexPath.row]
-            cell.backgroundColor = UIColor.init(red: 255/255, green: 219/255, blue: 184/255, alpha: 1)
+            cell.backgroundColor = UIColor.init(red: 255/255, green: 219/255, blue: 184/255, alpha: 0.5)
         case 3:
             //Transport
             currentExpense = _transportExpenses[indexPath.row]
-            cell.backgroundColor = UIColor.init(red: 255/255, green: 202/255, blue: 204/255, alpha: 1)
+            cell.backgroundColor = UIColor.init(red: 255/255, green: 202/255, blue: 204/255, alpha: 0.5)
         case 4:
             //Food
             currentExpense = _foodExpenses[indexPath.row]
-            cell.backgroundColor = UIColor.init(red: 186/255, green: 255/255, blue: 199/255, alpha: 1)
+            cell.backgroundColor = UIColor.init(red: 186/255, green: 255/255, blue: 199/255, alpha: 0.5)
         case 5:
             //Others
             currentExpense = _otherExpenses[indexPath.row]
-            cell.backgroundColor = UIColor.init(red: 255/255, green: 203/255, blue: 251/255, alpha: 1)
+            cell.backgroundColor = UIColor.init(red: 255/255, green: 203/255, blue: 251/255, alpha: 0.5)
         default:
             break
         }

@@ -14,9 +14,13 @@ class CurrencySymbolViewController: UIViewController,UIPickerViewDelegate,UIPick
     var _vcAddExpense: AddExpenseViewController?
     var _expense2Modify: Expense?
     var _dateCaller = DATE_CALLER.NEW_TRIP
+    var _commonCurrencies = ["€","$","£","¥","kn","zł","kr","CHF","₽"]
     
     @IBOutlet var GoogleBannerView: GADBannerView!
     @IBOutlet var pickerViewCurrencySymbols: UIPickerView!
+    @IBOutlet var labelCommonlyUsed: UILabel!
+    @IBOutlet var labelAllCurrencies: UILabel!
+    @IBOutlet var pickerViewCommonCurrencySymbols: UIPickerView!
     
     let _astrLocales = Locale.availableIdentifiers.sorted { $0.localizedCaseInsensitiveCompare($1) == ComparisonResult.orderedAscending }
     
@@ -27,6 +31,9 @@ class CurrencySymbolViewController: UIViewController,UIPickerViewDelegate,UIPick
         // Do any additional setup after loading the view.
         pickerViewCurrencySymbols.delegate=self
         pickerViewCurrencySymbols.dataSource=self
+        
+        pickerViewCommonCurrencySymbols.delegate=self
+        pickerViewCommonCurrencySymbols.dataSource=self
     }
 
     override func didReceiveMemoryWarning() {
@@ -58,12 +65,26 @@ class CurrencySymbolViewController: UIViewController,UIPickerViewDelegate,UIPick
     func selectValue4Picker()
     {
         pickerViewCurrencySymbols.selectRow(getIndexOfCountryCode(), inComponent: 0, animated: true)
+        pickerViewCommonCurrencySymbols.selectRow(getIndexOfCommonCurrency(), inComponent: 0, animated: true)
     }
     func getIndexOfCountryCode() -> Int
     {
         for i in 0 ..< _astrLocales.count
         {
             if(_astrLocales[i] == Config.sharedInstance.countryCode)
+            {
+                return i
+            }
+        }
+        
+        return 0
+    }
+    
+    func getIndexOfCommonCurrency() -> Int
+    {
+        for i in 0 ..< _commonCurrencies.count
+        {
+            if(_commonCurrencies[i] == Config.sharedInstance.currencySymbol)
             {
                 return i
             }
@@ -89,43 +110,74 @@ class CurrencySymbolViewController: UIViewController,UIPickerViewDelegate,UIPick
     
     func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int
     {
-        return _astrLocales.count
+        if(pickerView==pickerViewCurrencySymbols){
+            return _astrLocales.count
+        } else {
+            return _commonCurrencies.count
+        }
     }
     
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String?
     {
-        let numberFormatter = NumberFormatter()
-        numberFormatter.locale = Locale(identifier: _astrLocales[row])
-        
-        return  _astrLocales[row] + " " + numberFormatter.currencySymbol
+        if(pickerView==pickerViewCurrencySymbols){
+            let numberFormatter = NumberFormatter()
+            numberFormatter.locale = Locale(identifier: _astrLocales[row])
+            
+            return  _astrLocales[row] + " " + numberFormatter.currencySymbol
+        } else {
+            return _commonCurrencies[row]
+        }
     }
     
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int)
     {
-        if(component == 0 )
-        {
-            if let vc = _vcAddExpense {
-                //from add expense
-                let numberFormatter = NumberFormatter()
-                numberFormatter.locale = Locale(identifier: _astrLocales[row])
-                vc._selectedCurrency = numberFormatter.currencySymbol
+        if(pickerView==pickerViewCurrencySymbols){
+            if(component == 0 )
+            {
+                if let vc = _vcAddExpense {
+                    //from add expense
+                    let numberFormatter = NumberFormatter()
+                    numberFormatter.locale = Locale(identifier: _astrLocales[row])
+                    vc._selectedCurrency = numberFormatter.currencySymbol
 
-                if(self._dateCaller == .MODIFY_EXPENSE) {
-                    if self._expense2Modify != nil {
-                        //estem modificant la moneda d'una despesa existent
-                        self._expense2Modify?.CurrencyUsed = numberFormatter.currencySymbol
-                        vc._expense2Modif = self._expense2Modify
+                    if(self._dateCaller == .MODIFY_EXPENSE) {
+                        if self._expense2Modify != nil {
+                            //estem modificant la moneda d'una despesa existent
+                            self._expense2Modify?.CurrencyUsed = numberFormatter.currencySymbol
+                            vc._expense2Modif = self._expense2Modify
+                        }
                     }
+                    self.navigationController?.popViewController(animated: true)
+                } else {
+                    //from config screen
+                    Config.sharedInstance.countryCode = _astrLocales[row]
+                    
+                    let numberFormatter = NumberFormatter()
+                    numberFormatter.locale = Locale(identifier: _astrLocales[row])
+                    
+                    Config.sharedInstance.currencySymbol = numberFormatter.currencySymbol
                 }
-                self.navigationController?.popViewController(animated: true)
-            } else {
-                //from config screen
-                Config.sharedInstance.countryCode = _astrLocales[row]
-                
-                let numberFormatter = NumberFormatter()
-                numberFormatter.locale = Locale(identifier: _astrLocales[row])
-                
-                Config.sharedInstance.currencySymbol = numberFormatter.currencySymbol
+            }
+        } else {
+            if(component == 0 )
+            {
+                if let vc = _vcAddExpense {
+                    //from add expense
+                    vc._selectedCurrency = _commonCurrencies[row]
+                    
+                    if(self._dateCaller == .MODIFY_EXPENSE) {
+                        if self._expense2Modify != nil {
+                            //estem modificant la moneda d'una despesa existent
+                            self._expense2Modify?.CurrencyUsed = _commonCurrencies[row]
+                            vc._expense2Modif = self._expense2Modify
+                        }
+                    }
+                    self.navigationController?.popViewController(animated: true)
+                } else {
+                    //from config screen
+                    //Config.sharedInstance.countryCode = _commonCurrencies[row]
+                    Config.sharedInstance.currencySymbol = _commonCurrencies[row]
+                }
             }
         }
     }
