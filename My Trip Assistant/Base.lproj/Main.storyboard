@@ -723,6 +723,15 @@
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" alpha="0.5" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="MainMenu_AddTrip.png" translatesAutoresizingMaskIntoConstraints="NO" id="Xt3-tn-DXX">
                                 <rect key="frame" x="0.0" y="64" width="375" height="603"/>
                             </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Fuel Tank Level:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" enabled="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7hq-AP-iGy">
+                                <rect key="frame" x="10" y="167.5" width="122" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                                <variation key="heightClass=compact">
+                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                </variation>
+                            </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Vehicle to Use" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6xQ-Le-8io">
                                 <rect key="frame" x="10" y="340" width="109.5" height="20.5"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
@@ -749,17 +758,8 @@
                                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 </variation>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Set as Current Trip:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fnC-b6-aII">
-                                <rect key="frame" x="10" y="169" width="148" height="20.5"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                                <variation key="heightClass=compact">
-                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                </variation>
-                            </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Start Date:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="H8m-ZN-lVP">
-                                <rect key="frame" x="10" y="202.5" width="83" height="21"/>
+                                <rect key="frame" x="10" y="235.5" width="83" height="21"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -768,7 +768,7 @@
                                 </variation>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Trip Description" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fgx-Ka-nRB">
-                                <rect key="frame" x="10" y="233.5" width="355" height="20.5"/>
+                                <rect key="frame" x="10" y="266.5" width="355" height="20.5"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -867,16 +867,16 @@
                                 </prototypes>
                             </tableView>
                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="C2B-0p-pV3">
-                                <rect key="frame" x="10" y="264" width="355" height="66"/>
+                                <rect key="frame" x="10" y="297" width="355" height="33"/>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                             </textView>
                             <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kdc-pa-BxP">
-                                <rect key="frame" x="316" y="164" width="51" height="31"/>
+                                <rect key="frame" x="316" y="197" width="51" height="31"/>
                             </switch>
                             <label opaque="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="25/03/2019" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fyY-Rz-geI">
-                                <rect key="frame" x="267.5" y="202.5" width="97.5" height="21"/>
+                                <rect key="frame" x="267.5" y="235.5" width="97.5" height="21"/>
                                 <gestureRecognizers/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -888,6 +888,22 @@
                                     <outletCollection property="gestureRecognizers" destination="rWW-EE-aMH" appends="YES" id="Hje-eg-1bP"/>
                                 </connections>
                             </label>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="1" translatesAutoresizingMaskIntoConstraints="NO" id="q78-1Q-Tcl">
+                                <rect key="frame" x="258" y="164" width="107" height="29"/>
+                                <segments>
+                                    <segment title="Empty"/>
+                                    <segment title="Full" enabled="NO"/>
+                                </segments>
+                            </segmentedControl>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Set as Current Trip:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fnC-b6-aII">
+                                <rect key="frame" x="10" y="202" width="148" height="20.5"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                                <variation key="heightClass=compact">
+                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                </variation>
+                            </label>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
@@ -897,6 +913,7 @@
                             <constraint firstItem="fyY-Rz-geI" firstAttribute="centerY" secondItem="H8m-ZN-lVP" secondAttribute="centerY" id="3Nl-3p-1qc"/>
                             <constraint firstItem="tHo-OV-v3C" firstAttribute="top" secondItem="rA3-RP-h6G" secondAttribute="top" constant="20" id="5jI-fj-ZKa"/>
                             <constraint firstItem="jRJ-6Z-M8m" firstAttribute="top" secondItem="6xQ-Le-8io" secondAttribute="bottom" constant="5" id="B8A-hh-0cf"/>
+                            <constraint firstItem="q78-1Q-Tcl" firstAttribute="trailing" secondItem="tHo-OV-v3C" secondAttribute="trailing" id="GKl-Pi-vbN"/>
                             <constraint firstItem="fgx-Ka-nRB" firstAttribute="top" secondItem="H8m-ZN-lVP" secondAttribute="bottom" constant="10" id="IlG-kQ-KlW"/>
                             <constraint firstItem="C2B-0p-pV3" firstAttribute="leading" secondItem="rA3-RP-h6G" secondAttribute="leading" constant="10" id="J3R-Nl-Zpj"/>
                             <constraint firstItem="tHo-OV-v3C" firstAttribute="leading" secondItem="DRd-vU-roZ" secondAttribute="trailing" constant="20" id="KSS-jU-b2R"/>
@@ -919,15 +936,18 @@
                             <constraint firstItem="H8m-ZN-lVP" firstAttribute="top" secondItem="fnC-b6-aII" secondAttribute="bottom" constant="13" id="hxv-4k-ah5"/>
                             <constraint firstItem="kdc-pa-BxP" firstAttribute="centerY" secondItem="fnC-b6-aII" secondAttribute="centerY" id="ioH-2n-Evi"/>
                             <constraint firstItem="6xQ-Le-8io" firstAttribute="top" secondItem="C2B-0p-pV3" secondAttribute="bottom" constant="10" id="lCQ-p9-MPu"/>
-                            <constraint firstItem="fnC-b6-aII" firstAttribute="top" secondItem="8Hi-fX-Oja" secondAttribute="bottom" constant="15" id="oQ3-sb-rUr"/>
+                            <constraint firstItem="q78-1Q-Tcl" firstAttribute="top" secondItem="8Hi-fX-Oja" secondAttribute="bottom" constant="10" id="mTs-WS-rrN"/>
                             <constraint firstItem="Qm8-ly-dQr" firstAttribute="leading" secondItem="DRd-vU-roZ" secondAttribute="leading" id="ow9-nj-Pkn"/>
                             <constraint firstItem="rA3-RP-h6G" firstAttribute="trailing" secondItem="tHo-OV-v3C" secondAttribute="trailing" constant="10" id="pT9-R6-D4w"/>
                             <constraint firstItem="rA3-RP-h6G" firstAttribute="trailing" secondItem="jRJ-6Z-M8m" secondAttribute="trailing" constant="10" id="qmO-SK-zoV"/>
                             <constraint firstItem="H8m-ZN-lVP" firstAttribute="leading" secondItem="DRd-vU-roZ" secondAttribute="leading" id="qvZ-wl-Riy"/>
                             <constraint firstItem="8Hi-fX-Oja" firstAttribute="trailing" secondItem="tHo-OV-v3C" secondAttribute="trailing" id="t6O-c1-89a"/>
+                            <constraint firstItem="7hq-AP-iGy" firstAttribute="leading" secondItem="DRd-vU-roZ" secondAttribute="leading" id="tPf-cs-Iql"/>
                             <constraint firstItem="8Hi-fX-Oja" firstAttribute="leading" secondItem="Qm8-ly-dQr" secondAttribute="trailing" constant="20" id="u0N-dR-IAd"/>
+                            <constraint firstItem="fnC-b6-aII" firstAttribute="top" secondItem="q78-1Q-Tcl" secondAttribute="bottom" constant="10" id="uBT-m9-OFe"/>
                             <constraint firstItem="7Pu-aO-NUU" firstAttribute="centerX" secondItem="eSt-Jh-nMy" secondAttribute="centerX" id="uPe-Pe-zKz"/>
                             <constraint firstItem="kdc-pa-BxP" firstAttribute="trailing" secondItem="tHo-OV-v3C" secondAttribute="trailing" id="xdw-yJ-Jra"/>
+                            <constraint firstItem="7hq-AP-iGy" firstAttribute="centerY" secondItem="q78-1Q-Tcl" secondAttribute="centerY" id="zGf-Pi-pwf"/>
                             <constraint firstItem="C2B-0p-pV3" firstAttribute="top" secondItem="fgx-Ka-nRB" secondAttribute="bottom" constant="10" id="ze7-ON-te0"/>
                             <constraint firstItem="fyY-Rz-geI" firstAttribute="trailing" secondItem="tHo-OV-v3C" secondAttribute="trailing" id="zh6-r6-Sb9"/>
                         </constraints>
@@ -937,12 +957,14 @@
                     <connections>
                         <outlet property="GoogleBannerView" destination="7Pu-aO-NUU" id="IKe-jy-m9Q"/>
                         <outlet property="labelDateValue" destination="fyY-Rz-geI" id="Plb-bJ-sEH"/>
+                        <outlet property="labelFuelTankLevel" destination="7hq-AP-iGy" id="5V9-Yh-44U"/>
                         <outlet property="labelOdometer" destination="Qm8-ly-dQr" id="3TV-37-7gq"/>
                         <outlet property="labelSetAsCurrentTrip" destination="fnC-b6-aII" id="9gG-wt-4Xj"/>
                         <outlet property="labelStartDate" destination="H8m-ZN-lVP" id="h5N-gj-1Nj"/>
                         <outlet property="labelTripDescription" destination="fgx-Ka-nRB" id="6Ow-hS-2b8"/>
                         <outlet property="labelTripName" destination="DRd-vU-roZ" id="hwG-T0-LFn"/>
                         <outlet property="labelVehicle2use" destination="6xQ-Le-8io" id="81p-eg-lW9"/>
+                        <outlet property="segmentControlFuelTankLevel" destination="q78-1Q-Tcl" id="kSg-RI-YQU"/>
                         <outlet property="switchCurrentTrip" destination="kdc-pa-BxP" id="cWt-vV-KDm"/>
                         <outlet property="tableVehicles" destination="jRJ-6Z-M8m" id="F2Y-cJ-aDR"/>
                         <outlet property="textOdometerStart" destination="8Hi-fX-Oja" id="hsd-ct-j7U"/>
@@ -2515,7 +2537,7 @@
     <inferredMetricsTieBreakers>
         <segue reference="KSE-5S-Cyp"/>
         <segue reference="SMX-F9-5hN"/>
-        <segue reference="zc6-gd-ihq"/>
+        <segue reference="Yep-77-oPy"/>
         <segue reference="JVE-6W-ilU"/>
     </inferredMetricsTieBreakers>
 </document>

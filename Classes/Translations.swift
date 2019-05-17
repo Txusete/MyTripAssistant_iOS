@@ -188,6 +188,9 @@ class Translations: NSObject
         _dictTranslations.updateValue(Prompts.init(Spanish: "Hubo un problema al modificar los valores de Viaje predeterminados",Catalan: "S'ha produït un problema en modificar els valors per defecte del Viatge",English: "There was a problem modifying the default trip values",German: "Beim Ändern der Standardwerte für die Reise sind Probleme aufgetreten" ), forKey: "AddTripViewController_errormodifyingstandardvalues")
         _dictTranslations.updateValue(Prompts.init(Spanish: "Error recuperando Vehículos",Catalan: "Error recuperant Vehicles",English: "Error retrieving Vehicles",German: "Fehler beim Abrufen von Fahrzeugen" ), forKey: "AddTripViewController_errorretrievingvehivles")
         _dictTranslations.updateValue(Prompts.init(Spanish: "Media:",Catalan: "Mitja:",English: "Avge:",German: "Durchs:" ), forKey: "AddTripViewController_average")
+        _dictTranslations.updateValue(Prompts.init(Spanish: "Nivel Depósito Combustible:",Catalan: "Nivell Dipòsit Combustible:",English: "Fuel Tank Level:",German: "Kraftstoffstand:" ), forKey: "AddTripViewController_fuelLevel")
+        _dictTranslations.updateValue(Prompts.init(Spanish: "Lleno",Catalan: "Ple",English: "Full",German: "Voll" ), forKey: "AddTripViewController_fuelFull")
+        _dictTranslations.updateValue(Prompts.init(Spanish: "Vacío",Catalan: "Buit",English: "Empty",German: "Leer" ), forKey: "AddTripViewController_fuelEmpty")
         
         //SelectDateViewController
         _dictTranslations.updateValue(Prompts.init(Spanish: "Seleccionar Fecha",Catalan: "Seleccionar Data",English: "Select Date",German: "Datum Auswählen" ), forKey: "SelectDateViewController_title")

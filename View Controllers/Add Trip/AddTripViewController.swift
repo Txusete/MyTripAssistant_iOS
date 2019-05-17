@@ -36,6 +36,8 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
     @IBOutlet var labelStartDate: UILabel!
     @IBOutlet var labelTripDescription: UILabel!
     @IBOutlet var labelVehicle2use: UILabel!
+    @IBOutlet var labelFuelTankLevel: UILabel!
+    @IBOutlet var segmentControlFuelTankLevel: UISegmentedControl!
     
     
     override func viewDidLoad() {
@@ -80,6 +82,8 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                 self.labelDateValue.text = self._startDate.today2StringNoTime()
                 self.textTripDescription.text=trip.TripDescription
                 
+                segmentControlFuelTankLevel.selectedSegmentIndex = trip.FuelTankLevel
+                
                 for i in 0 ..<  _dictVehicles.values.count {
                     if let vehicle = Tools.decodeVehicleFromArray(_dictVehicles[i]!) {
                         if(vehicle.ID == trip.VehicleID) {
@@ -87,6 +91,14 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                             break
                         }
                     }
+                }
+                
+                if(_vehicleSelected?.ID ?? 0 > 4) {
+                    labelFuelTankLevel.isEnabled = true
+                    segmentControlFuelTankLevel.isEnabled = true
+                } else {
+                    labelFuelTankLevel.isEnabled = false
+                    segmentControlFuelTankLevel.isEnabled = false
                 }
             }
         }
@@ -152,6 +164,9 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
         labelStartDate.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_startDate")
         labelTripDescription.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripdescription")
         labelVehicle2use.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_vehicle2use")
+        labelFuelTankLevel.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_fuelLevel")
+        segmentControlFuelTankLevel.setTitle(Translations.sharedInstance.getPrompt4Key("AddTripViewController_fuelFull"), forSegmentAt: 1)
+        segmentControlFuelTankLevel.setTitle(Translations.sharedInstance.getPrompt4Key("AddTripViewController_fuelEmpty"), forSegmentAt: 0)
         
     }
     // MARK: *************** Calculations **************
@@ -169,7 +184,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
     {
         if(!_bModification)
         {
-            if(textTripName.text != "" || textOdometerStart.text != "" || textTripDescription.text != "" || _vehicleSelected != nil)
+            if(textTripName.text != "" || textOdometerStart.text != "" || textTripDescription.text != "" || _vehicleSelected != nil || segmentControlFuelTankLevel.selectedSegmentIndex != 1)
             {
                 return true
             }
@@ -183,7 +198,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
             //estàvem modificant / mirant un Trip
             if let trip = _trip2Modify
             {
-                if(trip.TripName == textTripName.text && "\((trip.OdometerStart*1000).rounded()/1000)" == textOdometerStart.text && trip.TripDescription == textTripDescription.text && trip.TripStartDate == _startDate && trip.DefaultTrip == switchCurrentTrip.isOn && trip.VehicleID == _vehicleSelected?.ID)
+                if(trip.TripName == textTripName.text && "\((trip.OdometerStart*1000).rounded()/1000)" == textOdometerStart.text && trip.TripDescription == textTripDescription.text && trip.TripStartDate == _startDate && trip.DefaultTrip == switchCurrentTrip.isOn && trip.VehicleID == _vehicleSelected?.ID && trip.FuelTankLevel == segmentControlFuelTankLevel.selectedSegmentIndex)
                 {
                     return false
                 }
@@ -308,6 +323,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                 _trip2Modify?.TripDescription = self.textTripDescription.text!
                 _trip2Modify?.VehicleID = _vehicleSelected!.ID
                 _trip2Modify?.DefaultTrip = self.switchCurrentTrip.isOn
+                _trip2Modify?.FuelTankLevel = self.segmentControlFuelTankLevel.selectedSegmentIndex
 
                 //UPDATEJEM BD
                 var objects = [Any]()
@@ -318,6 +334,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                 objects.append(_trip2Modify!.TripDescription)
                 objects.append(_trip2Modify!.VehicleID)
                 objects.append(_trip2Modify!.DefaultTrip)
+                objects.append(_trip2Modify!.FuelTankLevel)
                 
                 if(_trip2Modify!.DefaultTrip) {
                     //hem de possar a false tots els altres possibles default Trips
@@ -329,7 +346,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                     }
                 }
 
-                (bSuccess,strError) = SQLiteWrapper.sharedInstance.updateRowInTable("Trips", withColumnNames: ["TripName","OdometerStart","DateStart","TripDescription","VehicleID","DefaultTrip"], andValues: objects, withCondition: "_rowid_ = \(_trip2Modify!.ID)")
+                (bSuccess,strError) = SQLiteWrapper.sharedInstance.updateRowInTable("Trips", withColumnNames: ["TripName","OdometerStart","DateStart","TripDescription","VehicleID","DefaultTrip", "FuelTankLevel"], andValues: objects, withCondition: "_rowid_ = \(_trip2Modify!.ID)")
 
                 if(!bSuccess){
                     //There was a problem saving the changes for this Trip: \(strError). Please try again
@@ -353,6 +370,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
             } else {
                 trip.DefaultTrip = self.switchCurrentTrip.isOn
             }
+            trip.FuelTankLevel = self.segmentControlFuelTankLevel.selectedSegmentIndex
             
             //Afegim el vehicle a la BBDD
             var objects = [Any]()
@@ -371,6 +389,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
             objects.append(trip.VehicleID)
             objects.append(trip.TotalMoney)
             objects.append(trip.TripStartDate)
+            objects.append(trip.FuelTankLevel)
             
             if(trip.DefaultTrip) {
                 //hem de possar a false tots els altres possibles default Trips
@@ -382,7 +401,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                 }
             }
             
-            (bSuccess,strError) = SQLiteWrapper.sharedInstance.insertRowInTable("Trips", withColumnNames: "TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle, AvgeConsumptionX100, ImagePath, AvgeKMxDeposit, AvgeDistancePerLitre, DefaultTrip, VehicleID, TotalMoney, DateStart", andValues: objects)
+            (bSuccess,strError) = SQLiteWrapper.sharedInstance.insertRowInTable("Trips", withColumnNames: "TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle, AvgeConsumptionX100, ImagePath, AvgeKMxDeposit, AvgeDistancePerLitre, DefaultTrip, VehicleID, TotalMoney, DateStart, FuelTankLevel", andValues: objects)
             
             if(!bSuccess) {
                 Tools.alertPopUpWithMessage("\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_errorsavingtrip")) \(strError).", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
@@ -464,6 +483,14 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
         
         _vehicleSelected = nil
         _vehicleSelected = Tools.decodeVehicleFromArray(_dictVehicles[indexPath.row]!)
+        
+        if(_vehicleSelected?.ID ?? 0 > 4) {
+            labelFuelTankLevel.isEnabled = true
+            segmentControlFuelTankLevel.isEnabled = true
+        } else {
+            labelFuelTankLevel.isEnabled = false
+            segmentControlFuelTankLevel.isEnabled = false
+        }
         /*
         if(tableView.cellForRow(at: indexPath)?.accessoryType == UITableViewCell.AccessoryType.checkmark) {
             tableView.cellForRow(at: indexPath)?.accessoryType = UITableViewCell.AccessoryType.none

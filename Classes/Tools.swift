@@ -414,7 +414,7 @@ class Tools: NSObject
     }
     
     // MARK: ************* MY TRIP ASSISTANT RELATED FUNCTIONS **************
-    /// Donat un array que conté tots els camps de un Trip(_rowid_, TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle ,AvgeConsumptionX100 ,ImagePath , AvgeKMxDeposit ,AvgeDistancePerLitre , DefaultTrip , VehicleID , TotalMoney , DateStart), el transformem a una struct Trip.
+    /// Donat un array que conté tots els camps de un Trip(_rowid_, TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle ,AvgeConsumptionX100 ,ImagePath , AvgeKMxDeposit ,AvgeDistancePerLitre , DefaultTrip , VehicleID , TotalMoney , DateStart, FuelTankLevel), el transformem a una struct Trip.
     ///
     /// - Parameters:
     ///   - values: array amb el Trip a decodificar
@@ -423,7 +423,7 @@ class Tools: NSObject
         
         var decodedTrip: Trip = Trip()
         
-        if(values.count != 14){
+        if(values.count != 15){
             return nil
         }
         
@@ -490,6 +490,10 @@ class Tools: NSObject
         if let value = values[13] as? Date {
             //Date start
             decodedTrip.TripStartDate = value
+        }
+        if let value = values[14] as? Int64 {
+            //FuelTankLevel
+            decodedTrip.FuelTankLevel = Int(value)
         }
         
         return decodedTrip

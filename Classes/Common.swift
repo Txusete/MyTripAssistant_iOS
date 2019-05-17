@@ -43,6 +43,7 @@ struct Trip {
     var TotalMoney = 0.0
     var TripDescription = ""
     var TripImagePath = ""
+    var FuelTankLevel = 1
 }
 
 struct Expense {

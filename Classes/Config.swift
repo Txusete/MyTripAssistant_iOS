@@ -16,7 +16,7 @@ class Config: NSObject
     //d60483e2da5a6dd1e98c1c4125c43fbd ipad2
     static let GoogleAddsTestDevice = "3e671ce086f2e40b6c5173a69dad09ab"
     /// Show Google Adds or not
-    static let GoogleAddsEnabled = false
+    static let GoogleAddsEnabled = true
     static var APP_LANGUAGE = LANGUAGE.ANY
   
     // Variables to save

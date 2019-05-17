@@ -479,7 +479,30 @@ class SQLiteWrapper: NSObject {
             default:
                 return nil
         }
+    }
     
+    /// We try to add a new column to an already existing Table
+    ///
+    /// - Parameters:
+    ///   - tableName: Table we want to alter
+    ///   - column: New column name to add
+    ///   - columnType: Type of the data for this new column
+    ///   - defaultValue: Default value to put on the existing records
+    /// - Returns: Tupla with a Bool (True -> If the operation succeeded, False -> Error occurred) and a String with the error that caused the operation to fail
+    func addColumn2ExistingTable(_ tableName:String, columnName column:String, ofType columnType:String, withDefaultValue defaultValue:String) -> (Bool, String) {
+        if let db = self._dbInstance {
+            
+            let strQuery = "ALTER TABLE \(tableName) ADD COLUMN \(column) \(columnType) default \(defaultValue)"
+            if sqlite3_exec(db, strQuery , nil, nil, nil) != SQLITE_OK {
+                let errmsg = String(cString: sqlite3_errmsg(db)!)
+                print("error altering table: \(errmsg)")
+                return (false,"Error altering table: \(errmsg)")
+            } else {
+                return (true,"")
+            }
+        } else {
+            return (false,"Database not oppened")
+        }
     }
 }
 

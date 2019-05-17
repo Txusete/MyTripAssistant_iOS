@@ -199,7 +199,7 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
         var strError = ""
         var dictResults = Dictionary<Int,[Any?]>()
         
-        (dictResults,bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore, CurrencyUsed FROM Expenses WHERE TripID = \(trip.ID)", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double","String"])
+        (dictResults,bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore, CurrencyUsed FROM Expenses WHERE TripID = \(trip.ID) ORDER BY ExpenseDate,_rowid_", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double","String"])
         
         if(!bSuccess) {
             // "Error occurred while retrieving Expenses"
@@ -256,7 +256,9 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
             var iValues2Ignore = 0
             var iValues2IgnoreRefuel = 0
             
-            for expense in petrolExpenses {
+            for i in 0 ..< petrolExpenses.count {
+                let expense = petrolExpenses[i]
+                
                 if(expense.Distance2Ignore > 0) {
                     iValues2IgnoreRefuel = iValues2IgnoreRefuel + 1
                     let distance = expense.OdometerEnd - expense.OdometerStart
@@ -267,9 +269,14 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
                     
                     if(historicalCons > 0){
                         //avgeDistancexRefuel = avgeDistancexRefuel + (distance)
-                        avgeConsx100 = avgeConsx100 + historicalCons
-                        avgeCons = avgeCons + (historicalCons / 100)
-                        avgeDistancexLiter = avgeDistancexLiter + ((distance-expense.Distance2Ignore)*(historicalCons / 100))
+                        if( i == 0 && trip.FuelTankLevel == 0) {
+                            //la primera despesa de petroli la ignorem ja que teniem el deposit buit al començar el viatge, sino ens donarà unes mitjes irreals
+                            iValues2Ignore = iValues2Ignore + 1
+                        } else {
+                            avgeConsx100 = avgeConsx100 + historicalCons
+                            avgeCons = avgeCons + (historicalCons / 100)
+                            avgeDistancexLiter = avgeDistancexLiter + ((distance-expense.Distance2Ignore)*(historicalCons / 100))
+                        }
                     } else {
                         iValues2Ignore = iValues2Ignore + 1
                     }
@@ -277,10 +284,16 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
                     let distance = expense.OdometerEnd - expense.OdometerStart
                     let liters = expense.ExpenseValue / expense.PricexLiter
                     
-                    avgeDistancexRefuel = avgeDistancexRefuel + (distance)
-                    avgeConsx100 = avgeConsx100 + (liters*100/distance)
-                    avgeCons = avgeCons + (liters/distance)
-                    avgeDistancexLiter = avgeDistancexLiter + (distance/liters)
+                    if( i == 0 && trip.FuelTankLevel == 0) {
+                        //la primera despesa de petroli la ignorem ja que teniem el deposit buit al començar el viatge, sino ens donarà unes mitjes irreals
+                        iValues2Ignore = iValues2Ignore + 1
+                        iValues2IgnoreRefuel = iValues2IgnoreRefuel + 1
+                    } else {
+                        avgeDistancexRefuel = avgeDistancexRefuel + (distance)
+                        avgeConsx100 = avgeConsx100 + (liters*100/distance)
+                        avgeCons = avgeCons + (liters/distance)
+                        avgeDistancexLiter = avgeDistancexLiter + (distance/liters)
+                    }
                 }
             }
             if(Double(petrolExpenses.count) - Double(iValues2Ignore) > 0) {

@@ -14,10 +14,7 @@ import Zip
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
-
     var window: UIWindow?
-
-    
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
@@ -38,6 +35,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         textField.removeFromSuperview()
         
         CheckTables()
+        checkNewColumns()
         
         //We create local folders needed to store the pictures from our vehicles/trips
         if(!Tools.checkIfFileExistsAtDocumentsPath("Vehicles"))
@@ -265,6 +263,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return false
     }
 
+    ///En cas que necessitem afegir un nou camp i la DB ja hagi estat creada, afegim els nous valor aquí
+    func checkNewColumns() {
+        var strError=""
+        
+        (_,strError) = SQLiteWrapper.sharedInstance.addColumn2ExistingTable("Trips", columnName: "FuelTankLevel", ofType: "Int", withDefaultValue: "1")
+        
+        print("Alter table Fueltanklevel result: " + strError)
+        
+    }
     func applicationWillResignActive(_ application: UIApplication) {
         // Sent when the application is about to move from active to inactive state. This can occur for certain types of temporary interruptions (such as an incoming phone call or SMS message) or when the user quits the application and it begins the transition to the background state.
         // Use this method to pause ongoing tasks, disable timers, and invalidate graphics rendering callbacks. Games should use this method to pause the game.
