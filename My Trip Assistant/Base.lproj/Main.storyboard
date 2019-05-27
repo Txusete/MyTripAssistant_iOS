@@ -889,10 +889,13 @@
                                 </connections>
                             </label>
                             <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="1" translatesAutoresizingMaskIntoConstraints="NO" id="q78-1Q-Tcl">
-                                <rect key="frame" x="258" y="164" width="107" height="29"/>
+                                <rect key="frame" x="176" y="164" width="189" height="29"/>
                                 <segments>
-                                    <segment title="Empty"/>
-                                    <segment title="Full" enabled="NO"/>
+                                    <segment title="0"/>
+                                    <segment title="25" enabled="NO"/>
+                                    <segment title="50"/>
+                                    <segment title="75"/>
+                                    <segment title="100"/>
                                 </segments>
                             </segmentedControl>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Set as Current Trip:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fnC-b6-aII">

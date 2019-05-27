@@ -165,8 +165,8 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
         labelTripDescription.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripdescription")
         labelVehicle2use.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_vehicle2use")
         labelFuelTankLevel.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_fuelLevel")
-        segmentControlFuelTankLevel.setTitle(Translations.sharedInstance.getPrompt4Key("AddTripViewController_fuelFull"), forSegmentAt: 1)
-        segmentControlFuelTankLevel.setTitle(Translations.sharedInstance.getPrompt4Key("AddTripViewController_fuelEmpty"), forSegmentAt: 0)
+//        segmentControlFuelTankLevel.setTitle(Translations.sharedInstance.getPrompt4Key("AddTripViewController_fuelFull"), forSegmentAt: 1)
+//        segmentControlFuelTankLevel.setTitle(Translations.sharedInstance.getPrompt4Key("AddTripViewController_fuelEmpty"), forSegmentAt: 0)
         
     }
     // MARK: *************** Calculations **************

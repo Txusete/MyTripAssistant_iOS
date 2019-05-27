@@ -94,7 +94,7 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                 case .TRANSPORT:
                     segmentExpenseTypes.selectedSegmentIndex = 3
                 }
-                segmentExpenseTypes_ValueChanged(segmentExpenseTypes)
+                segmentExpenseTypes_ValueChanged(segmentExpenseTypes!)
                 if(Tools.checkIfFileExistsAtDocumentsPath(expense.ExpenseImagePath))  {
                     imageExpensePicture.image = Tools.getLocalImageWithPath(expense.ExpenseImagePath)
                 }

@@ -24,7 +24,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         FirebaseConfiguration.shared.setLoggerLevel(FirebaseLoggerLevel.min)
         FirebaseApp.configure()
-        GADMobileAds.configure(withApplicationID: "ca-app-pub-2234749939542398~7208011532")
+        //GADMobileAds.configure(withApplicationID: "ca-app-pub-2234749939542398~7208011532")
+        //        Add the follow in Info.plist
+        //        <key>GADApplicationIdentifier</key>
+        //        <string>yourappid</string>
+        GADMobileAds.sharedInstance().start(completionHandler: nil)
         
         //To avoid the lag that occurs when showing a keyboard for the first time:
         //

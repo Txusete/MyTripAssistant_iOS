@@ -282,13 +282,22 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
                     }
                 } else {
                     let distance = expense.OdometerEnd - expense.OdometerStart
-                    let liters = expense.ExpenseValue / expense.PricexLiter
+                    var liters = expense.ExpenseValue / expense.PricexLiter
                     
                     if( i == 0 && trip.FuelTankLevel == 0) {
                         //la primera despesa de petroli la ignorem ja que teniem el deposit buit al començar el viatge, sino ens donarà unes mitjes irreals
                         iValues2Ignore = iValues2Ignore + 1
                         iValues2IgnoreRefuel = iValues2IgnoreRefuel + 1
-                    } else {
+                    } else if( i == 0 && trip.FuelTankLevel == 1) {
+                        //1/4 depòsit ple. La primera despesa de petroli la compensem, sino ens donarà unes mitjes irreals
+                        liters = liters/4
+                    } else if( i == 0 && trip.FuelTankLevel == 2) {
+                        //1/2 depòsit ple. La primera despesa de petroli la compensem, sino ens donarà unes mitjes irreals
+                        liters = liters/2
+                    } else if( i == 0 && trip.FuelTankLevel == 3) {
+                        //3/4 depòsit ple. La primera despesa de petroli la compensem, sino ens donarà unes mitjes irreals
+                        liters = liters*3/4
+                    }  else {
                         avgeDistancexRefuel = avgeDistancexRefuel + (distance)
                         avgeConsx100 = avgeConsx100 + (liters*100/distance)
                         avgeCons = avgeCons + (liters/distance)
@@ -368,7 +377,7 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
         var strError = ""
         var dictResults = Dictionary<Int,[Any?]>()
         
-        (dictResults,bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle ,AvgeConsumptionX100 ,ImagePath , AvgeKMxDeposit ,AvgeDistancePerLitre , DefaultTrip , VehicleID , TotalMoney , DateStart FROM Trips WHERE VehicleID = \(vehicleID)", forTypes: ["Int64","String","Double","Double","String","Double","Double","String","Double","Double","Bool","Int64","Double","Date"])
+        (dictResults,bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle ,AvgeConsumptionX100 ,ImagePath , AvgeKMxDeposit ,AvgeDistancePerLitre , DefaultTrip , VehicleID , TotalMoney , DateStart, FuelTankLevel FROM Trips WHERE VehicleID = \(vehicleID)", forTypes: ["Int64","String","Double","Double","String","Double","Double","String","Double","Double","Bool","Int64","Double","Date","Int64"])
         
         if(!bSuccess) {
             // Error occurred while calculating Vehicle average values
