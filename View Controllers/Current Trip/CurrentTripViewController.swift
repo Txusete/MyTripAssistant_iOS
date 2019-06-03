@@ -259,28 +259,43 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
             for i in 0 ..< petrolExpenses.count {
                 let expense = petrolExpenses[i]
                 
-                if(expense.Distance2Ignore > 0) {
-                    iValues2IgnoreRefuel = iValues2IgnoreRefuel + 1
-                    let distance = expense.OdometerEnd - expense.OdometerStart
-                    //let liters = expense.ExpenseValue / expense.PricexLiter
-//                    let theoreticalCons = (liters*100/distance)
-//                    let liters2Ignore = expense.Distance2Ignore * theoreticalCons / 100
-                    let historicalCons = self.getAvgeConsumptionForVehicleID(trip.VehicleID)
-                    
-                    if(historicalCons > 0){
-                        //avgeDistancexRefuel = avgeDistancexRefuel + (distance)
-                        if( i == 0 && trip.FuelTankLevel == 0) {
-                            //la primera despesa de petroli la ignorem ja que teniem el deposit buit al començar el viatge, sino ens donarà unes mitjes irreals
-                            iValues2Ignore = iValues2Ignore + 1
-                        } else {
-                            avgeConsx100 = avgeConsx100 + historicalCons
-                            avgeCons = avgeCons + (historicalCons / 100)
-                            avgeDistancexLiter = avgeDistancexLiter + ((distance-expense.Distance2Ignore)*(historicalCons / 100))
-                        }
-                    } else {
-                        iValues2Ignore = iValues2Ignore + 1
-                    }
-                } else {
+//                if(expense.Distance2Ignore > 0) {
+//                    iValues2IgnoreRefuel = iValues2IgnoreRefuel + 1
+//                    let distance = expense.OdometerEnd - expense.OdometerStart
+//                    var liters = expense.ExpenseValue / expense.PricexLiter
+////                    let theoreticalCons = (liters*100/distance)
+////                    let liters2Ignore = expense.Distance2Ignore * theoreticalCons / 100
+//                    let historicalCons = self.getAvgeConsumptionForVehicleID(trip.VehicleID)
+//
+//                    if(historicalCons > 0){
+//                        //avgeDistancexRefuel = avgeDistancexRefuel + (distance)
+//                        if( i == 0 && trip.FuelTankLevel == 0) {
+//                            //la primera despesa de petroli la ignorem ja que teniem el deposit buit al començar el viatge, sino ens donarà unes mitjes irreals
+//                            iValues2Ignore = iValues2Ignore + 1
+//
+//                        } else if( i == 0 && trip.FuelTankLevel == 1) {
+//                            //1/4 depòsit ple. La primera despesa de petroli la compensem, sino ens donarà unes mitjes irreals
+//                            liters = liters/4  //litres teòrics sense distància a ignorar
+//
+//                            liters = ((distance-expense.Distance2Ignore)*liters)/distance
+//
+//                        } else if( i == 0 && trip.FuelTankLevel == 2) {
+//                            //1/2 depòsit ple. La primera despesa de petroli la compensem, sino ens donarà unes mitjes irreals
+//                            liters = liters/2 //litres teòrics sense distància a ignorar
+//
+//                        } else if( i == 0 && trip.FuelTankLevel == 3) {
+//                            //3/4 depòsit ple. La primera despesa de petroli la compensem, sino ens donarà unes mitjes irreals
+//                            liters = liters*3/4 //litres teòrics sense distància a ignorar
+//
+//                        } else {
+//                            avgeConsx100 = avgeConsx100 + historicalCons
+//                            avgeCons = avgeCons + (historicalCons / 100)
+//                            avgeDistancexLiter = avgeDistancexLiter + ((distance-expense.Distance2Ignore)*(historicalCons / 100))
+//                        }
+//                    } else {
+//                        iValues2Ignore = iValues2Ignore + 1
+//                    }
+//                } else {
                     let distance = expense.OdometerEnd - expense.OdometerStart
                     var liters = expense.ExpenseValue / expense.PricexLiter
                     
@@ -291,19 +306,50 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
                     } else if( i == 0 && trip.FuelTankLevel == 1) {
                         //1/4 depòsit ple. La primera despesa de petroli la compensem, sino ens donarà unes mitjes irreals
                         liters = liters/4
+                        
+                        if(expense.Distance2Ignore > 0) {
+                            liters = ((distance-expense.Distance2Ignore)*liters)/distance
+                        }
+                        
+                        avgeDistancexRefuel = avgeDistancexRefuel + (distance-expense.Distance2Ignore)
+                        avgeConsx100 = avgeConsx100 + (liters*100/(distance-expense.Distance2Ignore))
+                        avgeCons = avgeCons + (liters/(distance-expense.Distance2Ignore))
+                        avgeDistancexLiter = avgeDistancexLiter + ((distance-expense.Distance2Ignore)/liters)
                     } else if( i == 0 && trip.FuelTankLevel == 2) {
                         //1/2 depòsit ple. La primera despesa de petroli la compensem, sino ens donarà unes mitjes irreals
                         liters = liters/2
+                        
+                        if(expense.Distance2Ignore > 0) {
+                            liters = ((distance-expense.Distance2Ignore)*liters)/distance
+                        }
+                        
+                        avgeDistancexRefuel = avgeDistancexRefuel + (distance-expense.Distance2Ignore)
+                        avgeConsx100 = avgeConsx100 + (liters*100/(distance-expense.Distance2Ignore))
+                        avgeCons = avgeCons + (liters/(distance-expense.Distance2Ignore))
+                        avgeDistancexLiter = avgeDistancexLiter + ((distance-expense.Distance2Ignore)/liters)
                     } else if( i == 0 && trip.FuelTankLevel == 3) {
                         //3/4 depòsit ple. La primera despesa de petroli la compensem, sino ens donarà unes mitjes irreals
                         liters = liters*3/4
+                        
+                        if(expense.Distance2Ignore > 0) {
+                            liters = ((distance-expense.Distance2Ignore)*liters)/distance
+                        }
+                        
+                        avgeDistancexRefuel = avgeDistancexRefuel + (distance-expense.Distance2Ignore)
+                        avgeConsx100 = avgeConsx100 + (liters*100/(distance-expense.Distance2Ignore))
+                        avgeCons = avgeCons + (liters/(distance-expense.Distance2Ignore))
+                        avgeDistancexLiter = avgeDistancexLiter + ((distance-expense.Distance2Ignore)/liters)
                     }  else {
-                        avgeDistancexRefuel = avgeDistancexRefuel + (distance)
-                        avgeConsx100 = avgeConsx100 + (liters*100/distance)
-                        avgeCons = avgeCons + (liters/distance)
-                        avgeDistancexLiter = avgeDistancexLiter + (distance/liters)
+                        if(expense.Distance2Ignore > 0) {
+                            liters = ((distance-expense.Distance2Ignore)*liters)/distance
+                        }
+                        
+                        avgeDistancexRefuel = avgeDistancexRefuel + (distance-expense.Distance2Ignore)
+                        avgeConsx100 = avgeConsx100 + (liters*100/(distance-expense.Distance2Ignore))
+                        avgeCons = avgeCons + (liters/(distance-expense.Distance2Ignore))
+                        avgeDistancexLiter = avgeDistancexLiter + ((distance-expense.Distance2Ignore)/liters)
                     }
-                }
+               // }
             }
             if(Double(petrolExpenses.count) - Double(iValues2Ignore) > 0) {
                 if(Double(petrolExpenses.count) - Double(iValues2IgnoreRefuel) > 0) {
