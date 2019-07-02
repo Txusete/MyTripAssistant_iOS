@@ -42,7 +42,7 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
         
         if(_iTripID2ImportExpenses != -1){
             //estem retornant de crear un trip per importar despeses copiades per airdrop
-            importExpensesIntoTripID(_iTripID2ImportExpenses)
+            importExpensesIntoTripID(_iTripID2ImportExpenses,andIsFullTrip: false)
         } else {
             checkImportedExpenses()
         }
@@ -84,7 +84,11 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
         
         let tripExpensesDataFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesData.zip")
         
+        let tripFullInfoDataDirectory = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripFullInfoData")
+        let tripFullInfoDataFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripFullInfoData.zip")
+        
         _ = Tools.deleteFileAtDocumentDirWithName(tripExpensesDataDirectory.lastPathComponent)
+        _ = Tools.deleteFileAtDocumentDirWithName(tripFullInfoDataDirectory.lastPathComponent)
         
         if(FileManager.default.fileExists(atPath: tripExpensesDataFile.path)){
             //hem trobat informació de despeses importades, preguntem si les volem importar a un viatge nou, a un d'existent o esborrar-les
@@ -150,6 +154,58 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
             
             self.present(ac, animated: true, completion: nil)
         }
+        
+        ///FULL TRIP TO IMPORT
+        
+        if(FileManager.default.fileExists(atPath: tripFullInfoDataFile.path)){
+            //hem trobat informació de un full viatge, creem un viatge nou i importem les despeses
+            //Despeses per importar - S'ha trobat un fitxer de despeses exportades d'un viatge complert, que desitja fer?
+            let ac = UIAlertController(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_questionExpenseToImport"), message:  Translations.sharedInstance.getPrompt4Key("MyTripsViewController_questionExpenseToImportFullTripDetail"), preferredStyle: .actionSheet)
+            
+            //Importar
+            let newTrip = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_importTrip"), style: .default, handler: { (alert) in
+                
+                self.unpackExportedExpensesFile(tripFullInfoDataFile)
+                let tripID = self.createTripFromInfoFile()
+                
+                if(tripID != -1) {
+                    self.importExpensesIntoTripID(tripID,andIsFullTrip: true)
+                }
+                
+            })
+            //Borrar archivo
+            let deleteFile = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_deleteExpensesFile"), style: .destructive, handler: { (alert) in
+                
+                var bsuccess=false
+                var strError=""
+                
+                (bsuccess,strError) = Tools.deleteFileAtDocumentDirWithName(tripFullInfoDataFile.lastPathComponent)
+                if(bsuccess){
+                    //File deleted
+                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_fileDeleted"),  style: .info)
+                    banner.show()
+                } else {
+                    //Error deleting file
+                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_errorfileDeleted"), subtitle: strError, style: .danger)
+                    banner.show()
+                }
+            })
+            
+            //Cancelar
+            let cancel = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Cancel"), style: .cancel) { (alert) in
+                
+            }
+            
+            ac.addAction(newTrip)
+            ac.addAction(deleteFile)
+            ac.addAction(cancel)
+            
+            ac.popoverPresentationController?.sourceView=self.view
+            ac.popoverPresentationController?.sourceRect = CGRect(x: self.view.bounds.midX,y: self.view.bounds.maxY, width: 0, height: 0)
+            ac.popoverPresentationController?.permittedArrowDirections=[]
+            
+            self.present(ac, animated: true, completion: nil)
+        }
     }
     
     func unpackExportedExpensesFile(_ filename:URL) {
@@ -164,8 +220,15 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
         }
     }
     
-    func importExpensesIntoTripID(_ tripID:Int) {
-        let dataFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesData/TripExpensesSummary.csv")
+    func importExpensesIntoTripID(_ tripID:Int, andIsFullTrip bFullTrip:Bool) {
+        var dataFile: URL
+        
+        if(bFullTrip){
+            dataFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripFullInfoData/TripExpensesSummary.csv")
+        } else {
+            dataFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesData/TripExpensesSummary.csv")
+        }
+        
         if(FileManager.default.fileExists(atPath: dataFile.path)) {
             do{
                 if let rows = try Tools.arrayFromContentsOfFileWithName(dataFile, andSeparator: "\n"){
@@ -177,7 +240,7 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
                             expense.TripID = tripID
                             expense.ExpenseType = Tools.toExpenseTypeFromString(rawData[0])
                             expense.ExpenseDescription = rawData[1]
-                            expense.ExpenseDate = Date().fromComponents(date: rawData[2])!
+                            expense.ExpenseDate = Date().fromCompos(date: rawData[2])!
                             expense.Comments = rawData[3]
                             expense.ExpenseImagePath = rawData[4]
                             expense.Location1 = rawData[5]
@@ -216,7 +279,14 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
                                 let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_errorInsertingRow"), subtitle: strError , style: .danger)
                                 banner.show()
                             } else {
-                                let originImageUrl = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesData/" + expense.ExpenseImagePath.replacingOccurrences(of: "Expenses/", with: ""))
+                                var originImageUrl: URL
+                                
+                                 if(bFullTrip){
+                                    originImageUrl = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripFullInfoData/" + expense.ExpenseImagePath.replacingOccurrences(of: "Expenses/", with: ""))
+                                 } else {
+                                    originImageUrl = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesData/" + expense.ExpenseImagePath.replacingOccurrences(of: "Expenses/", with: ""))
+                                }
+                                
                                 let destinationImageUrl = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expense.ExpenseImagePath)
                                 
                                 if(FileManager.default.fileExists(atPath: originImageUrl.path)) {
@@ -248,9 +318,100 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
             loadTrips()
             tableTrips.reloadData()
             _ = Tools.deleteFileAtDocumentDirWithName(dataFile.lastPathComponent)
-            _ = Tools.deleteFileAtDocumentDirWithName(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesData.zip").lastPathComponent)
+            if(bFullTrip){
+                _ = Tools.deleteFileAtDocumentDirWithName(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripFullInfoData.zip").lastPathComponent)
+            }else{
+                _ = Tools.deleteFileAtDocumentDirWithName(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripExpensesData.zip").lastPathComponent)
+            }
         }
         _iTripID2ImportExpenses = -1
+    }
+    
+    func createTripFromInfoFile() -> Int {
+        let dataFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripFullInfoData/TripGeneralInfo.txt")
+        if(FileManager.default.fileExists(atPath: dataFile.path)) {
+            do{
+                if let rows = try Tools.arrayFromContentsOfFileWithName(dataFile, andSeparator: "\n"){
+                    var tripID = -1
+                    var trip = Trip()
+                    trip.VehicleID = 0
+                    trip.DefaultTrip = false
+                    trip.FuelTankLevel = 3
+                    
+                    for row in rows {
+                        let rawData = row.components(separatedBy: " = ")
+                        if(rawData.count > 0) {
+                            switch(rawData[0].trimmingCharacters(in: CharacterSet.whitespacesAndNewlines) ){
+                            case "Name":
+                                tripID = Tools.tripExistWithName(rawData[1].trimmingCharacters(in: CharacterSet.whitespacesAndNewlines))
+                                if(tripID != -1) {
+                                    trip.TripName = rawData[1].trimmingCharacters(in: CharacterSet.whitespacesAndNewlines) + " " + Date().today2StringNoTime()
+                                } else {
+                                    trip.TripName = rawData[1].trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)
+                                }
+                            case "Description":
+                                trip.TripDescription = rawData[1].trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)
+                            case "Start Date":
+                                trip.TripStartDate = Date().fromCompos(date: rawData[1].trimmingCharacters(in: CharacterSet.whitespacesAndNewlines))!
+                            case "Odometer Start":
+                                trip.OdometerStart = Double(rawData[1].trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)) ?? 0
+                            case "Odometer End":
+                                trip.OdometerEnd = Double(rawData[1].trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)) ?? 0
+                            case "Image Name":
+                                trip.TripImagePath = rawData[1].trimmingCharacters(in: CharacterSet.whitespacesAndNewlines)
+                            default: break
+                            }
+                        }
+                    }
+
+                    var objects = [Any]()
+                    var strError = ""
+                    var bSuccess = false
+                    
+                    objects.append(trip.TripName)
+                    objects.append(trip.OdometerStart)
+                    objects.append(trip.OdometerEnd)
+                    objects.append(trip.TotalDistance)
+                    objects.append(trip.TripDescription)
+                    objects.append(trip.AvgeConsumption)
+                    objects.append(trip.AvgeConsumptionx100)
+                    objects.append(trip.TripImagePath)
+                    objects.append(trip.AvgeDistanceRefueling)
+                    objects.append(trip.AvgeDistancePerLitre)
+                    objects.append(trip.DefaultTrip)
+                    objects.append(trip.VehicleID)
+                    objects.append(trip.TotalMoney)
+                    objects.append(trip.TripStartDate)
+                    objects.append(trip.FuelTankLevel)
+                    
+                    (bSuccess,strError) = SQLiteWrapper.sharedInstance.insertRowInTable("Trips", withColumnNames: "TripName, OdometerStart, OdometerEnd, TotalDistance, TripDescription, AvgeConsumptionSingle, AvgeConsumptionX100, ImagePath, AvgeKMxDeposit, AvgeDistancePerLitre, DefaultTrip, VehicleID, TotalMoney, DateStart, FuelTankLevel", andValues: objects)
+                    
+                    if(!bSuccess) {
+                        Tools.alertPopUpWithMessage("\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_errorsavingtrip")) \(strError).", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
+                    }
+                    
+                    //copiem la imatge del trip
+                    let originImageUrl = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripFullInfoData/" + trip.TripImagePath.replacingOccurrences(of: "Trips/", with: ""))
+                    let destinationImageUrl = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(trip.TripImagePath)
+                    
+                    if(FileManager.default.fileExists(atPath: originImageUrl.path)) {
+                        do{
+                            try FileManager.default.moveItem(at: originImageUrl, to: destinationImageUrl)
+                        } catch let ohno as NSError{
+                            print("error moving image file to Trips. \(ohno.localizedDescription)")
+                        }
+                    }
+                    
+                    return Tools.tripExistWithName(trip.TripName)
+                }
+            }  catch let ohno as NSError{
+                //Error processing expenses data file
+                let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_errorProcesingExpensesFile"), subtitle: ohno.localizedDescription , style: .danger)
+                banner.show()
+            }
+        }
+        
+        return -1
     }
     
     @objc private func toggleEditing()
@@ -273,7 +434,7 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
         var strError = ""
         _dictTrips.removeAll()
         
-        (_dictTrips, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle ,AvgeConsumptionX100 ,ImagePath , AvgeKMxDeposit ,AvgeDistancePerLitre , DefaultTrip , VehicleID , TotalMoney , DateStart, FuelTankLevel FROM Trips ORDER BY DateStart DESC", forTypes: ["Int64","String","Double","Double","String","Double","Double","String","Double","Double","Bool","Int64","Double","Date","Int64"])
+        (_dictTrips, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripName, OdometerStart, OdometerEnd, TotalDistance, TripDescription, AvgeConsumptionSingle ,AvgeConsumptionX100 ,ImagePath , AvgeKMxDeposit ,AvgeDistancePerLitre , DefaultTrip , VehicleID , TotalMoney , DateStart, FuelTankLevel FROM Trips ORDER BY DateStart DESC", forTypes: ["Int64","String","Double","Double","Double","String","Double","Double","String","Double","Double","Bool","Int64","Double","Date","Int64"])
         
         if(!bSuccess) {
             //Error retrieving Trips
@@ -411,7 +572,7 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
             _bSelectTrip2ImportExpenses = false
             if let index = tableTrips.indexPathForSelectedRow?.row  {
                 if let trip =  Tools.decodeTripFromArray(self._dictTrips[index]!) {
-                    self.importExpensesIntoTripID(trip.ID)
+                    self.importExpensesIntoTripID(trip.ID,andIsFullTrip: false)
                 }
             }
             return false

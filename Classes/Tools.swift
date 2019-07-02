@@ -414,7 +414,7 @@ class Tools: NSObject
     }
     
     // MARK: ************* MY TRIP ASSISTANT RELATED FUNCTIONS **************
-    /// Donat un array que conté tots els camps de un Trip(_rowid_, TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle ,AvgeConsumptionX100 ,ImagePath , AvgeKMxDeposit ,AvgeDistancePerLitre , DefaultTrip , VehicleID , TotalMoney , DateStart, FuelTankLevel), el transformem a una struct Trip.
+    /// Donat un array que conté tots els camps de un Trip(_rowid_, TripName, OdometerStart, OdometerEnd, TotalDistance, TripDescription, AvgeConsumptionSingle ,AvgeConsumptionX100 ,ImagePath , AvgeKMxDeposit ,AvgeDistancePerLitre , DefaultTrip , VehicleID , TotalMoney , DateStart, FuelTankLevel), el transformem a una struct Trip.
     ///
     /// - Parameters:
     ///   - values: array amb el Trip a decodificar
@@ -423,7 +423,7 @@ class Tools: NSObject
         
         var decodedTrip: Trip = Trip()
         
-        if(values.count != 15){
+        if(values.count != 16){
             return nil
         }
         
@@ -443,55 +443,59 @@ class Tools: NSObject
             decodedTrip.OdometerStart = value
         }
         if let value = values[3] as? Double {
+            //OdometerEnd
+            decodedTrip.OdometerEnd = value
+        }
+        if let value = values[4] as? Double {
             //TotalDistance
             decodedTrip.TotalDistance = value
         }
-        if let value = values[4] as? String {
+        if let value = values[5] as? String {
             //TripDescription
             decodedTrip.TripDescription = value
         }
-        if let value = values[5] as? Double {
+        if let value = values[6] as? Double {
             //AvgeConsumptionSingle
             decodedTrip.AvgeConsumption = value
         }
         
-        if let value = values[6] as? Double {
+        if let value = values[7] as? Double {
             //AvgeConsumptionX100
             decodedTrip.AvgeConsumptionx100 = value
         }
-        if let value = values[7] as? String {
+        if let value = values[8] as? String {
             //Picture
             decodedTrip.TripImagePath = value
         }
         
-        if let value = values[8] as? Double {
+        if let value = values[9] as? Double {
             //AvgeKMxDeposit
             decodedTrip.AvgeDistanceRefueling = value
         }
         
-        if let value = values[9] as? Double {
+        if let value = values[10] as? Double {
             //AvgeDistancePerLitre
             decodedTrip.AvgeDistancePerLitre = value
         }
         
-        if let value = values[10] as? Bool {
+        if let value = values[11] as? Bool {
             //Default trip
             decodedTrip.DefaultTrip = value //== 0 ? false : true
         }
         
-        if let value = values[11] as? Int64 {
+        if let value = values[12] as? Int64 {
             //VehicleID
             decodedTrip.VehicleID = Int(value)
         }
-        if let value = values[12] as? Double {
+        if let value = values[13] as? Double {
             //TotalMoney
             decodedTrip.TotalMoney = value
         }
-        if let value = values[13] as? Date {
+        if let value = values[14] as? Date {
             //Date start
             decodedTrip.TripStartDate = value
         }
-        if let value = values[14] as? Int64 {
+        if let value = values[15] as? Int64 {
             //FuelTankLevel
             decodedTrip.FuelTankLevel = Int(value)
         }
@@ -673,7 +677,7 @@ class Tools: NSObject
         var bSuccess = false
         var dictTrip = Dictionary<Int,[Any?]>()
         
-        (dictTrip, bSuccess,_) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle ,AvgeConsumptionX100 ,ImagePath , AvgeKMxDeposit ,AvgeDistancePerLitre , DefaultTrip , VehicleID , TotalMoney , DateStart FROM Trips WHERE _rowid_=\(id)", forTypes: ["Int64","String","Double","Double","String","Double","Double","String","Double","Double","Bool","Int64","Double","Date"])
+        (dictTrip, bSuccess,_) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripName, OdometerStart, OdometerEnd, TotalDistance, TripDescription, AvgeConsumptionSingle ,AvgeConsumptionX100 ,ImagePath , AvgeKMxDeposit ,AvgeDistancePerLitre , DefaultTrip , VehicleID , TotalMoney , DateStart, FuelTankLevel FROM Trips WHERE _rowid_=\(id)", forTypes: ["Int64","String","Double","Double","Double","String","Double","Double","String","Double","Double","Bool","Int64","Double","Date","Int"])
         
         if(!bSuccess) {
             return nil
@@ -881,7 +885,6 @@ class Tools: NSObject
             if(dictExpenses.values.count == 1) {
                 return dictExpenses[0]![0] as! String
             }
-            
             var strCurrencys = ""
             for rawExpense in dictExpenses.values {
                 strCurrencys = strCurrencys + (rawExpense[0]! as! String) + "/"
@@ -891,5 +894,30 @@ class Tools: NSObject
             }
         }
         return Config.sharedInstance.currencySymbol
+    }
+    
+    /// Mirem si ja tenim un viatge amb el nom pasat com a paràmetre
+    ///
+    /// - Parameters:
+    ///   - tripName: Nom del Viatge del qual volem mirar si existeix
+    /// - Returns: Trip does not exist (-1), Trip exists (0 or >)
+    class func tripExistWithName(_ tripName:String) -> Int {
+        var bSuccess = false
+        var dictExpenses = Dictionary<Int,[Any?]>()
+        
+        (dictExpenses, bSuccess,_) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_ FROM Trips WHERE TripName = '\(tripName)'", forTypes: ["Int64"])
+        
+        if(bSuccess) {
+            if(dictExpenses.values.count > 0) {
+                for values in dictExpenses.values{
+                    if let id = values[0] as? Int64 {
+                        return Int(id)
+                    }
+                    break
+                }
+                return -1
+            }
+        }
+        return -1
     }
 }

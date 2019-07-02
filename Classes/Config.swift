@@ -115,7 +115,7 @@ class Config: NSObject
     func getVolumeUnit() -> String {
         switch self.volumeUnits {
         case .METRIC:
-            return "L"
+            return "l"
         case .IMPERIAL:
             return "gal"
         }
@@ -123,15 +123,15 @@ class Config: NSObject
     
     func getConsumptionUnits(forSingleUnit singleUnit:Bool) -> String {
         if(self.distanceUnits == .METRIC && self.volumeUnits == .METRIC) {
-            return  singleUnit ? "L/KM" : "L/100KM"
+            return  singleUnit ? "l/Km" : "l/100Km"
         } else if (self.distanceUnits == .METRIC && self.volumeUnits == .IMPERIAL) {
-            return  singleUnit ? "gal/KM" : "gal/100KM"
+            return  singleUnit ? "gal/KM" : "gal/100Km"
         } else if (self.distanceUnits == .IMPERIAL && self.volumeUnits == .IMPERIAL) {
             return  singleUnit ? "gal/mi" : "gal/100mi"
         } else if (self.distanceUnits == .IMPERIAL && self.volumeUnits == .METRIC) {
-            return  singleUnit ? "L/mi" : "L/100mi"
+            return  singleUnit ? "l/mi" : "l/100mi"
         } else {
-            return singleUnit ? "L/KM" : "L/100KM"
+            return singleUnit ? "l/Km" : "l/100Km"
         }
     }
     

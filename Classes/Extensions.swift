@@ -284,7 +284,7 @@ extension Date
     }
     
     ///We return a date set to the passed arguments (in the form or dd/MM/yyyy)
-    func fromComponents(date:String) -> Date? {
+    func fromCompos(date:String) -> Date? {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat =  "dd/MM/yyyy"
         return dateFormatter.date(from: date)

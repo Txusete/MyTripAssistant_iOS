@@ -15,6 +15,7 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
     var _currentTrip: Trip?
     var _imagePicker: UIImagePickerController!
     var _expenses = [Expense]()
+    var _fromCamera=true
 
     @IBOutlet var GoogleBannerView: GADBannerView!
     @IBOutlet var labelTripName: UILabel!
@@ -110,10 +111,12 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
         
         //Cámara
         let camera = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Camera"), style: .default, handler: { (alert) in
+            self._fromCamera=true
             self.openCamera()
         })
         //Galería
         let gallery = UIAlertAction(title: Translations.sharedInstance.getPrompt4Key("General_Gallery"), style: .default) { (alert) in
+            self._fromCamera=false
             self.openGallary()
         }
         //Cancel
@@ -142,10 +145,10 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
         labelVehicle.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_vehicle")
         labelOdometer.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_odometer start")
         labelTotalDistance.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_trip total distance")
-        labelAvgeConsumptionX100.text = "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_avge consumption"))  (\(Config.sharedInstance.getConsumptionUnits(forSingleUnit: false))):"
-        labelAvgeConsumptionSingle.text = "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_avge consumption"))  (\(Config.sharedInstance.getConsumptionUnits(forSingleUnit: true))):"
-        labelDistancexLiter.text = "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_avge distance"))  (\(Config.sharedInstance.getDistanceUnit())/\(Config.sharedInstance.getVolumeUnit())):"
-        labelDistancexRefueling.text = "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_avge distance x refueling"))  (\(Config.sharedInstance.getDistanceUnit())):"
+        labelAvgeConsumptionX100.text = "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_avge consumption")):"
+        labelAvgeConsumptionSingle.text = "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_avge consumption")):"
+        labelDistancexLiter.text = "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_avge distance")):"
+        labelDistancexRefueling.text = "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_avge distance x refueling")):"
         
         labelTotalSpent.text = Translations.sharedInstance.getPrompt4Key("General_Spent")
         labelPetrol.text = "- \(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_petrol")):"
@@ -234,11 +237,15 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
         }
         var updatedTrip = trip
         
-        updatedTrip.TotalDistance = (dMaxOdometer - dTotalDistanceToIgnore - trip.OdometerStart) > 0 ? (dMaxOdometer - dTotalDistanceToIgnore - trip.OdometerStart) : 0
+        if(trip.OdometerEnd < dMaxOdometer) {
+            updatedTrip.TotalDistance = (dMaxOdometer - dTotalDistanceToIgnore - trip.OdometerStart) > 0 ? (dMaxOdometer - dTotalDistanceToIgnore - trip.OdometerStart) : 0
+        } else {
+            updatedTrip.TotalDistance = (trip.OdometerEnd - trip.OdometerStart) > 0 ? (trip.OdometerEnd - trip.OdometerStart) : 0
+        }
         updatedTrip.TotalMoney = dTotalPetrol + dTotalOthers + dTotalFood + dTotalAccomodation + dTotalTolls + dTotalTransport
         
-        self.labelOdometerValue.text = "\((updatedTrip.OdometerStart*1000).rounded()/1000)"
-        self.labelTotalDistanceValue.text = "\((updatedTrip.TotalDistance*1000).rounded()/1000)"
+        self.labelOdometerValue.text = "\((updatedTrip.OdometerStart*1000).rounded()/1000) \(Config.sharedInstance.getDistanceUnit())"
+        self.labelTotalDistanceValue.text = "\((updatedTrip.TotalDistance*1000).rounded()/1000) \(Config.sharedInstance.getDistanceUnit())"
         self.labelTotalSpentValue.text = "\((updatedTrip.TotalMoney*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: trip.ID))"
         self.labelPetrolValue.text = "\((dTotalPetrol*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: trip.ID, andExpenseType: .PETROL))"
         self.labelTollsValue.text = "\((dTotalTolls*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: trip.ID, andExpenseType: .TOLLS))"
@@ -257,45 +264,7 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
             var iValues2IgnoreRefuel = 0
             
             for i in 0 ..< petrolExpenses.count {
-                let expense = petrolExpenses[i]
-                
-//                if(expense.Distance2Ignore > 0) {
-//                    iValues2IgnoreRefuel = iValues2IgnoreRefuel + 1
-//                    let distance = expense.OdometerEnd - expense.OdometerStart
-//                    var liters = expense.ExpenseValue / expense.PricexLiter
-////                    let theoreticalCons = (liters*100/distance)
-////                    let liters2Ignore = expense.Distance2Ignore * theoreticalCons / 100
-//                    let historicalCons = self.getAvgeConsumptionForVehicleID(trip.VehicleID)
-//
-//                    if(historicalCons > 0){
-//                        //avgeDistancexRefuel = avgeDistancexRefuel + (distance)
-//                        if( i == 0 && trip.FuelTankLevel == 0) {
-//                            //la primera despesa de petroli la ignorem ja que teniem el deposit buit al començar el viatge, sino ens donarà unes mitjes irreals
-//                            iValues2Ignore = iValues2Ignore + 1
-//
-//                        } else if( i == 0 && trip.FuelTankLevel == 1) {
-//                            //1/4 depòsit ple. La primera despesa de petroli la compensem, sino ens donarà unes mitjes irreals
-//                            liters = liters/4  //litres teòrics sense distància a ignorar
-//
-//                            liters = ((distance-expense.Distance2Ignore)*liters)/distance
-//
-//                        } else if( i == 0 && trip.FuelTankLevel == 2) {
-//                            //1/2 depòsit ple. La primera despesa de petroli la compensem, sino ens donarà unes mitjes irreals
-//                            liters = liters/2 //litres teòrics sense distància a ignorar
-//
-//                        } else if( i == 0 && trip.FuelTankLevel == 3) {
-//                            //3/4 depòsit ple. La primera despesa de petroli la compensem, sino ens donarà unes mitjes irreals
-//                            liters = liters*3/4 //litres teòrics sense distància a ignorar
-//
-//                        } else {
-//                            avgeConsx100 = avgeConsx100 + historicalCons
-//                            avgeCons = avgeCons + (historicalCons / 100)
-//                            avgeDistancexLiter = avgeDistancexLiter + ((distance-expense.Distance2Ignore)*(historicalCons / 100))
-//                        }
-//                    } else {
-//                        iValues2Ignore = iValues2Ignore + 1
-//                    }
-//                } else {
+                let expense = petrolExpenses[i]                
                     let distance = expense.OdometerEnd - expense.OdometerStart
                     var liters = expense.ExpenseValue / expense.PricexLiter
                     
@@ -364,10 +333,10 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
                 updatedTrip.AvgeDistancePerLitre = avgeDistancexLiter
                 updatedTrip.AvgeDistanceRefueling = avgeDistancexRefuel
                 
-                self.labelAvgeConsumptionX100Value.text = "\((updatedTrip.AvgeConsumptionx100*100).rounded()/100)"
-                self.labelAvgeConsumptionSingleValue.text = "\((updatedTrip.AvgeConsumption*100).rounded()/100)"
-                self.labelDistancexLiterValue.text = "\((updatedTrip.AvgeDistancePerLitre*100).rounded()/100)"
-                self.labelDistancexRefuelingValue.text = "\((updatedTrip.AvgeDistanceRefueling*100).rounded()/100)"
+                self.labelAvgeConsumptionX100Value.text = "\((updatedTrip.AvgeConsumptionx100*100).rounded()/100) (\(Config.sharedInstance.getConsumptionUnits(forSingleUnit: false)))"
+                self.labelAvgeConsumptionSingleValue.text = "\((updatedTrip.AvgeConsumption*100).rounded()/100)   (\(Config.sharedInstance.getConsumptionUnits(forSingleUnit: true)))"
+                self.labelDistancexLiterValue.text = "\((updatedTrip.AvgeDistancePerLitre*100).rounded()/100)   (\(Config.sharedInstance.getDistanceUnit())/\(Config.sharedInstance.getVolumeUnit()))"
+                self.labelDistancexRefuelingValue.text = "\((updatedTrip.AvgeDistanceRefueling*100).rounded()/100)   (\(Config.sharedInstance.getDistanceUnit()))"
                 calculateConsumesForVehicleID(updatedTrip.VehicleID)
             } else {
                 self.labelAvgeConsumptionX100Value.text = "NA"
@@ -539,6 +508,11 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
                //There was a problem saving the changes for this Trip, please try again.
                 Tools.alertPopUpWithMessage("\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_errorsavingchanges")) \(strError)", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)
             }
+            
+            //guardem la imatge a la library de l'iphone
+            if(self._fromCamera) {
+                UIImageWriteToSavedPhotosAlbum(self.imageTripPicture.image!, self,#selector(self.image(_:didFinishSavingWithError:contextInfo:)), nil)
+            }
         })
        
         //Cancel
@@ -555,6 +529,14 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
         self.present(ac, animated: true, completion: nil)
     }
     
+    @objc func image(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeRawPointer) {
+        if let error = error {
+            // we got back an error!
+            print("Error saving image to Photo library: \(error.localizedDescription)")
+        } else {
+           // showAlertWith(title: "Saved!", message: "Your image has been saved to your photos.")
+        }
+    }
     
     // MARK: - Navigation
 

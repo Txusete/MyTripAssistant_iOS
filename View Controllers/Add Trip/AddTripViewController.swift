@@ -38,6 +38,8 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
     @IBOutlet var labelVehicle2use: UILabel!
     @IBOutlet var labelFuelTankLevel: UILabel!
     @IBOutlet var segmentControlFuelTankLevel: UISegmentedControl!
+    @IBOutlet var labelOdometerEnd: UILabel!
+    @IBOutlet var textOdometerEnd: UITextField!
     
     
     override func viewDidLoad() {
@@ -77,6 +79,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                 //we are modifying / viewing an existing trip
                 self.textTripName.text=trip.TripName
                 self.textOdometerStart.text = "\((trip.OdometerStart*1000).rounded()/1000)" //String.localizedStringWithFormat("%.3f", vehicle.Odometer)
+                self.textOdometerEnd.text = "\((trip.OdometerEnd*1000).rounded()/1000)"
                 self.switchCurrentTrip.isOn = trip.DefaultTrip
                 self._startDate = trip.TripStartDate
                 self.labelDateValue.text = self._startDate.today2StringNoTime()
@@ -159,7 +162,8 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
         }
 
         labelTripName.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripname")
-        labelOdometer.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_odometer start") + ":"
+        labelOdometer.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_odometer start")
+        labelOdometerEnd.text = Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_odometer end")
         labelSetAsCurrentTrip.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_setascurrenttrip")
         labelStartDate.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_startDate")
         labelTripDescription.text = Translations.sharedInstance.getPrompt4Key("AddTripViewController_tripdescription")
@@ -184,7 +188,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
     {
         if(!_bModification)
         {
-            if(textTripName.text != "" || textOdometerStart.text != "" || textTripDescription.text != "" || _vehicleSelected != nil || segmentControlFuelTankLevel.selectedSegmentIndex != 1)
+            if(textTripName.text != "" || textOdometerStart.text != "" || textOdometerEnd.text != "" || textTripDescription.text != "" || _vehicleSelected != nil || segmentControlFuelTankLevel.selectedSegmentIndex != 1)
             {
                 return true
             }
@@ -198,7 +202,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
             //estàvem modificant / mirant un Trip
             if let trip = _trip2Modify
             {
-                if(trip.TripName == textTripName.text && "\((trip.OdometerStart*1000).rounded()/1000)" == textOdometerStart.text && trip.TripDescription == textTripDescription.text && trip.TripStartDate == _startDate && trip.DefaultTrip == switchCurrentTrip.isOn && trip.VehicleID == _vehicleSelected?.ID && trip.FuelTankLevel == segmentControlFuelTankLevel.selectedSegmentIndex)
+                if(trip.TripName == textTripName.text && "\((trip.OdometerStart*1000).rounded()/1000)" == textOdometerStart.text && "\((trip.OdometerEnd*1000).rounded()/1000)" == textOdometerEnd.text && trip.TripDescription == textTripDescription.text && trip.TripStartDate == _startDate && trip.DefaultTrip == switchCurrentTrip.isOn && trip.VehicleID == _vehicleSelected?.ID && trip.FuelTankLevel == segmentControlFuelTankLevel.selectedSegmentIndex)
                 {
                     return false
                 }
@@ -318,6 +322,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
             if _trip2Modify != nil
             {
                 _trip2Modify?.OdometerStart = Double(textOdometerStart.text!.replacingOccurrences(of: ",", with: ".").numbers != "" ? textOdometerStart.text!.replacingOccurrences(of: ",", with: ".").numbers : "0")!
+                _trip2Modify?.OdometerEnd = Double(textOdometerEnd.text!.replacingOccurrences(of: ",", with: ".").numbers != "" ? textOdometerEnd.text!.replacingOccurrences(of: ",", with: ".").numbers : "0")!
                 _trip2Modify?.TripName = textTripName.text!
                 _trip2Modify?.TripStartDate = _startDate
                 _trip2Modify?.TripDescription = self.textTripDescription.text!
@@ -330,6 +335,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                 var strError = ""
                 objects.append(_trip2Modify!.TripName)
                 objects.append(_trip2Modify!.OdometerStart)
+                objects.append(_trip2Modify!.OdometerEnd)
                 objects.append(_trip2Modify!.TripStartDate)
                 objects.append(_trip2Modify!.TripDescription)
                 objects.append(_trip2Modify!.VehicleID)
@@ -346,7 +352,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                     }
                 }
 
-                (bSuccess,strError) = SQLiteWrapper.sharedInstance.updateRowInTable("Trips", withColumnNames: ["TripName","OdometerStart","DateStart","TripDescription","VehicleID","DefaultTrip", "FuelTankLevel"], andValues: objects, withCondition: "_rowid_ = \(_trip2Modify!.ID)")
+                (bSuccess,strError) = SQLiteWrapper.sharedInstance.updateRowInTable("Trips", withColumnNames: ["TripName","OdometerStart","OdometerEnd","DateStart","TripDescription","VehicleID","DefaultTrip", "FuelTankLevel"], andValues: objects, withCondition: "_rowid_ = \(_trip2Modify!.ID)")
 
                 if(!bSuccess){
                     //There was a problem saving the changes for this Trip: \(strError). Please try again
@@ -361,6 +367,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
             
             trip.TripName = textTripName.text!
             trip.OdometerStart = Double(textOdometerStart.text!.replacingOccurrences(of: ",", with: ".").numbers != "" ? textOdometerStart.text!.replacingOccurrences(of: ",", with: ".").numbers : "0")!
+            trip.OdometerEnd = Double(textOdometerEnd.text!.replacingOccurrences(of: ",", with: ".").numbers != "" ? textOdometerEnd.text!.replacingOccurrences(of: ",", with: ".").numbers : "0")!
             trip.TripStartDate = _startDate
             trip.TripDescription = self.textTripDescription.text!
             trip.VehicleID = _vehicleSelected!.ID
@@ -378,6 +385,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
             
             objects.append(trip.TripName)
             objects.append(trip.OdometerStart)
+            objects.append(trip.OdometerEnd)
             objects.append(trip.TotalDistance)
             objects.append(trip.TripDescription)
             objects.append(trip.AvgeConsumption)
@@ -401,7 +409,7 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
                 }
             }
             
-            (bSuccess,strError) = SQLiteWrapper.sharedInstance.insertRowInTable("Trips", withColumnNames: "TripName, OdometerStart, TotalDistance, TripDescription, AvgeConsumptionSingle, AvgeConsumptionX100, ImagePath, AvgeKMxDeposit, AvgeDistancePerLitre, DefaultTrip, VehicleID, TotalMoney, DateStart, FuelTankLevel", andValues: objects)
+            (bSuccess,strError) = SQLiteWrapper.sharedInstance.insertRowInTable("Trips", withColumnNames: "TripName, OdometerStart, OdometerEnd, TotalDistance, TripDescription, AvgeConsumptionSingle, AvgeConsumptionX100, ImagePath, AvgeKMxDeposit, AvgeDistancePerLitre, DefaultTrip, VehicleID, TotalMoney, DateStart, FuelTankLevel", andValues: objects)
             
             if(!bSuccess) {
                 Tools.alertPopUpWithMessage("\(Translations.sharedInstance.getPrompt4Key("AddTripViewController_errorsavingtrip")) \(strError).", withTitle: "ERROR!", viewController: self, andYPosition: self.view.bounds.midY)

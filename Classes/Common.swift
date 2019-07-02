@@ -37,6 +37,7 @@ struct Trip {
     var AvgeConsumption = 0.0
     var AvgeDistancePerLitre = 0.0
     var OdometerStart = 0.0
+    var OdometerEnd = 0.0
     var AvgeDistanceRefueling = 0.0
     var DefaultTrip = false
     var TotalDistance = 0.0

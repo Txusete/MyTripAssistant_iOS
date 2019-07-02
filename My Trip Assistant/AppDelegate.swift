@@ -244,7 +244,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
     
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
-        if(url.isFileURL && url.absoluteString.hasSuffix("MyTrip")){
+        if(url.isFileURL && url.absoluteString.hasSuffix(".MyTrip") && url.absoluteString.contains("TripExpensesData")){
             print ("New airdropFile to process")
             
             var bSuccess=false
@@ -263,6 +263,25 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 print(ohno.localizedDescription)
             }
             return true
+        } else if(url.isFileURL && url.absoluteString.hasSuffix(".MyTrip") && url.absoluteString.contains("TripFullInfoData") ){
+            print ("New airdropFile to process")
+            
+            var bSuccess=false
+            var strError = ""
+            let renamedFile = Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent("TripFullInfoData.zip")
+            
+            (bSuccess,strError) = Tools.deleteFileAtDocumentDirWithName(renamedFile.lastPathComponent)
+            
+            if(!bSuccess){
+                print(strError)
+            }
+            
+            do{
+                _ = try FileManager.default.moveItem(at: url, to: renamedFile)
+            } catch let ohno as NSError{
+                print(ohno.localizedDescription)
+            }
+            return true
         }
         return false
     }
@@ -272,8 +291,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         var strError=""
         
         (_,strError) = SQLiteWrapper.sharedInstance.addColumn2ExistingTable("Trips", columnName: "FuelTankLevel", ofType: "Int", withDefaultValue: "1")
-        
         print("Alter table Fueltanklevel result: " + strError)
+        
+        (_,strError) = SQLiteWrapper.sharedInstance.addColumn2ExistingTable("Trips", columnName: "OdometerEnd", ofType: "Double", withDefaultValue: "0")
+        print("Alter table OdometerEnd result: " + strError)
         
     }
     func applicationWillResignActive(_ application: UIApplication) {
