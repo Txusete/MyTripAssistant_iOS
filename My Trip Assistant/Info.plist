@@ -40,7 +40,7 @@
 	<key>CFBundleShortVersionString</key>
 	<string>1.1.6</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-2234749939542398~7208011532</string>
 	<key>LSRequiresIPhoneOS</key>
