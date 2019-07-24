@@ -35,7 +35,8 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        let exportButton: UIBarButtonItem = UIBarButtonItem.init(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_exportExpenses"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.exportButtonClicked(_:)))
+//        let exportButton: UIBarButtonItem = UIBarButtonItem.init(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_exportExpenses"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.exportButtonClicked(_:)))
+        let exportButton: UIBarButtonItem = UIBarButtonItem.init(image: #imageLiteral(resourceName: "MenuIcon_Send.png"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.exportButtonClicked(_:)))
         
         self.navigationItem.rightBarButtonItem = exportButton
     }
@@ -73,7 +74,8 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
     {
         let storyBoard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
         let vc = storyBoard.instantiateViewController(withIdentifier: "sceneExportMethods") as! ExportMethodsTableViewController
-        vc._vcExpenses = self
+        //vc._vcExpenses = self
+        vc._currentTrip = self._currentTrip
         navigationController?.pushViewController(vc, animated: true)
     }
     // MARK: ************** Load Prompts  ********************

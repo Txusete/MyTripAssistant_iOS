@@ -48,6 +48,7 @@
 		8824B937228C62AA0031B242 /* MapView_Traffic@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B934228C62AA0031B242 /* MapView_Traffic@2x.png */; };
 		8840DD7022E88A4D009CF6A0 /* MenuIcon_Send.png in Resources */ = {isa = PBXBuildFile; fileRef = 8840DD6E22E88A4D009CF6A0 /* MenuIcon_Send.png */; };
 		8840DD7122E88A4D009CF6A0 /* MenuIcon_Edit.png in Resources */ = {isa = PBXBuildFile; fileRef = 8840DD6F22E88A4D009CF6A0 /* MenuIcon_Edit.png */; };
+		8840DD7322E893F1009CF6A0 /* MenuIcon_Save.png in Resources */ = {isa = PBXBuildFile; fileRef = 8840DD7222E893F1009CF6A0 /* MenuIcon_Save.png */; };
 		885E636A2246124900348B8C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885E63692246124900348B8C /* AppDelegate.swift */; };
 		885E636F2246124900348B8C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 885E636D2246124900348B8C /* Main.storyboard */; };
 		885E63712246124B00348B8C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 885E63702246124B00348B8C /* Assets.xcassets */; };
@@ -140,6 +141,7 @@
 		8824B934228C62AA0031B242 /* MapView_Traffic@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_Traffic@2x.png"; path = "../MapView_Traffic@2x.png"; sourceTree = "<group>"; };
 		8840DD6E22E88A4D009CF6A0 /* MenuIcon_Send.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MenuIcon_Send.png; sourceTree = "<group>"; };
 		8840DD6F22E88A4D009CF6A0 /* MenuIcon_Edit.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MenuIcon_Edit.png; sourceTree = "<group>"; };
+		8840DD7222E893F1009CF6A0 /* MenuIcon_Save.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MenuIcon_Save.png; sourceTree = "<group>"; };
 		885E63662246124900348B8C /* My Trip Assistant.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "My Trip Assistant.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		885E63692246124900348B8C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		885E636E2246124900348B8C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
@@ -324,9 +326,10 @@
 			children = (
 				8824B913228C5E140031B242 /* MapBar */,
 				886D9CC92280526D00244919 /* Settings */,
-				886D9CBC228018A000244919 /* MainMenu_Settings2.png */,
 				8840DD6F22E88A4D009CF6A0 /* MenuIcon_Edit.png */,
+				8840DD7222E893F1009CF6A0 /* MenuIcon_Save.png */,
 				8840DD6E22E88A4D009CF6A0 /* MenuIcon_Send.png */,
+				886D9CBC228018A000244919 /* MainMenu_Settings2.png */,
 				886D9CBA2280177C00244919 /* MainMenu_Settings.jpg */,
 				88F83D1B226606AC001D7A53 /* appIcon2_1024.png */,
 				88239C2422646F080028CA4F /* MapPins */,
@@ -509,6 +512,7 @@
 				8824B92C228C5E4C0031B242 /* MapView_Default.png in Resources */,
 				886D9CED22840C0300244919 /* InfoPlist.strings in Resources */,
 				8824B936228C62AA0031B242 /* MapView_Traffic@3x.png in Resources */,
+				8840DD7322E893F1009CF6A0 /* MenuIcon_Save.png in Resources */,
 				8816C89822565B8D0044B155 /* DefaultImageTrip1.jpg in Resources */,
 				88239C2F226486070028CA4F /* MapPin_Accomodation_32.png in Resources */,
 				885E638722478CE800348B8C /* MainMenu_Vehicles2.jpg in Resources */,

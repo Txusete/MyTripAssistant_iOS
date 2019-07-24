@@ -196,9 +196,10 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
     @objc func shareButtonClicked(_ sender: AnyObject){
         let storyBoard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
         let vc = storyBoard.instantiateViewController(withIdentifier: "sceneExportMethods") as! ExportMethodsTableViewController
-        vc._tripSingleExpense = self._currentTrip
+        vc._currentTrip = self._currentTrip
         vc._bExportTrip = true
         vc._bSingleExpense = false
+        vc._viewMode = 2
         
         let backItem = UIBarButtonItem()
         backItem.title = Translations.sharedInstance.getPrompt4Key("General_Back") //"Back"
@@ -514,7 +515,7 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
            
             self.imageTripPicture.image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage
             
-            self._currentTrip?.TripImagePath = "Trips/\(self._currentTrip?.TripName ?? "trip")\(Date().day())\(Date().hour())\(Date().minute())\(Date().second()).jpg"
+            self._currentTrip?.TripImagePath = "Trips/\(self._currentTrip?.TripName.replacingOccurrences(of: "/", with: "").replacingOccurrences(of: "?", with: "").replacingOccurrences(of: "*", with: "*").replacingOccurrences(of: "\\", with: "").replacingOccurrences(of: "\"", with: "") ?? "trip")\(Date().day())\(Date().hour())\(Date().minute())\(Date().second()).jpg"
             Tools.saveImageToLocalPath((self._currentTrip?.TripImagePath)!, withImage: self.imageTripPicture.image!, andCompressionFactor: 0, andResizeWithWidth: -1)
             
             //UPDATEJEM BD

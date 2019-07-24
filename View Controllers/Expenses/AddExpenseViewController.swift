@@ -49,15 +49,22 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
     @IBOutlet var labelSpent: UILabel!
     @IBOutlet var labelComments: UILabel!
     @IBOutlet var buttonCurrencySymbol: UIButton!
-    @IBOutlet var buttonExportExpense: UIButton!
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        let saveButton: UIBarButtonItem = UIBarButtonItem.init(title: Translations.sharedInstance.getPrompt4Key("General_Save"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.saveButtonClicked(_:)))
+//        let saveButton: UIBarButtonItem = UIBarButtonItem.init(title: Translations.sharedInstance.getPrompt4Key("General_Save"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.saveButtonClicked(_:)))
         
-        self.navigationItem.rightBarButtonItem = saveButton
-        
+        if(!_bModification){
+            let saveButton: UIBarButtonItem = UIBarButtonItem.init(image: #imageLiteral(resourceName: "MenuIcon_Save.png"),style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.saveButtonClicked(_:)))
+
+            self.navigationItem.rightBarButtonItem = saveButton
+        } else {
+            let shareButton: UIBarButtonItem = UIBarButtonItem.init(image: #imageLiteral(resourceName: "MenuIcon_Send.png"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.exportButtonClicked(_:)))
+            let saveButton: UIBarButtonItem = UIBarButtonItem.init(image: #imageLiteral(resourceName: "MenuIcon_Save.png"),style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.saveButtonClicked(_:)))
+            
+            self.navigationItem.rightBarButtonItems = [shareButton, saveButton]
+        }
         _imagePicker =  UIImagePickerController()
         _imagePicker.delegate = self
         _imagePicker.sourceType = .photoLibrary
@@ -130,7 +137,6 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         
         self.labelExpenseDate.text = _selectedDate.today2StringNoTime()
         self.buttonCurrencySymbol.setTitle(_selectedCurrency, for: .normal)
-        self.buttonExportExpense.isEnabled = _bModification
         
         Config.sharedInstance.locationManager.delegate = self
     }
@@ -391,8 +397,6 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         labelComments.text = Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_comments")
         buttonDetectLocation1.setTitle(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_detectlocation"), for: .normal)
         buttonDetectLocation2.setTitle(Translations.sharedInstance.getPrompt4Key("AddExpenseViewController_detectlocation"), for: .normal)
-        buttonExportExpense.setTitle(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_exportExpenses"), for: .normal)
-       
     }
     // MARK: *************** Calculations **************
     func loadGoogleAddBanner()
@@ -731,6 +735,21 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         textField.resignFirstResponder()
         return true
     }
+    
+    @objc func exportButtonClicked(_ sender: AnyObject){
+        let storyBoard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
+        let vc = storyBoard.instantiateViewController(withIdentifier: "sceneExportMethods") as! ExportMethodsTableViewController
+        vc._bSingleExpense = true
+        vc._currentTrip = self._currentTrip
+        vc._expense2Export = self._expense2Modif
+        vc._viewMode = 1
+        
+        let backItem = UIBarButtonItem()
+        backItem.title = Translations.sharedInstance.getPrompt4Key("General_Back") //"Back"
+        navigationItem.backBarButtonItem = backItem // This will show in the next view controller being pushed
+        self.navigationController?.navigationBar.topItem?.backBarButtonItem = backItem // This will show in the next view controller being pushed
+        navigationController?.pushViewController(vc, animated: true)
+    }
     // MARK: **************** LocationManager Delegate **********
     func LocationManagerFinishedLoadingData(reason: DELEGATE_REASON, withObject a_item: Any?) {
         switch reason {
@@ -814,14 +833,14 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
                     vc._dateCaller = .NEW_EXPENSE
                 }
             }
-        } else if(segue.identifier == "segueShowExportMethod") {
-            if let vc = segue.destination as? ExportMethodsTableViewController {
-                
-                vc._bSingleExpense=true
-                vc._tripSingleExpense=self._currentTrip
-                vc._expense2Export = self._expense2Modif
-            }
-        }
+        } //else if(segue.identifier == "segueShowExportMethod") {
+//            if let vc = segue.destination as? ExportMethodsTableViewController {
+//
+//                vc._bSingleExpense=true
+//                vc._currentTrip=self._currentTrip
+//                vc._expense2Export = self._expense2Modif
+//            }
+//        }
     }
     
 

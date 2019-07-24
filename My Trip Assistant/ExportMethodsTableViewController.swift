@@ -13,17 +13,23 @@ import Zip
 
 class ExportMethodsTableViewController: UITableViewController,MFMailComposeViewControllerDelegate {
 
-    var _vcExpenses: ExpensesViewController?
+    //var _vcExpenses: ExpensesViewController?
     var _reportFile2Delete=""
     var _bSingleExpense = false
     var _expense2Export: Expense?
-    var _tripSingleExpense: Trip?
+    var _currentTrip: Trip?
     var _bExportTrip=false
+    /// 0 = mostrem totes les opcions, 1 = Només Despesses enabled, 2 = Només Viatge enabled
+    var _viewMode = 0
     
     @IBOutlet var labelEmail: UILabel!
     @IBOutlet var labelAirdrop: UILabel!
     @IBOutlet var labelEmailViatge: UILabel!
     @IBOutlet var labelAirdropViatge: UILabel!
+    @IBOutlet var cellExpensexEmail: UIView!
+    @IBOutlet var cellExpensexAirDrop: UIView!
+    @IBOutlet var cellTripxEmail: UIView!
+    @IBOutlet var cellTripxAirDrop: UIView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -39,6 +45,14 @@ class ExportMethodsTableViewController: UITableViewController,MFMailComposeViewC
         super.viewWillAppear(animated)
         
         loadPrompts()
+        
+        if(_viewMode == 1) {
+            cellTripxEmail.alpha = 0.3
+            cellTripxAirDrop.alpha = 0.3
+        } else if(_viewMode == 2) {
+            cellExpensexEmail.alpha = 0.3
+            cellExpensexAirDrop.alpha = 0.3
+        }
     }
 
     // MARK: ************** Load Prompts  ********************
@@ -78,7 +92,7 @@ class ExportMethodsTableViewController: UITableViewController,MFMailComposeViewC
             
             if(_bSingleExpense){
                 if let expense = _expense2Export {
-                    if let trip = _tripSingleExpense {
+                    if let trip = _currentTrip {
                         //Gasto del Viaje
                         mailComposer.setSubject("\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportSubjectSingleExpense")) - \(trip.TripName) \(trip.TripStartDate.today2StringNoTime())")
                         
@@ -113,7 +127,7 @@ class ExportMethodsTableViewController: UITableViewController,MFMailComposeViewC
                     }
                 }
             } else {
-                if let trip = _vcExpenses?._currentTrip {
+                if let trip = _currentTrip {
                     //Set the subject and message of the email
                     //Trip Expenses Summary
                 mailComposer.setSubject("\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportSubject")) - \(trip.TripName) \(trip.TripStartDate.today2StringNoTime())")
@@ -167,7 +181,7 @@ class ExportMethodsTableViewController: UITableViewController,MFMailComposeViewC
             mailComposer.mailComposeDelegate = self
             
             
-                if let trip = _vcExpenses?._currentTrip {
+                if let trip = _currentTrip {
                     //Set the subject and message of the email
                     //Trip Expenses Summary
                     mailComposer.setSubject("\(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_reportSubject")) - \(trip.TripName) \(trip.TripStartDate.today2StringNoTime())")
@@ -221,49 +235,81 @@ class ExportMethodsTableViewController: UITableViewController,MFMailComposeViewC
             //tipo gasto \t fecha \t nombre \t valor \t Moneda \t lugar/desde \t hasta \t pricexl \t odometer \t km2ignore \t comentarios
             var writeString = Translations.sharedInstance.getPrompt4Key("ExpensesViewController_exportExpensesHeader") + "\n"
             
-            if let expenses = _vcExpenses {
-                for expens in expenses._petrolExpenses {
+            var expenses = [Expense]()
+            (_,expenses,_) = Tools.getExpensesForTripWithID(_currentTrip!.ID)
+            
+            for expens in expenses {
+                switch expens.ExpenseType{
+                case .PETROL:
                     writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
-                    
-                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
-                }
-                for expens in expenses._tollExpenses {
+                case .TOLLS:
                     writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
-                    
-                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
-                }
-                for expens in expenses._accomodationExpenses {
+                case .ACCOMODATION:
                     writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
-                    
-                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
-                }
-                for expens in expenses._transportExpenses {
+                case .TRANSPORT:
                     writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
-                    
-                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
-                }
-                for expens in expenses._foodExpenses {
+                case .FOOD:
                     writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
-                    
-                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
-                }
-                for expens in expenses._otherExpenses {
+                case .OTHERS:
                     writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
-                    
-                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
                 }
                 
-                do
-                {
-                    try writeString.write(to: filename, atomically: false, encoding: String.Encoding.utf8)
-                }
-                catch let ohNo as NSError
-                {
-                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
-                    banner.show()
-                    throw ohNo
-                }
+                addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
             }
+            
+            do {
+                try writeString.write(to: filename, atomically: false, encoding: String.Encoding.utf8)
+            }
+            catch let ohNo as NSError
+            {
+                let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
+                banner.show()
+                throw ohNo
+            }
+
+//            if let expenses = _vcExpenses {
+//                for expens in expenses._petrolExpenses {
+//                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerEnd)\t\(expens.Distance2Ignore)\t\(expens.Comments)\n"
+//
+//                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
+//                }
+//                for expens in expenses._tollExpenses {
+//                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+//
+//                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
+//                }
+//                for expens in expenses._accomodationExpenses {
+//                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+//
+//                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
+//                }
+//                for expens in expenses._transportExpenses {
+//                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+//
+//                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
+//                }
+//                for expens in expenses._foodExpenses {
+//                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+//
+//                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
+//                }
+//                for expens in expenses._otherExpenses {
+//                    writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.ExpenseDescription)\t\(expens.ExpenseValue)\t\(expens.CurrencyUsed)\t\(expens.Location1)\t\(expens.Location2)\t\t\t\t\(expens.Comments)\n"
+//
+//                    addImage2EmailComposer(mailComposer, andImagePath: expens.ExpenseImagePath)
+//                }
+//
+//                do
+//                {
+//                    try writeString.write(to: filename, atomically: false, encoding: String.Encoding.utf8)
+//                }
+//                catch let ohNo as NSError
+//                {
+//                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
+//                    banner.show()
+//                    throw ohNo
+//                }
+//            }
         }
         catch let error as NSError
         {
@@ -340,7 +386,7 @@ class ExportMethodsTableViewController: UITableViewController,MFMailComposeViewC
     func createDefaultTripInfoFile(Filename filename: URL){
         var writeString = ""
         
-        if let trip = _vcExpenses?._currentTrip {
+        if let trip = _currentTrip {
             //Name =
             //Description =
             //Start Date =
@@ -439,66 +485,101 @@ class ExportMethodsTableViewController: UITableViewController,MFMailComposeViewC
                 }
             } else {
                 //volem enviar totes les despeses i imatges d'un determinat viatge
-                if let expenses = _vcExpenses {
-                    for expens in expenses._petrolExpenses {
+                var expenses = [Expense]()
+                (_,expenses,_) = Tools.getExpensesForTripWithID(_currentTrip!.ID)
+                
+                for expens in expenses {
+                    switch expens.ExpenseType{
+                    case .PETROL:
                         writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
-                       
-                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
-                            if(Tools.checkIfFileExistsAtDocumentsPath(expens.ExpenseImagePath)){
-                        urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
-                            }
-                        }
-                    }
-                    for expens in expenses._tollExpenses {
-                       writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
-                        
-                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
-                            if(Tools.checkIfFileExistsAtDocumentsPath(expens.ExpenseImagePath)){
-                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
-                            }
-                        }
-                    }
-                    for expens in expenses._accomodationExpenses {
-                       writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
-                        
-                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
-                            if(Tools.checkIfFileExistsAtDocumentsPath(expens.ExpenseImagePath)){
-                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
-                            }
-                        }
-                    }
-                    for expens in expenses._transportExpenses {
+                    case .TOLLS:
                         writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
-                        
-                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
-                            if(Tools.checkIfFileExistsAtDocumentsPath(expens.ExpenseImagePath)){
-                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
-                            }
-                        }
-                    }
-                    for expens in expenses._foodExpenses {
+                    case .ACCOMODATION:
                         writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
-                        
-                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
-                            if(Tools.checkIfFileExistsAtDocumentsPath(expens.ExpenseImagePath)){
-                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
-                            }
-                        }
-                    }
-                    for expens in expenses._otherExpenses {
+                    case .TRANSPORT:
                         writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
-                        
-                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
-                            if(Tools.checkIfFileExistsAtDocumentsPath(expens.ExpenseImagePath)){
-                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
-                            }
+                    case .FOOD:
+                        writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+                    case .OTHERS:
+                        writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+                    }
+                    
+                    if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+                        if(Tools.checkIfFileExistsAtDocumentsPath(expens.ExpenseImagePath)){
+                    urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
                         }
                     }
                 }
                 
+                do {
+                    try writeString.write(to: filename, atomically: false, encoding: String.Encoding.utf8)
+                }
+                catch let ohNo as NSError
+                {
+                    let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("ExpensesViewController_errorsavingExpenseReport"), subtitle: ohNo.localizedDescription , style: .warning)
+                    banner.show()
+                    throw ohNo
+                }
+//                if let expenses = _vcExpenses {
+//                    for expens in expenses._petrolExpenses {
+//                        writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+//
+//                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+//                            if(Tools.checkIfFileExistsAtDocumentsPath(expens.ExpenseImagePath)){
+//                        urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+//                            }
+//                        }
+//                    }
+//                    for expens in expenses._tollExpenses {
+//                       writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+//
+//                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+//                            if(Tools.checkIfFileExistsAtDocumentsPath(expens.ExpenseImagePath)){
+//                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+//                            }
+//                        }
+//                    }
+//                    for expens in expenses._accomodationExpenses {
+//                       writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+//
+//                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+//                            if(Tools.checkIfFileExistsAtDocumentsPath(expens.ExpenseImagePath)){
+//                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+//                            }
+//                        }
+//                    }
+//                    for expens in expenses._transportExpenses {
+//                        writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+//
+//                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+//                            if(Tools.checkIfFileExistsAtDocumentsPath(expens.ExpenseImagePath)){
+//                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+//                            }
+//                        }
+//                    }
+//                    for expens in expenses._foodExpenses {
+//                        writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+//
+//                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+//                            if(Tools.checkIfFileExistsAtDocumentsPath(expens.ExpenseImagePath)){
+//                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+//                            }
+//                        }
+//                    }
+//                    for expens in expenses._otherExpenses {
+//                        writeString += "\(Tools.toStringLocalizedFromExpenseType(expens.ExpenseType))\t\(expens.ExpenseDescription)\t\(expens.ExpenseDate.today2StringNoTime())\t\(expens.Comments)\t\(expens.ExpenseImagePath)\t\(expens.Location1)\t\(expens.Location2)\t\(expens.PricexLiter)\t\(expens.OdometerStart)\t\(expens.OdometerEnd)\t\(expens.ExpenseValue)\t\(expens.Distance2Ignore)\t\(expens.CurrencyUsed)\n"
+//
+//                        if(expens.ExpenseImagePath != "Expenses/DefaultExpense.jpg") {
+//                            if(Tools.checkIfFileExistsAtDocumentsPath(expens.ExpenseImagePath)){
+//                            urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(expens.ExpenseImagePath))
+//                            }
+//                        }
+//                    }
+//                }
+//
                 if(_bExportTrip) {
                     //we also add the picture of the trip
-                    if let trip = _vcExpenses?._currentTrip {
+                    if let trip = _currentTrip {
                         if((trip.TripImagePath != "DefaultImageTrip1.jpg") && (trip.TripImagePath != "")) {
                             if(Tools.checkIfFileExistsAtDocumentsPath(trip.TripImagePath)){
                             urlPaths.append(Tools.pathURLWithDirectoryType(.documentDirectory).appendingPathComponent(trip.TripImagePath))
@@ -539,22 +620,26 @@ class ExportMethodsTableViewController: UITableViewController,MFMailComposeViewC
         
         if(indexPath.section == 0) {
             //expenses
-            if(indexPath.row == 0) {
-                //email
-                exportByEmail()
-            } else if(indexPath.row == 1) {
-                sendByAirdrop()
-                //airdrop
+            if(_viewMode != 2) {
+                if(indexPath.row == 0) {
+                    //email
+                    exportByEmail()
+                } else if(indexPath.row == 1) {
+                    sendByAirdrop()
+                    //airdrop
+                }
             }
         } else {
             //trip
-            _bExportTrip = true
-            if(indexPath.row == 0) {
-                //email
-                exportTripByEmail()
-            } else if(indexPath.row == 1) {
-                sendTripByAirdrop()
-                //airdrop
+            if(_viewMode != 1) {
+                _bExportTrip = true
+                if(indexPath.row == 0) {
+                    //email
+                    exportTripByEmail()
+                } else if(indexPath.row == 1) {
+                    sendTripByAirdrop()
+                    //airdrop
+                }
             }
         }
     }

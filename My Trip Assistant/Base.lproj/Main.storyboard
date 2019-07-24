@@ -1250,6 +1250,7 @@
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oPt-bu-1Q2">
                                 <rect key="frame" x="10" y="69" width="50" height="33"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="tintColor" red="1" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <state key="normal" title="Delete"/>
                                 <connections>
                                     <action selector="buttonDelete_Clicked:" destination="iow-6A-KBQ" eventType="touchUpInside" id="Pi1-mP-f6w"/>
@@ -1711,7 +1712,7 @@
                                 <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                             </textView>
                             <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="248" verticalCompressionResistancePriority="748" image="DefaultImageExpense1.jpeg" translatesAutoresizingMaskIntoConstraints="NO" id="GxV-FE-bkf">
-                                <rect key="frame" x="10" y="488" width="355" height="99"/>
+                                <rect key="frame" x="10" y="488" width="355" height="124"/>
                                 <gestureRecognizers/>
                                 <connections>
                                     <outletCollection property="gestureRecognizers" destination="Wsb-J0-nRH" appends="YES" id="oPZ-cW-2P5"/>
@@ -1730,13 +1731,6 @@
                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
                                 <textInputTraits key="textInputTraits" keyboardType="numbersAndPunctuation"/>
                             </textField>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="P0x-df-4g3">
-                                <rect key="frame" x="165" y="582" width="45" height="30"/>
-                                <state key="normal" title="Export"/>
-                                <connections>
-                                    <segue destination="h6K-h3-U73" kind="show" identifier="segueShowExportMethod" id="Ts5-jN-KVq"/>
-                                </connections>
-                            </button>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
@@ -1752,7 +1746,6 @@
                             <constraint firstItem="Sgm-wt-RNf" firstAttribute="top" secondItem="jZM-b8-Nc7" secondAttribute="bottom" constant="15" id="56d-S0-FOk"/>
                             <constraint firstItem="GlQ-oV-bYv" firstAttribute="centerY" secondItem="E7z-9N-OzY" secondAttribute="centerY" id="5hH-bR-kPX"/>
                             <constraint firstItem="xBd-CV-DOM" firstAttribute="trailing" secondItem="5OO-IZ-dYl" secondAttribute="trailing" constant="10" id="7Ao-N4-MjA"/>
-                            <constraint firstItem="GxV-FE-bkf" firstAttribute="bottom" secondItem="P0x-df-4g3" secondAttribute="top" constant="5" id="7Ih-Zx-2Gh"/>
                             <constraint firstItem="byS-t8-HvF" firstAttribute="top" secondItem="C3W-PQ-ghu" secondAttribute="bottom" constant="15" id="8ep-aT-Ohw"/>
                             <constraint firstItem="Sgm-wt-RNf" firstAttribute="centerY" secondItem="pI6-H9-LQZ" secondAttribute="centerY" id="BZL-kC-z55"/>
                             <constraint firstItem="1Fg-ra-04p" firstAttribute="centerY" secondItem="SpJ-bc-6Gd" secondAttribute="centerY" id="D7e-om-Oq7"/>
@@ -1773,9 +1766,9 @@
                             <constraint firstItem="C3W-PQ-ghu" firstAttribute="leading" secondItem="Sgm-wt-RNf" secondAttribute="leading" id="ZGA-J9-Xfo"/>
                             <constraint firstItem="7BC-4Q-WlC" firstAttribute="leading" secondItem="zcO-M6-ORw" secondAttribute="leading" id="Zs1-YL-umt"/>
                             <constraint firstItem="0Un-aB-j2B" firstAttribute="leading" secondItem="zcO-M6-ORw" secondAttribute="leading" id="aKG-CU-MOL"/>
-                            <constraint firstItem="P0x-df-4g3" firstAttribute="centerX" secondItem="H4W-IL-WG7" secondAttribute="centerX" id="abY-QO-mON"/>
                             <constraint firstItem="kwp-c7-Mfi" firstAttribute="centerY" secondItem="byS-t8-HvF" secondAttribute="centerY" id="avX-W1-jfw"/>
                             <constraint firstItem="cPA-Ri-lSh" firstAttribute="leading" secondItem="Sgm-wt-RNf" secondAttribute="leading" id="bBs-RM-eyt"/>
+                            <constraint firstItem="jo7-un-h4a" firstAttribute="top" secondItem="GxV-FE-bkf" secondAttribute="bottom" constant="5" id="bij-w6-UH7"/>
                             <constraint firstItem="SpJ-bc-6Gd" firstAttribute="top" secondItem="5OO-IZ-dYl" secondAttribute="bottom" constant="15" id="bnT-7y-Hug"/>
                             <constraint firstItem="vVy-5h-vfW" firstAttribute="leading" secondItem="H4W-IL-WG7" secondAttribute="leading" constant="5" id="cHI-QF-GMr"/>
                             <constraint firstItem="JPD-tJ-H1O" firstAttribute="leading" secondItem="zcO-M6-ORw" secondAttribute="leading" id="cQ0-zE-d1f"/>
@@ -1791,7 +1784,6 @@
                             <constraint firstItem="jo7-un-h4a" firstAttribute="bottom" secondItem="xBd-CV-DOM" secondAttribute="bottom" id="kF8-uc-5pd"/>
                             <constraint firstItem="C3W-PQ-ghu" firstAttribute="trailing" secondItem="jZM-b8-Nc7" secondAttribute="trailing" id="kLF-hZ-fD5"/>
                             <constraint firstItem="QHX-dX-afh" firstAttribute="leading" secondItem="G0K-5I-Laf" secondAttribute="trailing" constant="10" id="kVl-b0-OR6"/>
-                            <constraint firstItem="jo7-un-h4a" firstAttribute="top" secondItem="P0x-df-4g3" secondAttribute="bottom" constant="5" id="lP9-ZY-IEG"/>
                             <constraint firstItem="GlQ-oV-bYv" firstAttribute="trailing" secondItem="Sgm-wt-RNf" secondAttribute="trailing" id="mGB-St-xep"/>
                             <constraint firstItem="cPA-Ri-lSh" firstAttribute="trailing" secondItem="jZM-b8-Nc7" secondAttribute="trailing" id="nGY-50-3Gx"/>
                             <constraint firstItem="Sgm-wt-RNf" firstAttribute="trailing" secondItem="jZM-b8-Nc7" secondAttribute="trailing" id="qn3-PV-pdc"/>
@@ -1814,7 +1806,6 @@
                         <outlet property="buttonCurrencySymbol" destination="GlQ-oV-bYv" id="6IN-m3-axO"/>
                         <outlet property="buttonDetectLocation1" destination="QHX-dX-afh" id="Vmy-Sj-83n"/>
                         <outlet property="buttonDetectLocation2" destination="aHt-7p-vUz" id="mbD-nZ-4hF"/>
-                        <outlet property="buttonExportExpense" destination="P0x-df-4g3" id="ONd-xu-rNm"/>
                         <outlet property="imageExpensePicture" destination="GxV-FE-bkf" id="tWq-7J-FEk"/>
                         <outlet property="labelComments" destination="7BC-4Q-WlC" id="53Z-zJ-tR3"/>
                         <outlet property="labelDescription" destination="zcO-M6-ORw" id="dM2-mw-JJS"/>
@@ -1949,6 +1940,7 @@
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5m2-ny-vc4">
                                 <rect key="frame" x="10" y="69" width="50" height="33"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="tintColor" red="1" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <state key="normal" title="Delete"/>
                                 <connections>
                                     <action selector="buttonDelete_Clicked:" destination="Uba-Yg-RRH" eventType="touchUpInside" id="ZTw-i4-94O"/>
@@ -2082,6 +2074,7 @@
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lAO-6O-fhc">
                                 <rect key="frame" x="10" y="69" width="50" height="33"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="tintColor" red="1" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <state key="normal" title="Delete"/>
                                 <connections>
                                     <action selector="buttonDelete_Clicked:" destination="tbx-5b-OgG" eventType="touchUpInside" id="1lx-P9-Hau"/>
@@ -2276,6 +2269,10 @@
                     </tableView>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
                     <connections>
+                        <outlet property="cellExpensexAirDrop" destination="9zr-Se-GaF" id="J0S-c6-BA5"/>
+                        <outlet property="cellExpensexEmail" destination="tx8-lx-3uH" id="CWo-rY-Gu3"/>
+                        <outlet property="cellTripxAirDrop" destination="61g-x9-iF9" id="fqe-9T-3Qe"/>
+                        <outlet property="cellTripxEmail" destination="hEp-lB-GOp" id="IRM-sx-2Ds"/>
                         <outlet property="labelAirdrop" destination="oG6-Z5-mXq" id="SsR-eG-0q5"/>
                         <outlet property="labelAirdropViatge" destination="QrS-yf-aZY" id="FoW-Ad-LEI"/>
                         <outlet property="labelEmail" destination="AzJ-hX-w9X" id="5Xe-T2-B3F"/>
@@ -2637,8 +2634,8 @@
     </resources>
     <inferredMetricsTieBreakers>
         <segue reference="KSE-5S-Cyp"/>
-        <segue reference="SMX-F9-5hN"/>
-        <segue reference="Yep-77-oPy"/>
+        <segue reference="Ygx-ZZ-24Y"/>
+        <segue reference="zc6-gd-ihq"/>
         <segue reference="JVE-6W-ilU"/>
     </inferredMetricsTieBreakers>
 </document>

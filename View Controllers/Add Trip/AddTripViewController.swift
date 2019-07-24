@@ -48,8 +48,8 @@ class AddTripViewController: UIViewController,UINavigationControllerDelegate,UIT
         textOdometerStart.delegate = self
         textTripName.delegate = self
         
-        let saveButton: UIBarButtonItem = UIBarButtonItem.init(title: Translations.sharedInstance.getPrompt4Key("General_Save"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.saveButtonClicked(_:)))
-        
+        //let saveButton: UIBarButtonItem = UIBarButtonItem.init(title: Translations.sharedInstance.getPrompt4Key("General_Save"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.saveButtonClicked(_:)))
+        let saveButton: UIBarButtonItem = UIBarButtonItem.init(image: #imageLiteral(resourceName: "MenuIcon_Save.png"),style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.saveButtonClicked(_:)))
         self.navigationItem.rightBarButtonItem = saveButton
     }
     
