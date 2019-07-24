@@ -689,6 +689,34 @@ class Tools: NSObject
             }
         }
     }
+    /// Recuperem totes les despeses d'un Viatge
+    ///
+    /// - Parameter id: ID del Viatge del qual recuperar les despeses
+    /// - Returns: Tupla amb el resultat de la funció (True -> no hi ha hagut cap error, Array de despeses del Viatge, String amb el possible error en cas de que n'hi hagi hagut algun)
+    class func getExpensesForTripWithID(_ id: Int) -> (Bool,[Expense],String) {
+        var bSuccess = false
+        var strError = ""
+        var dictExpenses = Dictionary<Int,[Any?]>()
+        var expenses = [Expense]()
+        
+        (dictExpenses, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore, CurrencyUsed FROM Expenses WHERE TripID = \(id) ORDER BY ExpenseDate ASC", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double","String"])
+        
+        if(!bSuccess) {
+            //Error occurred while retrieving Expenses
+            print("Error recuperant despeses: " + strError)
+            expenses.removeAll()
+            return (false,expenses,strError)
+        } else {
+            for rawExpense in dictExpenses.values {
+                if let expense = Tools.decodeExpenseFromArray(rawExpense) {
+                    expenses.append(expense)
+                }
+            }
+        }
+        
+        return (true,expenses,"")
+    }
+    
     /// Retornem el ID de l'ultim viatge introduït a la BBDD
     ///
     /// - Parameter id: ID del Vehicle a cercar

@@ -46,6 +46,8 @@
 		8824B935228C62AA0031B242 /* MapView_Traffic.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B932228C62A90031B242 /* MapView_Traffic.png */; };
 		8824B936228C62AA0031B242 /* MapView_Traffic@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B933228C62A90031B242 /* MapView_Traffic@3x.png */; };
 		8824B937228C62AA0031B242 /* MapView_Traffic@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8824B934228C62AA0031B242 /* MapView_Traffic@2x.png */; };
+		8840DD7022E88A4D009CF6A0 /* MenuIcon_Send.png in Resources */ = {isa = PBXBuildFile; fileRef = 8840DD6E22E88A4D009CF6A0 /* MenuIcon_Send.png */; };
+		8840DD7122E88A4D009CF6A0 /* MenuIcon_Edit.png in Resources */ = {isa = PBXBuildFile; fileRef = 8840DD6F22E88A4D009CF6A0 /* MenuIcon_Edit.png */; };
 		885E636A2246124900348B8C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885E63692246124900348B8C /* AppDelegate.swift */; };
 		885E636F2246124900348B8C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 885E636D2246124900348B8C /* Main.storyboard */; };
 		885E63712246124B00348B8C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 885E63702246124B00348B8C /* Assets.xcassets */; };
@@ -136,6 +138,8 @@
 		8824B932228C62A90031B242 /* MapView_Traffic.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = MapView_Traffic.png; path = ../MapView_Traffic.png; sourceTree = "<group>"; };
 		8824B933228C62A90031B242 /* MapView_Traffic@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_Traffic@3x.png"; path = "../MapView_Traffic@3x.png"; sourceTree = "<group>"; };
 		8824B934228C62AA0031B242 /* MapView_Traffic@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MapView_Traffic@2x.png"; path = "../MapView_Traffic@2x.png"; sourceTree = "<group>"; };
+		8840DD6E22E88A4D009CF6A0 /* MenuIcon_Send.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MenuIcon_Send.png; sourceTree = "<group>"; };
+		8840DD6F22E88A4D009CF6A0 /* MenuIcon_Edit.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MenuIcon_Edit.png; sourceTree = "<group>"; };
 		885E63662246124900348B8C /* My Trip Assistant.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "My Trip Assistant.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		885E63692246124900348B8C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		885E636E2246124900348B8C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
@@ -254,7 +258,7 @@
 			path = MapPins;
 			sourceTree = "<group>";
 		};
-		8824B913228C5E140031B242 /* New Group */ = {
+		8824B913228C5E140031B242 /* MapBar */ = {
 			isa = PBXGroup;
 			children = (
 				8824B932228C62A90031B242 /* MapView_Traffic.png */,
@@ -276,7 +280,7 @@
 				8824B919228C5E490031B242 /* MapView_User@2x.png */,
 				8824B91B228C5E4A0031B242 /* MapView_User@3x.png */,
 			);
-			path = "New Group";
+			path = MapBar;
 			sourceTree = "<group>";
 		};
 		885E635D2246124900348B8C = {
@@ -318,9 +322,11 @@
 		885E637B224622F900348B8C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				8824B913228C5E140031B242 /* New Group */,
+				8824B913228C5E140031B242 /* MapBar */,
 				886D9CC92280526D00244919 /* Settings */,
 				886D9CBC228018A000244919 /* MainMenu_Settings2.png */,
+				8840DD6F22E88A4D009CF6A0 /* MenuIcon_Edit.png */,
+				8840DD6E22E88A4D009CF6A0 /* MenuIcon_Send.png */,
 				886D9CBA2280177C00244919 /* MainMenu_Settings.jpg */,
 				88F83D1B226606AC001D7A53 /* appIcon2_1024.png */,
 				88239C2422646F080028CA4F /* MapPins */,
@@ -518,6 +524,7 @@
 				88239C2822647B870028CA4F /* MapPin_Petrol_32.png in Resources */,
 				886D9CBD228018A000244919 /* MainMenu_Settings2.png in Resources */,
 				8824B92E228C5E4C0031B242 /* MapView_Hybrid@2x.png in Resources */,
+				8840DD7122E88A4D009CF6A0 /* MenuIcon_Edit.png in Resources */,
 				88A7AE152254AC9400D9F5A5 /* DefaultVehiclePlane.jpg in Resources */,
 				885E63712246124B00348B8C /* Assets.xcassets in Resources */,
 				8824B92B228C5E4C0031B242 /* MapView_Default@3x.png in Resources */,
@@ -548,6 +555,7 @@
 				8824B8F1228B08FA0031B242 /* ShareExpensesByAirdrop.png in Resources */,
 				88A12DF62251F6DE001F7DB6 /* DefaultImageVehicle.jpg in Resources */,
 				886D9CD12280528A00244919 /* Settings_Language.png in Resources */,
+				8840DD7022E88A4D009CF6A0 /* MenuIcon_Send.png in Resources */,
 				8824B8EF228B08880031B242 /* ShareExpensesByEmail.png in Resources */,
 				8824B92D228C5E4C0031B242 /* MapView_Route.png in Resources */,
 				88A421C522579D6A001B21A7 /* DefaultImageExpense1.jpeg in Resources */,

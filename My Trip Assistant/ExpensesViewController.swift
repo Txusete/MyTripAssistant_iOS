@@ -114,7 +114,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
     func loadExpensesForTrip(_ trip:Trip) {
         var bSuccess = false
         var strError = ""
-        var dictExpenses = Dictionary<Int,[Any?]>()
+        var expenses = [Expense]()
         _foodExpenses.removeAll()
         _tollExpenses.removeAll()
         _otherExpenses.removeAll()
@@ -130,40 +130,38 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         var dTotalDistanceToIgnore = 0.0
         var dMaxOdometer = 0.0
         
-        (dictExpenses, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore, CurrencyUsed FROM Expenses WHERE TripID = \(trip.ID) ORDER BY ExpenseDate ASC", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double","String"])
+        (bSuccess,expenses, strError) = Tools.getExpensesForTripWithID(trip.ID)
         
         if(!bSuccess) {
             //Error occurred while retrieving Expenses
             let banner = NotificationBanner(title: Translations.sharedInstance.getPrompt4Key("MyTripsViewController_error retrieving expenses"), subtitle: strError , style: .warning)
             banner.show()
         } else {
-            for rawExpense in dictExpenses.values {
-                if let expense = Tools.decodeExpenseFromArray(rawExpense) {
-                    switch expense.ExpenseType{
-                    case .ACCOMODATION:
-                        _dTotalAccomodation = _dTotalAccomodation + expense.ExpenseValue
-                        _accomodationExpenses.append(expense)
-                    case .FOOD:
-                        _dTotalFood = _dTotalFood + expense.ExpenseValue
-                        _foodExpenses.append(expense)
-                    case .OTHERS:
-                        _dTotalOthers = _dTotalOthers + expense.ExpenseValue
-                        _otherExpenses.append(expense)
-                    case .PETROL:
-                        _dTotalPetrol = _dTotalPetrol + expense.ExpenseValue
-                        _petrolExpenses.append(expense)
-                        if(dMaxOdometer < expense.OdometerEnd) {
-                            dMaxOdometer = expense.OdometerEnd
-                        }
-                        dTotalDistanceToIgnore = dTotalDistanceToIgnore + expense.Distance2Ignore
-                    case .TOLLS:
-                        _dTotalTolls = _dTotalTolls + expense.ExpenseValue
-                        _tollExpenses.append(expense)
-                    case .TRANSPORT:
-                        _dTotalTransport = _dTotalTransport + expense.ExpenseValue
-                        _transportExpenses.append(expense)
+            for expense in expenses {
+                switch expense.ExpenseType{
+                case .ACCOMODATION:
+                    _dTotalAccomodation = _dTotalAccomodation + expense.ExpenseValue
+                    _accomodationExpenses.append(expense)
+                case .FOOD:
+                    _dTotalFood = _dTotalFood + expense.ExpenseValue
+                    _foodExpenses.append(expense)
+                case .OTHERS:
+                    _dTotalOthers = _dTotalOthers + expense.ExpenseValue
+                    _otherExpenses.append(expense)
+                case .PETROL:
+                    _dTotalPetrol = _dTotalPetrol + expense.ExpenseValue
+                    _petrolExpenses.append(expense)
+                    if(dMaxOdometer < expense.OdometerEnd) {
+                        dMaxOdometer = expense.OdometerEnd
                     }
-                }
+                    dTotalDistanceToIgnore = dTotalDistanceToIgnore + expense.Distance2Ignore
+                case .TOLLS:
+                    _dTotalTolls = _dTotalTolls + expense.ExpenseValue
+                    _tollExpenses.append(expense)
+                case .TRANSPORT:
+                    _dTotalTransport = _dTotalTransport + expense.ExpenseValue
+                    _transportExpenses.append(expense)
+                }                
             }
             
             _petrolExpenses.sort(by: Tools.sorterForExpenseByDateAsc)

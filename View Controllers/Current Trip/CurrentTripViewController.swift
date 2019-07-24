@@ -57,9 +57,16 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        let editButton: UIBarButtonItem = UIBarButtonItem.init(title: Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_edit trip"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.editButtonClicked(_:)))
+//        let editButton: UIBarButtonItem = UIBarButtonItem.init(title: Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_edit trip"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.editButtonClicked(_:)))
+//
+//        self.navigationItem.rightBarButtonItem = editButton
 
-        self.navigationItem.rightBarButtonItem = editButton
+        let editButton: UIBarButtonItem = UIBarButtonItem.init(image: #imageLiteral(resourceName: "MenuIcon_Edit.png"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.editButtonClicked(_:)))
+        let shareButton: UIBarButtonItem = UIBarButtonItem.init(image: #imageLiteral(resourceName: "MenuIcon_Send.png"), style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.shareButtonClicked(_:)))
+        
+        self.navigationItem.rightBarButtonItems = [shareButton, editButton]
+
+        
         
         _imagePicker =  UIImagePickerController()
         _imagePicker.delegate = self
@@ -178,6 +185,20 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
         vc._trip2Modify = self._currentTrip
         vc._bModification = true
         vc._vcCurrentTrip = self
+        
+        let backItem = UIBarButtonItem()
+        backItem.title = Translations.sharedInstance.getPrompt4Key("General_Back") //"Back"
+        navigationItem.backBarButtonItem = backItem // This will show in the next view controller being pushed
+        self.navigationController?.navigationBar.topItem?.backBarButtonItem = backItem // This will show in the next view controller being pushed
+        navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    @objc func shareButtonClicked(_ sender: AnyObject){
+        let storyBoard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
+        let vc = storyBoard.instantiateViewController(withIdentifier: "sceneExportMethods") as! ExportMethodsTableViewController
+        vc._tripSingleExpense = self._currentTrip
+        vc._bExportTrip = true
+        vc._bSingleExpense = false
         
         let backItem = UIBarButtonItem()
         backItem.title = Translations.sharedInstance.getPrompt4Key("General_Back") //"Back"

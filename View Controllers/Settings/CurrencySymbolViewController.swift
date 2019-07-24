@@ -147,7 +147,7 @@ class CurrencySymbolViewController: UIViewController,UIPickerViewDelegate,UIPick
                             vc._expense2Modif = self._expense2Modify
                         }
                     }
-                    self.navigationController?.popViewController(animated: true)
+                    //self.navigationController?.popViewController(animated: true)
                 } else {
                     //from config screen
                     Config.sharedInstance.countryCode = _astrLocales[row]
@@ -172,7 +172,7 @@ class CurrencySymbolViewController: UIViewController,UIPickerViewDelegate,UIPick
                             vc._expense2Modif = self._expense2Modify
                         }
                     }
-                    self.navigationController?.popViewController(animated: true)
+                   // self.navigationController?.popViewController(animated: true)
                 } else {
                     //from config screen
                     //Config.sharedInstance.countryCode = _commonCurrencies[row]
