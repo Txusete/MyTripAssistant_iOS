@@ -717,6 +717,68 @@ class Tools: NSObject
         return (true,expenses,"")
     }
     
+    /// Recuperem les diferent dates de les despeses d'un Viatge (ignorem la hora)
+    ///
+    /// - Parameter id: ID del Viatge del qual recuperar les dates
+    /// - Returns: Tupla amb el resultat de la funció (True -> no hi ha hagut cap error, Array de despeses del Viatge, String amb el possible error en cas de que n'hi hagi hagut algun)
+    class func getDatesForExpensesForTripWithID(_ id: Int) -> (Bool,[Date],String) {
+        var bSuccess = false
+        var strError = ""
+        var dictExpenses = Dictionary<Int,[Any?]>()
+        var dates = [Date]()
+        
+        (dictExpenses, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT DISTINCT SUBSTR(ExpenseDate,0,10) FROM Expenses WHERE TripID = \(id) ORDER BY ExpenseDate ASC", forTypes: ["String"])
+        
+        if(!bSuccess) {
+            //Error occurred while retrieving Expenses
+            print("Error recuperant despeses: " + strError)
+            dates.removeAll()
+            return (false,dates,strError)
+        } else {
+            let date = Date()
+            for rawExpense in dictExpenses.values {
+                for value in rawExpense {
+                    if let val = value as? String {                                                
+                        if let dat = date.fromCompos2(date: val){
+                            dates.append(dat)
+                        }
+                    }
+                }
+            }
+        }
+        
+        return (true,dates.sorted(),"")
+    }
+    
+    /// Recuperem les diferent despeses per un viatge i una data concreta (ignorem la hora)
+    ///
+    /// - Parameter id: ID del Viatge del qual recuperar les dates
+    /// - Returns: Tupla amb el resultat de la funció (True -> no hi ha hagut cap error, Array de despeses del Viatge, String amb el possible error en cas de que n'hi hagi hagut algun)
+    class func getExpensesForTripWithID(_ id: Int, andDate date:String) -> (Bool,[Expense],String) {
+        var bSuccess = false
+        var strError = ""
+        var dictExpenses = Dictionary<Int,[Any?]>()
+        var expenses = [Expense]()
+        
+        (dictExpenses, bSuccess,strError) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT _rowid_, TripID, ExpenseType, ExpenseDescription, ExpenseDate, Comments, ImagePath, Location1, Location2, PricexLiter, OdometerStart, OdometerEnd, Value, Distance2Ignore, CurrencyUsed FROM Expenses WHERE TripID = \(id) AND ExpenseDate LIKE '\(date)%' ORDER BY ExpenseDate ASC", forTypes: ["Int64","Int","String","String","Date","String","String","String","String","Double","Double","Double","Double","Double","String"])
+        
+        if(!bSuccess) {
+            //Error occurred while retrieving Expenses
+            print("Error recuperant despeses: " + strError)
+            expenses.removeAll()
+            return (false,expenses,strError)
+        } else {
+            for rawExpense in dictExpenses.values {
+                if let expense = Tools.decodeExpenseFromArray(rawExpense) {
+                    expenses.append(expense)
+                }
+            }
+        }
+        
+        return (true,expenses,"")
+    }
+    
+    
     /// Retornem el ID de l'ultim viatge introduït a la BBDD
     ///
     /// - Parameter id: ID del Vehicle a cercar
@@ -869,7 +931,7 @@ class Tools: NSObject
     }
     class func sorterForExpenseByDateAsc(this:Expense, that:Expense) -> Bool
     {
-        return this.ExpenseDate < that.ExpenseDate
+        return this.ExpenseDate < that.ExpenseDate 
     }
     
     /// Retornem un string que conté totes les possibles monedes utilitzades per un determinat trip y ExpenseType separat per "/". Per exemple €/$
@@ -898,6 +960,34 @@ class Tools: NSObject
         }
         return Config.sharedInstance.currencySymbol
     }
+    
+    /// Retornem un string que conté totes les possibles monedes utilitzades per un determinat trip y data (ignorant la hora) separat per "/". Per exemple €/$
+    ///
+    /// - Parameters:
+    ///   - tripID: Id del Viatge del qual buscarem les differents Monedes
+    ///   - date: Data de les despeses de les quals cercar les differents monedes (forma yyyy-MM-dd)
+    /// - Returns: String amb les monedes utilitzades
+    class func getCurrencySymbolsUsedForTrip(tripID:Int, andDate date:String) -> String {
+        var bSuccess = false
+        var dictExpenses = Dictionary<Int,[Any?]>()
+        
+        (dictExpenses, bSuccess,_) = SQLiteWrapper.sharedInstance.searchWithQuery("SELECT Distinct(CurrencyUsed) FROM Expenses WHERE TripID = \(tripID) AND ExpenseDate LIKE '\(date)%'", forTypes: ["String"])
+        
+        if(bSuccess) {
+            if(dictExpenses.values.count == 1) {
+                return dictExpenses[0]![0] as! String
+            }
+            var strCurrencys = ""
+            for rawExpense in dictExpenses.values {
+                strCurrencys = strCurrencys + (rawExpense[0]! as! String) + "/"
+            }
+            if(strCurrencys.count > 0) {
+                return strCurrencys.subStringFromStartPosition(0, lenght: strCurrencys.count-1)
+            }
+        }
+        return Config.sharedInstance.currencySymbol
+    }
+    
     /// Retornem un string que conté totes les possibles monedes utilitzades per un determinat trip separat per "/". Per exemple €/$
     ///
     /// - Parameters:

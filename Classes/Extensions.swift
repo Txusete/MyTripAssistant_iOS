@@ -282,11 +282,22 @@ extension Date
     {
         return String(format: "%02d/%02d/%04d", self.day(),self.month(),self.year())
     }
+    ///We print the date in the format yyyy-MM-dd
+    func today2StringNoTime2() -> String
+    {
+        return String(format: "%04d-%02d-%02d", self.year(),self.month(),self.day())
+    }
     
     ///We return a date set to the passed arguments (in the form or dd/MM/yyyy)
     func fromCompos(date:String) -> Date? {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat =  "dd/MM/yyyy"
+        return dateFormatter.date(from: date)
+    }
+    ///We return a date set to the passed arguments (in the form or yyyy-MM-dd)
+    func fromCompos2(date:String) -> Date? {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat =  "yyyy-MM-dd"
         return dateFormatter.date(from: date)
     }
 }

@@ -49,6 +49,7 @@
 		8840DD7022E88A4D009CF6A0 /* MenuIcon_Send.png in Resources */ = {isa = PBXBuildFile; fileRef = 8840DD6E22E88A4D009CF6A0 /* MenuIcon_Send.png */; };
 		8840DD7122E88A4D009CF6A0 /* MenuIcon_Edit.png in Resources */ = {isa = PBXBuildFile; fileRef = 8840DD6F22E88A4D009CF6A0 /* MenuIcon_Edit.png */; };
 		8840DD7322E893F1009CF6A0 /* MenuIcon_Save.png in Resources */ = {isa = PBXBuildFile; fileRef = 8840DD7222E893F1009CF6A0 /* MenuIcon_Save.png */; };
+		8840DD7522E9F6F6009CF6A0 /* Settings_Date.png in Resources */ = {isa = PBXBuildFile; fileRef = 8840DD7422E9F6F6009CF6A0 /* Settings_Date.png */; };
 		885E636A2246124900348B8C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 885E63692246124900348B8C /* AppDelegate.swift */; };
 		885E636F2246124900348B8C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 885E636D2246124900348B8C /* Main.storyboard */; };
 		885E63712246124B00348B8C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 885E63702246124B00348B8C /* Assets.xcassets */; };
@@ -142,6 +143,7 @@
 		8840DD6E22E88A4D009CF6A0 /* MenuIcon_Send.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MenuIcon_Send.png; sourceTree = "<group>"; };
 		8840DD6F22E88A4D009CF6A0 /* MenuIcon_Edit.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MenuIcon_Edit.png; sourceTree = "<group>"; };
 		8840DD7222E893F1009CF6A0 /* MenuIcon_Save.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MenuIcon_Save.png; sourceTree = "<group>"; };
+		8840DD7422E9F6F6009CF6A0 /* Settings_Date.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Settings_Date.png; sourceTree = "<group>"; };
 		885E63662246124900348B8C /* My Trip Assistant.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "My Trip Assistant.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		885E63692246124900348B8C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		885E636E2246124900348B8C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
@@ -399,6 +401,7 @@
 				886D9CCA2280528900244919 /* Settings_Distance.png */,
 				886D9CCD2280528900244919 /* Settings_Language.png */,
 				886D9CCB2280528900244919 /* Settings_Volume.png */,
+				8840DD7422E9F6F6009CF6A0 /* Settings_Date.png */,
 				886D9CCC2280528900244919 /* SettingsMenu_CurrencySymbol.png */,
 			);
 			path = Settings;
@@ -538,6 +541,7 @@
 				8813F890227B2FCB0023AD5C /* MapPin_User_32.png in Resources */,
 				88A421C122578DFA001B21A7 /* ExpenseBackground.jpg in Resources */,
 				8824B927228C5E4C0031B242 /* MapView_Route@2x.png in Resources */,
+				8840DD7522E9F6F6009CF6A0 /* Settings_Date.png in Resources */,
 				88A7AE182254BC8F00D9F5A5 /* DefaultVehicleNo.png in Resources */,
 				886D9CF522840EB800244919 /* LaunchScreen_en.storyboard in Resources */,
 				886D9CF922840EE700244919 /* LaunchScreen_ca.storyboard in Resources */,

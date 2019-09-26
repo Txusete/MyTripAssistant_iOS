@@ -88,6 +88,7 @@ class Translations: NSObject
         _dictTranslations.updateValue(Prompts.init(Spanish: "Deutsch",Catalan: "Deutsch",English: "Deutsch",German: "Deutsch" ), forKey: "SettingsTableViewController_language german")
         _dictTranslations.updateValue(Prompts.init(Spanish: "Distancia",Catalan: "Distància",English: "Distance",German: "Entfernung" ), forKey: "SettingsTableViewController_distance")
         _dictTranslations.updateValue(Prompts.init(Spanish: "Volumen",Catalan: "Volum",English: "Volume",German: "Volume" ), forKey: "SettingsTableViewController_volume")
+        _dictTranslations.updateValue(Prompts.init(Spanish: "Fecha",Catalan: "Data",English: "Date",German: "Datum" ), forKey: "SettingsTableViewController_date")
         _dictTranslations.updateValue(Prompts.init(Spanish: "Símbolo de Moneda",Catalan: "Símbol de Moneda",English: "Currency Symbol",German: "Währungszeichen" ), forKey: "SettingsTableViewController_currency")
         _dictTranslations.updateValue(Prompts.init(Spanish: "Milla",Catalan: "Milla",English: "Mile",German: "Meile" ), forKey: "SettingsTableViewController_mile")
         _dictTranslations.updateValue(Prompts.init(Spanish: "Litro",Catalan: "Litre",English: "Liter",German: "Liter" ), forKey: "SettingsTableViewController_liter")
@@ -151,6 +152,8 @@ class Translations: NSObject
         _dictTranslations.updateValue(Prompts.init(Spanish: "Resumen del Gasto",Catalan: "Resum de la Despesa",English: "Expense Summary",German: "Ausgabenübersicht" ), forKey: "ExpensesViewController_singleReportExpenseSummary")
         _dictTranslations.updateValue(Prompts.init(Spanish: "Tipo de Gasto:",Catalan: "Tipus de Despesa:",English: "Expense Type:",German: "Kostenart:" ), forKey: "ExpensesViewController_singleReportExpenseType")
         _dictTranslations.updateValue(Prompts.init(Spanish: "Lugar/Desde:",Catalan: "Lloc/Des de:",English: "Location/From:",German: "Standort/Von:" ), forKey: "ExpensesViewController_singleReportExpenseFrom")
+        _dictTranslations.updateValue(Prompts.init(Spanish: "Por Tipo",Catalan: "Per Tipus",English: "By Type",German: "Nach Typ" ), forKey: "ExpensesViewController_sortByType")
+        _dictTranslations.updateValue(Prompts.init(Spanish: "Por Fecha",Catalan: "Per Data",English: "By Date",German: "Nach Datum" ), forKey: "ExpensesViewController_sortByDate")
         
         //AddExpenseViewController
         _dictTranslations.updateValue(Prompts.init(Spanish: "Nuevo Gasto",Catalan: "Nova Despesa",English: "New Expense",German: "Neue Kosten" ), forKey: "AddExpenseViewController_title")

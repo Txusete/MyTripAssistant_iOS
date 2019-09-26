@@ -2080,11 +2080,23 @@
                                     <action selector="buttonDelete_Clicked:" destination="tbx-5b-OgG" eventType="touchUpInside" id="1lx-P9-Hau"/>
                                 </connections>
                             </button>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Az6-XC-FQJ">
+                                <rect key="frame" x="124" y="71.5" width="127" height="29"/>
+                                <segments>
+                                    <segment title="By Type"/>
+                                    <segment title="By Date"/>
+                                </segments>
+                                <connections>
+                                    <action selector="segmentSortType_ValueChanged:" destination="tbx-5b-OgG" eventType="valueChanged" id="SRD-KI-FUr"/>
+                                </connections>
+                            </segmentedControl>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
+                            <constraint firstItem="Az6-XC-FQJ" firstAttribute="centerY" secondItem="BUG-wB-USz" secondAttribute="centerY" id="05V-KO-wXT"/>
                             <constraint firstItem="BUG-wB-USz" firstAttribute="bottom" secondItem="0qx-X7-RRh" secondAttribute="top" constant="-5" id="1B3-kg-u4C"/>
                             <constraint firstItem="lAO-6O-fhc" firstAttribute="centerY" secondItem="BUG-wB-USz" secondAttribute="centerY" id="9t3-Pz-4u5"/>
+                            <constraint firstItem="Az6-XC-FQJ" firstAttribute="centerX" secondItem="tE4-bm-dxR" secondAttribute="centerX" id="BBE-LL-neV"/>
                             <constraint firstItem="BUG-wB-USz" firstAttribute="top" secondItem="nE9-3v-DvG" secondAttribute="top" constant="5" id="DkS-jp-VRS"/>
                             <constraint firstItem="nE9-3v-DvG" firstAttribute="trailing" secondItem="BUG-wB-USz" secondAttribute="trailing" constant="10" id="Fha-7b-lh4"/>
                             <constraint firstItem="4xU-ZC-pOf" firstAttribute="top" secondItem="0qx-X7-RRh" secondAttribute="bottom" constant="5" id="UqC-bz-hg0"/>
@@ -2101,6 +2113,7 @@
                         <outlet property="GoogleBannerView" destination="4xU-ZC-pOf" id="D4W-X2-SQD"/>
                         <outlet property="buttonAdd" destination="BUG-wB-USz" id="fiD-nZ-TCm"/>
                         <outlet property="buttonDelete" destination="lAO-6O-fhc" id="4c6-up-pIl"/>
+                        <outlet property="segmentSortType" destination="Az6-XC-FQJ" id="2QQ-Qw-Za8"/>
                         <outlet property="tableExpenses" destination="0qx-X7-RRh" id="i83-2v-tLK"/>
                     </connections>
                 </viewController>
@@ -2394,12 +2407,60 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="cellAllowOnlyItemsFromDB" id="KbI-Lw-xb3">
+                                        <rect key="frame" x="0.0" y="143.5" width="375" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KbI-Lw-xb3" id="C0h-hO-eU3">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="43.5"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="AYo-cd-DvT">
+                                                    <rect key="frame" x="36" y="9.5" width="313" height="24.5"/>
+                                                    <subviews>
+                                                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Settings_Date.png" translatesAutoresizingMaskIntoConstraints="NO" id="fnd-Qd-73H">
+                                                            <rect key="frame" x="0.0" y="0.0" width="24" height="24.5"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="24" id="CxU-cv-X2g"/>
+                                                                <constraint firstAttribute="width" secondItem="fnd-Qd-73H" secondAttribute="height" multiplier="50:51" id="gvv-zz-3fK"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Date" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="6" translatesAutoresizingMaskIntoConstraints="NO" id="uSH-M5-6Bd">
+                                                            <rect key="frame" x="34" y="0.0" width="82" height="24.5"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="17"/>
+                                                            <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <segmentedControl opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="252" horizontalCompressionResistancePriority="752" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="X4a-LV-CGg">
+                                                            <rect key="frame" x="126" y="0.0" width="187" height="25.5"/>
+                                                            <segments>
+                                                                <segment title="dd/MM/yyyy"/>
+                                                                <segment title="yyyy-MM-dd"/>
+                                                            </segments>
+                                                            <connections>
+                                                                <action selector="segmentDate_selectedChanged:" destination="crG-CN-0jX" eventType="valueChanged" id="fNl-wG-Sdj"/>
+                                                                <action selector="segmentVolume_selectedChanged:" destination="crG-CN-0jX" eventType="valueChanged" id="lQS-AF-faT"/>
+                                                            </connections>
+                                                        </segmentedControl>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="X4a-LV-CGg" firstAttribute="leading" secondItem="uSH-M5-6Bd" secondAttribute="trailing" constant="10" id="7Tf-5q-og7"/>
+                                                    </constraints>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="AYo-cd-DvT" firstAttribute="centerY" secondItem="C0h-hO-eU3" secondAttribute="centerY" id="BNM-UK-NED"/>
+                                                <constraint firstItem="AYo-cd-DvT" firstAttribute="centerY" secondItem="C0h-hO-eU3" secondAttribute="centerY" id="RcH-0y-XgV"/>
+                                                <constraint firstAttribute="trailingMargin" secondItem="AYo-cd-DvT" secondAttribute="trailing" constant="10" id="WqG-Dr-Y6o"/>
+                                                <constraint firstItem="AYo-cd-DvT" firstAttribute="leading" secondItem="C0h-hO-eU3" secondAttribute="leadingMargin" constant="20" id="e7S-Z3-BsG"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
                                 </cells>
                             </tableViewSection>
                             <tableViewSection headerTitle="Parameters" id="p7u-QG-ffz">
                                 <cells>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="cellAllowOnlyItemsFromDB" id="13A-OW-Myz">
-                                        <rect key="frame" x="0.0" y="199.5" width="375" height="44"/>
+                                        <rect key="frame" x="0.0" y="243.5" width="375" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="13A-OW-Myz" id="4GG-b9-ywc">
                                             <rect key="frame" x="0.0" y="0.0" width="341" height="43.5"/>
@@ -2436,7 +2497,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="none" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="cellAllowOnlyItemsFromDB" id="Uaz-sX-pnX">
-                                        <rect key="frame" x="0.0" y="243.5" width="375" height="44"/>
+                                        <rect key="frame" x="0.0" y="287.5" width="375" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="Uaz-sX-pnX" id="Pvf-Oo-4cT">
                                             <rect key="frame" x="0.0" y="0.0" width="341" height="43.5"/>
@@ -2484,9 +2545,11 @@
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
                     <connections>
                         <outlet property="labelCurrency" destination="7mK-ct-zNG" id="yug-5f-HAL"/>
+                        <outlet property="labelDate" destination="uSH-M5-6Bd" id="lE7-FG-5Ob"/>
                         <outlet property="labelDistance" destination="5bU-re-7Yz" id="e34-nt-5Ga"/>
                         <outlet property="labelLanguage" destination="DUz-UD-3KQ" id="A5E-dy-65J"/>
                         <outlet property="labelVolume" destination="Pdx-J6-Mr0" id="YUv-Rm-rs0"/>
+                        <outlet property="segmentDate" destination="X4a-LV-CGg" id="QnJ-ww-UEN"/>
                         <outlet property="segmentDistance" destination="9Pm-NL-c1V" id="2SO-Ft-TOh"/>
                         <outlet property="segmentVolume" destination="cji-Ze-eOq" id="PSo-PX-ZFk"/>
                     </connections>
@@ -2626,6 +2689,7 @@
         <image name="MapView_Traffic.png" width="25" height="25"/>
         <image name="MapView_User.png" width="25" height="25"/>
         <image name="SettingsMenu_CurrencySymbol.png" width="50" height="50"/>
+        <image name="Settings_Date.png" width="50" height="50"/>
         <image name="Settings_Distance.png" width="50" height="50"/>
         <image name="Settings_Language.png" width="50" height="50"/>
         <image name="Settings_Volume.png" width="50" height="50"/>
@@ -2633,7 +2697,7 @@
         <image name="ShareExpensesByEmail.png" width="50" height="50"/>
     </resources>
     <inferredMetricsTieBreakers>
-        <segue reference="KSE-5S-Cyp"/>
+        <segue reference="A9v-iL-dOD"/>
         <segue reference="Ygx-ZZ-24Y"/>
         <segue reference="zc6-gd-ihq"/>
         <segue reference="JVE-6W-ilU"/>

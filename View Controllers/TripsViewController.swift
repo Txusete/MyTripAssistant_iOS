@@ -491,7 +491,12 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
         if let trip = Tools.decodeTripFromArray(_dictTrips[indexPath.row]!) {
             cell.labelTripName.text = trip.TripName
             //Date:
-            cell.labelDate.text = "\(Translations.sharedInstance.getPrompt4Key("General_Date")) \(trip.TripStartDate.today2StringNoTime())"
+            if(Config.sharedInstance.dateFormat == .METRIC) {
+               cell.labelDate.text = "\(Translations.sharedInstance.getPrompt4Key("General_Date")) \(trip.TripStartDate.today2StringNoTime())"
+            } else {
+                cell.labelDate.text = "\(Translations.sharedInstance.getPrompt4Key("General_Date")) \(trip.TripStartDate.today2StringNoTime2())"
+            }
+            
             //Spent:
             cell.labelTotalSpent.text = "\(Translations.sharedInstance.getPrompt4Key("General_Spent")) \((trip.TotalMoney*100).rounded()/100)  \(Tools.getCurrencySymbolsUsedForTrip(tripID: trip.ID))"
             

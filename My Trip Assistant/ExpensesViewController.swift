@@ -26,11 +26,14 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
     var _accomodationExpenses = [Expense]()
     var _otherExpenses = [Expense]()
     var _currentTrip: Trip?
+    var _expenseDates = [Date]()
+    var _expensesByDate = Dictionary<Int,[Expense]>()
     
     @IBOutlet var GoogleBannerView: GADBannerView!
     @IBOutlet var tableExpenses: UITableView!
     @IBOutlet var buttonAdd: UIButton!
     @IBOutlet var buttonDelete: UIButton!
+    @IBOutlet var segmentSortType: UISegmentedControl!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -55,6 +58,13 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         
         if let trip = _currentTrip {
             loadExpensesForTrip(trip)
+            (_,_expenseDates,_) = Tools.getDatesForExpensesForTripWithID(trip.ID)
+            
+            for i in 0 ..< _expenseDates.count {
+                var (_,records,_) = Tools.getExpensesForTripWithID(self._currentTrip!.ID, andDate: self._expenseDates[i].today2StringNoTime2())
+                records.sort(by: Tools.sorterForExpenseByDateAsc)
+                _expensesByDate[i] = records
+            }
         }
         tableExpenses.reloadData()
     }
@@ -78,6 +88,10 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         vc._currentTrip = self._currentTrip
         navigationController?.pushViewController(vc, animated: true)
     }
+    @IBAction func segmentSortType_ValueChanged(_ sender: Any) {
+        tableExpenses.reloadData()
+    }
+    
     // MARK: ************** Load Prompts  ********************
     func loadPrompts()
     {
@@ -85,6 +99,9 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         
         self.buttonAdd.setTitle(Translations.sharedInstance.getPrompt4Key("General_Add"), for: UIControl.State.normal)
         self.buttonDelete.setTitle(Translations.sharedInstance.getPrompt4Key("General_Delete"), for: UIControl.State.normal)
+        
+        self.segmentSortType.setTitle(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_sortByType"), forSegmentAt: 0)
+        self.segmentSortType.setTitle(Translations.sharedInstance.getPrompt4Key("ExpensesViewController_sortByDate"), forSegmentAt: 1)
     }
     // MARK: *************** Calculations **************
   
@@ -199,98 +216,146 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
     {
         self.dismiss(animated: true, completion: nil)
     }
+    
+    func numberOfExpensesForDateInSection(_ section:Int) -> Int {
+        let (_,expenses,_) = Tools.getExpensesForTripWithID(self._currentTrip!.ID, andDate: self._expenseDates[section].today2StringNoTime2())
+        
+        return expenses.count
+    }
+    
+    func valueOfExpensesForDateInSection(_ section:Int) -> Double {
+        let (_,expenses,_) = Tools.getExpensesForTripWithID(self._currentTrip!.ID, andDate: self._expenseDates[section].today2StringNoTime2())
+        var dTotal = 0.0
+        
+        for expense in expenses {
+            dTotal += expense.ExpenseValue
+        }
+        
+        return dTotal
+    }
     // MARK: ************* Table View Delegates ****************
     func numberOfSections(in tableView: UITableView) -> Int {
 
-        return 6
+        if(segmentSortType.selectedSegmentIndex == 0) {
+            //Per tipus de despesa
+            return 6
+        } else  {
+            //Per data de la despesa
+            return self._expenseDates.count
+        }
     }
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        switch section {
-        case 0:
-            if(_petrolExpenses.count == 0) {
+        if(segmentSortType.selectedSegmentIndex == 0) {
+            //Per tipus de despesa
+            switch section {
+            case 0:
+                if(_petrolExpenses.count == 0) {
+                    return 1.0
+                } else {
+                    return 35
+                }
+            case 1:
+                if(_tollExpenses.count == 0) {
+                    return 1.0
+                } else {
+                    return 30
+                }
+            case 2:
+                if(_accomodationExpenses.count == 0) {
+                    return 1.0
+                } else {
+                    return 30
+                }
+            case 3:
+                if(_transportExpenses.count == 0) {
+                    return 1.0
+                } else {
+                    return 30
+                }
+            case 4:
+                if(_foodExpenses.count == 0) {
+                    return 1.0
+                } else {
+                    return 30
+                }
+            case 5:
+                if(_otherExpenses.count == 0) {
+                    return 1.0
+                } else {
+                    return 30
+                }
+            default:
                 return 1.0
-            } else {
+            }
+        } else {
+            //Per data de la despesa
+            if(section == 0) {
                 return 35
-            }
-        case 1:
-            if(_tollExpenses.count == 0) {
-                return 1.0
             } else {
                 return 30
             }
-        case 2:
-            if(_accomodationExpenses.count == 0) {
-                return 1.0
-            } else {
-                return 30
-            }
-        case 3:
-            if(_transportExpenses.count == 0) {
-                return 1.0
-            } else {
-                return 30
-            }
-        case 4:
-            if(_foodExpenses.count == 0) {
-                return 1.0
-            } else {
-                return 30
-            }
-        case 5:
-            if(_otherExpenses.count == 0) {
-                return 1.0
-            } else {
-                return 30
-            }
-        default:
-            return 1.0
         }
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        
-        switch section {
-        case 0:
-            return _petrolExpenses.count
-        case 1:
-            return _tollExpenses.count
-        case 2:
-            return _accomodationExpenses.count
-        case 3:
-            return _transportExpenses.count
-        case 4:
-            return _foodExpenses.count
-        case 5:
-            return _otherExpenses.count
-        default:
-            return 0
+        if(segmentSortType.selectedSegmentIndex == 0) {
+            //Per tipus de despesa
+            switch section {
+            case 0:
+                return _petrolExpenses.count
+            case 1:
+                return _tollExpenses.count
+            case 2:
+                return _accomodationExpenses.count
+            case 3:
+                return _transportExpenses.count
+            case 4:
+                return _foodExpenses.count
+            case 5:
+                return _otherExpenses.count
+            default:
+                return 0
+        }
+        } else {
+            //Per data de la despesa
+            return numberOfExpensesForDateInSection(section)
         }
     }
     func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String?
     {
-        switch section
-        {
-        case 0:
-            //Petrol
-            return _petrolExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_petrol")) (\((_dTotalPetrol*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .PETROL)))"
-        case 1:
-            //Tolls
-            return _tollExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_TollsParking")) (\((_dTotalTolls*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .TOLLS)))"
-        case 2:
-            //accomodation
-            return _accomodationExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_accomodation")) (\((_dTotalAccomodation*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .ACCOMODATION)))"
-        case 3:
-            //Transport
-            return _transportExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_transport")) (\((_dTotalTransport*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .TRANSPORT)))"
-        case 4:
-            //Food
-            return _foodExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_food")) (\((_dTotalFood*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .FOOD)))"
-        case 5:
-            //Others
-            return _otherExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_others")) (\((_dTotalOthers*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .OTHERS)))"
-        default:
-            return ""
+        if(segmentSortType.selectedSegmentIndex == 0) {
+            //Per tipus de despesa
+            switch section
+            {
+            case 0:
+                //Petrol
+                return _petrolExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_petrol")) (\((_dTotalPetrol*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .PETROL)))"
+            case 1:
+                //Tolls
+                return _tollExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_TollsParking")) (\((_dTotalTolls*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .TOLLS)))"
+            case 2:
+                //accomodation
+                return _accomodationExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_accomodation")) (\((_dTotalAccomodation*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .ACCOMODATION)))"
+            case 3:
+                //Transport
+                return _transportExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_transport")) (\((_dTotalTransport*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .TRANSPORT)))"
+            case 4:
+                //Food
+                return _foodExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_food")) (\((_dTotalFood*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .FOOD)))"
+            case 5:
+                //Others
+                return _otherExpenses.count == 0 ? "" : "\(Translations.sharedInstance.getPrompt4Key("CurrentTripViewController_others")) (\((_dTotalOthers*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andExpenseType: .OTHERS)))"
+            default:
+                return ""
+            }
+        } else {
+            //Per data de la despesa
+            if(Config.sharedInstance.dateFormat == .METRIC) {
+                return _expenseDates[section].today2StringNoTime() + " (\((self.valueOfExpensesForDateInSection(section)*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andDate: _expenseDates[section].today2StringNoTime2())))"
+            } else {
+                return _expenseDates[section].today2StringNoTime2() + " (\((self.valueOfExpensesForDateInSection(section)*100).rounded()/100) \(Tools.getCurrencySymbolsUsedForTrip(tripID: _currentTrip!.ID, andDate: _expenseDates[section].today2StringNoTime2())))"
+            }
         }
     }
     
@@ -314,43 +379,85 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
         
         var currentExpense: Expense?
         
-        switch indexPath.section
-        {
-        case 0:
-            //Petrol
-            currentExpense = _petrolExpenses[indexPath.row]
-            cell.backgroundColor = UIColor.white//init(red: 239/255, green: 239/255, blue: 239/255, alpha: 1)
-        case 1:
-            //Tolls
-            currentExpense = _tollExpenses[indexPath.row]
-            cell.backgroundColor = UIColor.init(red: 187/255, green: 231/255, blue: 255/255, alpha: 0.5)
-        case 2:
-            //accomodation
-            currentExpense = _accomodationExpenses[indexPath.row]
-            cell.backgroundColor = UIColor.init(red: 255/255, green: 219/255, blue: 184/255, alpha: 0.5)
-        case 3:
-            //Transport
-            currentExpense = _transportExpenses[indexPath.row]
-            cell.backgroundColor = UIColor.init(red: 255/255, green: 202/255, blue: 204/255, alpha: 0.5)
-        case 4:
-            //Food
-            currentExpense = _foodExpenses[indexPath.row]
-            cell.backgroundColor = UIColor.init(red: 186/255, green: 255/255, blue: 199/255, alpha: 0.5)
-        case 5:
-            //Others
-            currentExpense = _otherExpenses[indexPath.row]
-            cell.backgroundColor = UIColor.init(red: 255/255, green: 203/255, blue: 251/255, alpha: 0.5)
-        default:
-            break
-        }
-        
-        if let expense = currentExpense {
-            cell.labelExpenseDesc.text = expense.ExpenseDescription
-            //Date:
-            cell.labelDate.text = "\(Translations.sharedInstance.getPrompt4Key("General_Date")) \(expense.ExpenseDate.today2StringNoTime())"
-            //Spent:
-            cell.labelSpent.text = "\(Translations.sharedInstance.getPrompt4Key("TripLocations_Spent")) \(expense.ExpenseValue)  \(expense.CurrencyUsed)"
-            cell.labelLocation1.text = expense.Location1
+        if(segmentSortType.selectedSegmentIndex == 0) {
+            //Per tipus de despesa
+            switch indexPath.section
+            {
+            case 0:
+                //Petrol
+                currentExpense = _petrolExpenses[indexPath.row]
+                cell.backgroundColor = UIColor.white//init(red: 239/255, green: 239/255, blue: 239/255, alpha: 1)
+            case 1:
+                //Tolls
+                currentExpense = _tollExpenses[indexPath.row]
+                cell.backgroundColor = UIColor.init(red: 187/255, green: 231/255, blue: 255/255, alpha: 0.5)
+            case 2:
+                //accomodation
+                currentExpense = _accomodationExpenses[indexPath.row]
+                cell.backgroundColor = UIColor.init(red: 255/255, green: 219/255, blue: 184/255, alpha: 0.5)
+            case 3:
+                //Transport
+                currentExpense = _transportExpenses[indexPath.row]
+                cell.backgroundColor = UIColor.init(red: 255/255, green: 202/255, blue: 204/255, alpha: 0.5)
+            case 4:
+                //Food
+                currentExpense = _foodExpenses[indexPath.row]
+                cell.backgroundColor = UIColor.init(red: 186/255, green: 255/255, blue: 199/255, alpha: 0.5)
+            case 5:
+                //Others
+                currentExpense = _otherExpenses[indexPath.row]
+                cell.backgroundColor = UIColor.init(red: 255/255, green: 203/255, blue: 251/255, alpha: 0.5)
+            default:
+                break
+            }
+            
+            if let expense = currentExpense {
+                cell.labelExpenseDesc.text = expense.ExpenseDescription
+                //Date:
+                if(Config.sharedInstance.dateFormat == .METRIC) {
+                    cell.labelDate.text = "\(Translations.sharedInstance.getPrompt4Key("General_Date")) \(expense.ExpenseDate.today2StringNoTime())"
+                } else {
+                    cell.labelDate.text = "\(Translations.sharedInstance.getPrompt4Key("General_Date")) \(expense.ExpenseDate.today2StringNoTime2())"
+                }
+                //Spent:
+                cell.labelSpent.text = "\(Translations.sharedInstance.getPrompt4Key("TripLocations_Spent")) \(expense.ExpenseValue)  \(expense.CurrencyUsed)"
+                cell.labelLocation1.text = expense.Location1
+            }
+        } else {
+            //Per data de la despesa
+            if let expenses = _expensesByDate[indexPath.section] {
+                 if(expenses.count > indexPath.row) {
+                    currentExpense = expenses[indexPath.row]
+                }
+            }
+            
+            if let expense = currentExpense {
+                cell.labelExpenseDesc.text = expense.ExpenseDescription
+                //Date:
+                if(Config.sharedInstance.dateFormat == .METRIC) {
+                    cell.labelDate.text = "\(Translations.sharedInstance.getPrompt4Key("General_Date")) \(expense.ExpenseDate.today2StringNoTime())"
+                } else {
+                    cell.labelDate.text = "\(Translations.sharedInstance.getPrompt4Key("General_Date")) \(expense.ExpenseDate.today2StringNoTime2())"
+                }
+                //Spent:
+                cell.labelSpent.text = "\(Translations.sharedInstance.getPrompt4Key("TripLocations_Spent")) \(expense.ExpenseValue)  \(expense.CurrencyUsed)"
+                cell.labelLocation1.text = expense.Location1
+                
+                switch expense.ExpenseType {
+                case .PETROL:
+                    cell.backgroundColor = UIColor.white//init(red: 239/255, green: 239/255, blue: 239/255, alpha: 1)
+                case .TOLLS:
+                    cell.backgroundColor = UIColor.init(red: 187/255, green: 231/255, blue: 255/255, alpha: 0.5)
+                case .ACCOMODATION:
+                    cell.backgroundColor = UIColor.init(red: 255/255, green: 219/255, blue: 184/255, alpha: 0.5)
+                case .TRANSPORT:
+                    cell.backgroundColor = UIColor.init(red: 255/255, green: 202/255, blue: 204/255, alpha: 0.5)
+                case .FOOD:
+                    cell.backgroundColor = UIColor.init(red: 186/255, green: 255/255, blue: 199/255, alpha: 0.5)
+                case .OTHERS:
+                    cell.backgroundColor = UIColor.init(red: 255/255, green: 203/255, blue: 251/255, alpha: 0.5)
+                }
+            }
         }
        // cell.backgroundColor = UIColor.init(red: 255/255, green: 203/255, blue: 251/255, alpha: 1)
         return cell

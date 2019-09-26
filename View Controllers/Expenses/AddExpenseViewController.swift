@@ -75,7 +75,11 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
             if let expense = self._expense2Modif {
                 //we are modifying / viewing an existing expense
                 self.textExpenseDescription.text=expense.ExpenseDescription
-                self.labelExpenseDate.text = expense.ExpenseDate.today2StringNoTime()
+                if(Config.sharedInstance.dateFormat == .METRIC) {
+                    self.labelExpenseDate.text = expense.ExpenseDate.today2StringNoTime()
+                } else {
+                   self.labelExpenseDate.text = expense.ExpenseDate.today2StringNoTime2()
+                }
                 self._selectedDate = expense.ExpenseDate
                 self.textLocation1.text=expense.Location1
                 self.textLocation2.text=expense.Location2
@@ -135,7 +139,12 @@ class AddExpenseViewController: UIViewController,UIImagePickerControllerDelegate
         textPricexLiterValue.delegate = self
         textExpenseDescription.delegate = self
         
-        self.labelExpenseDate.text = _selectedDate.today2StringNoTime()
+        if(Config.sharedInstance.dateFormat == .METRIC) {
+            self.labelExpenseDate.text = _selectedDate.today2StringNoTime()
+        } else {
+            self.labelExpenseDate.text = _selectedDate.today2StringNoTime2()
+        }
+        
         self.buttonCurrencySymbol.setTitle(_selectedCurrency, for: .normal)
         
         Config.sharedInstance.locationManager.delegate = self

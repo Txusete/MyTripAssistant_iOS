@@ -27,4 +27,13 @@ class ExpenseTableViewCell: UITableViewCell {
         // Configure the view for the selected state
     }
 
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        
+        labelDate.text = ""
+        labelSpent.text = ""
+        labelLocation1.text = ""
+        labelExpenseDesc.text = ""
+    }
+    
 }

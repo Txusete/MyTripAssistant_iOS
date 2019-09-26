@@ -16,6 +16,8 @@ class SettingsTableViewController: UITableViewController {
     @IBOutlet var labelCurrency: UILabel!
     @IBOutlet var segmentDistance: UISegmentedControl!
     @IBOutlet var segmentVolume: UISegmentedControl!
+    @IBOutlet var segmentDate: UISegmentedControl!
+    @IBOutlet var labelDate: UILabel!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -43,6 +45,13 @@ class SettingsTableViewController: UITableViewController {
         } else {
             segmentVolume.selectedSegmentIndex = 1
         }
+        
+        if(Config.sharedInstance.dateFormat == .METRIC) {
+            segmentDate.selectedSegmentIndex = 0
+        } else {
+            segmentDate.selectedSegmentIndex = 1
+        }
+        
     }
     
     // MARK: ************** Load Prompts  ********************
@@ -53,6 +62,7 @@ class SettingsTableViewController: UITableViewController {
         labelVolume.text = Translations.sharedInstance.getPrompt4Key("SettingsTableViewController_volume")
         labelCurrency.text = Translations.sharedInstance.getPrompt4Key("SettingsTableViewController_currency")
         labelLanguage.text = Translations.sharedInstance.getPrompt4Key("SettingsTableViewController_language")
+        labelDate.text = Translations.sharedInstance.getPrompt4Key("SettingsTableViewController_date")
          //segmentDistance.setTitle(Translations.sharedInstance.getPrompt4Key("SettingsTableViewController_language"), forSegmentAt: 0)
         segmentDistance.setTitle(Translations.sharedInstance.getPrompt4Key("SettingsTableViewController_mile"), forSegmentAt: 1)
         segmentVolume.setTitle(Translations.sharedInstance.getPrompt4Key("SettingsTableViewController_liter"), forSegmentAt: 0)
@@ -67,7 +77,11 @@ class SettingsTableViewController: UITableViewController {
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         // #warning Incomplete implementation, return the number of rows
-        return 2
+        if(section == 0) {
+            return 3
+        } else {
+            return 2
+        }
     }
 
     @IBAction func segmentDistance_selectedChanged(_ sender: Any) {
@@ -90,6 +104,15 @@ class SettingsTableViewController: UITableViewController {
         Config.sharedInstance.saveConfig()
     }
     
+    @IBAction func segmentDate_selectedChanged(_ sender: Any) {
+        if(segmentDate.selectedSegmentIndex == 0) {
+            Config.sharedInstance.dateFormat = .METRIC
+        } else {
+            Config.sharedInstance.dateFormat = .IMPERIAL
+        }
+        
+        Config.sharedInstance.saveConfig()
+    }
     /*
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "reuseIdentifier", for: indexPath)

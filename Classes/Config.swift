@@ -22,6 +22,7 @@ class Config: NSObject
     // Variables to save
     var distanceUnits = UNITS.METRIC
     var volumeUnits = UNITS.METRIC
+    var dateFormat = UNITS.METRIC
     var currencySymbol = "$"
     var countryCode = "us_EN"
     /// In case we have a default trip selected, we can access the values here directly
@@ -60,6 +61,8 @@ class Config: NSObject
                                     self.distanceUnits = Tools.toUNITFromString(value1)
                                 case "Volume Units":
                                     self.volumeUnits = Tools.toUNITFromString(value1)
+                                case "Date Format":
+                                    self.dateFormat = Tools.toUNITFromString(value1)
                                 case "Language":
                                     Config.APP_LANGUAGE = Tools.toLanguageFromString(Language: value1)
                                 case "Currency Symbol":
@@ -88,6 +91,7 @@ class Config: NSObject
         
         var writeString = "Distance Units = \(Tools.toStringFromUNIT(distanceUnits))\n"
         writeString += "Volume Units = \(Tools.toStringFromUNIT(volumeUnits))\n"
+        writeString += "Date Format = \(Tools.toStringFromUNIT(dateFormat))\n"
         writeString += "Language = \(Tools.toStringFromLanguage(Language: Config.APP_LANGUAGE))\n"
         writeString += "Currency Symbol = \(self.currencySymbol)\n"
         writeString += "Currency Symbol And Country Code = \(self.countryCode)\n"
