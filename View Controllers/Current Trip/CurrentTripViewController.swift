@@ -173,7 +173,7 @@ class CurrentTripViewController: UIViewController,UIImagePickerControllerDelegat
     {
         let request = GADRequest()
         
-        request.testDevices = [Config.GoogleAddsTestDevice,kGADSimulatorID]
+        GADMobileAds.sharedInstance().requestConfiguration.testDeviceIdentifiers = Config.GoogleAddsTestDevice
         GoogleBannerView.adUnitID = "ca-app-pub-2234749939542398/7597041694"
         GoogleBannerView.rootViewController = self
         GoogleBannerView.load(request)

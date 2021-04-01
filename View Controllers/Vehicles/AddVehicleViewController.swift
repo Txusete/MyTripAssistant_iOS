@@ -185,7 +185,7 @@ class AddVehicleViewController: UIViewController,UIImagePickerControllerDelegate
     {
         let request = GADRequest()
         
-        request.testDevices = [Config.GoogleAddsTestDevice,kGADSimulatorID]
+        GADMobileAds.sharedInstance().requestConfiguration.testDeviceIdentifiers = Config.GoogleAddsTestDevice
         GoogleBannerView.adUnitID = "ca-app-pub-2234749939542398/2854312485"
         GoogleBannerView.rootViewController = self
         GoogleBannerView.load(request)

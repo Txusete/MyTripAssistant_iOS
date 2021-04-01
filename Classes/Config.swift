@@ -14,7 +14,8 @@ class Config: NSObject
     //3e671ce086f2e40b6c5173a69dad09ab iphone7
     //94fe6e0a5d7234dbf5ad3e9a756d037a iphone4s
     //d60483e2da5a6dd1e98c1c4125c43fbd ipad2
-    static let GoogleAddsTestDevice = "3e671ce086f2e40b6c5173a69dad09ab"
+    //92a03ffa24df9aab0ea8eb7412692c71 iphone10
+    static let GoogleAddsTestDevice = ["d60483e2da5a6dd1e98c1c4125c43fbd","94fe6e0a5d7234dbf5ad3e9a756d037a","94fe6e0a5d7234dbf5ad3e9a756d037a","92a03ffa24df9aab0ea8eb7412692c71"]
     /// Show Google Adds or not
     static let GoogleAddsEnabled = true
     static var APP_LANGUAGE = LANGUAGE.ANY

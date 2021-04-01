@@ -97,7 +97,7 @@ class CurrencySymbolViewController: UIViewController,UIPickerViewDelegate,UIPick
     {
         let request = GADRequest()
         
-        request.testDevices = [Config.GoogleAddsTestDevice]
+        GADMobileAds.sharedInstance().requestConfiguration.testDeviceIdentifiers = Config.GoogleAddsTestDevice
         GoogleBannerView.adUnitID = "ca-app-pub-2234749939542398/4042292108"
         GoogleBannerView.rootViewController = self
         GoogleBannerView.load(request)

@@ -73,7 +73,7 @@ class TripsViewController: UIViewController,UITableViewDelegate,UITableViewDataS
     {
         let request = GADRequest()
         
-        request.testDevices = [Config.GoogleAddsTestDevice,kGADSimulatorID]
+        GADMobileAds.sharedInstance().requestConfiguration.testDeviceIdentifiers = Config.GoogleAddsTestDevice
         GoogleBannerView.adUnitID = "ca-app-pub-2234749939542398/3646851108"
         GoogleBannerView.rootViewController = self
         GoogleBannerView.load(request)

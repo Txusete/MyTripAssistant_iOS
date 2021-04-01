@@ -109,7 +109,7 @@ class ExpensesViewController: UIViewController,UITableViewDelegate,UITableViewDa
     {
         let request = GADRequest()
         
-        request.testDevices = [Config.GoogleAddsTestDevice,kGADSimulatorID]
+        GADMobileAds.sharedInstance().requestConfiguration.testDeviceIdentifiers = Config.GoogleAddsTestDevice
         GoogleBannerView.adUnitID = "ca-app-pub-2234749939542398/6558144382"
         GoogleBannerView.rootViewController = self
         GoogleBannerView.load(request)
